@@ -2,7 +2,8 @@ import Foundation
 import SwiftData
 
 /// Singleton of user preferences & daily goals (spec §1, §5). Fetched-or-created
-/// via `UserSettings.current(in:)`.
+/// via `UserSettings.current(in:)` (see UserSettings+Store.swift); the body
+/// profile and quiz answers are written through UserSettings+Profile.swift.
 @Model
 final class UserSettings {
     var id: UUID = UUID()
@@ -35,6 +36,10 @@ final class UserSettings {
     /// decision 2026-09-27); the system permission is asked at startup right
     /// after ATT (`NotificationStartupPrompt`), a refusal flips this off.
     var notificationsEnabled: Bool = true
+    /// Smart-reminder times chosen in onboarding v2, minutes from midnight.
+    /// nil = the original 14:00 / 20:00 (`MealReminderScheduler` defaults).
+    var reminderLunchMinutes: Int? = nil
+    var reminderDinnerMinutes: Int? = nil
     /// ON by default (user decision 2026-09-12) — free feature, silent local
     /// fallback when the iCloud account is unavailable.
     var iCloudSyncEnabled: Bool = true
@@ -51,8 +56,12 @@ final class UserSettings {
     var dailyScanDayKey: String? = nil
 
     var onboardingCompleted: Bool = false
-    /// Resume point if onboarding is interrupted (spec §8).
+    /// Resume point if onboarding is interrupted (spec §8): an
+    /// `OnboardingStep` raw value written by flow `onboardingFlowVersion`.
     var onboardingStep: Int = 0
+    /// Which step numbering `onboardingStep` belongs to (onboarding v2 = 2).
+    /// A stored step from an older flow restarts at Welcome, answers kept.
+    var onboardingFlowVersion: Int = 0
 
     // Body profile — the last answers given in onboarding or the goals
     // calculator (user decision 2026-09-28, overrides spec §8 "raw answers
@@ -64,6 +73,20 @@ final class UserSettings {
     var profileWeightKg: Double? = nil
     private var profileActivityRaw: String? = nil
     var profileTargetWeightKg: Double? = nil
+
+    // Onboarding v2 quiz answers (2026-11-12), written via `updateQuizAnswers`.
+    private var profileGoalRaw: String? = nil
+    /// Chosen pace, kg per week; nil = never chosen (calculator default).
+    var profileWeeklyPaceKg: Double? = nil
+    private var profileEventRaw: String? = nil
+    /// `OnboardingObstacle` raw values, in catalog order.
+    var profileObstacles: [String] = []
+    private var profileDietRaw: String? = nil
+    /// `NutrientFocus` raw values in the order picked (max 3), Stage 2.
+    var profileFocuses: [String] = []
+    /// Key nutrient ids derived from the focuses (`KeyNutrientMapper`), max 5,
+    /// written together with the focuses by `NutrientAccessPolicy.saveFocuses`.
+    var keyNutrientIDs: [String] = []
 
     /// Local mirror of the RevenueCat premium entitlement, kept in sync by
     /// `PurchaseService.syncEntitlement()` on every scene activation. The rest
@@ -85,85 +108,20 @@ final class UserSettings {
         set { profileActivityRaw = newValue?.rawValue }
     }
 
+    var profileGoal: CalcGoalDirection? {
+        get { profileGoalRaw.flatMap(CalcGoalDirection.init(rawValue:)) }
+        set { profileGoalRaw = newValue?.rawValue }
+    }
+
+    var profileEvent: OnboardingEvent? {
+        get { profileEventRaw.flatMap(OnboardingEvent.init(rawValue:)) }
+        set { profileEventRaw = newValue?.rawValue }
+    }
+
+    var profileDiet: DietType? {
+        get { profileDietRaw.flatMap(DietType.init(rawValue:)) }
+        set { profileDietRaw = newValue?.rawValue }
+    }
+
     init() {}
-}
-
-extension UserSettings {
-    /// The single writer of the body profile, shared by onboarding and the
-    /// goals calculator. `targetWeightKg` nil = not chosen yet.
-    func updateBodyProfile(sex: CalcSex?, age: Int, heightCm: Double, weightKg: Double,
-                           activity: CalcActivity?, targetWeightKg: Double?) {
-        profileSex = sex
-        profileAge = age
-        profileHeightCm = heightCm
-        profileWeightKg = weightKg
-        profileActivity = activity
-        profileTargetWeightKg = targetWeightKg
-    }
-
-    /// "Delete all data": the profile is personal data, so it goes too.
-    func clearBodyProfile() {
-        profileSex = nil
-        profileAge = nil
-        profileHeightCm = nil
-        profileWeightKg = nil
-        profileActivity = nil
-        profileTargetWeightKg = nil
-    }
-}
-
-extension UserSettings {
-    func isEnabled(_ nutrientID: String) -> Bool { enabledNutrients.contains(nutrientID) }
-
-    /// Enabled nutrient defs in catalog order.
-    var enabledNutrientDefs: [NutrientDef] {
-        NutrientCatalog.all.filter { enabledNutrients.contains($0.id) }
-    }
-
-    /// Effective daily goal for a nutrient (override, else catalog default).
-    func goal(for nutrientID: String) -> Double? {
-        if let override = nutrientGoalOverrides[nutrientID] { return override }
-        return NutrientCatalog.def(nutrientID)?.defaultDV
-    }
-
-    /// Fetch the singleton settings, creating it on first launch.
-    ///
-    /// CloudKit merges can leave two "singletons" (cloud stores allow no
-    /// unique constraints): two devices that first launched offline each
-    /// created one. Every device keeps the same deterministic winner (see
-    /// `mergePriority`) and deletes the rest, so they converge.
-    static func current(in context: ModelContext) -> UserSettings {
-        let all = (try? context.fetch(FetchDescriptor<UserSettings>())) ?? []
-        if let winner = all.min(by: mergePriority) {
-            if all.count > 1 {
-                for extra in all where extra !== winner { context.delete(extra) }
-                try? context.save()
-            }
-            return winner
-        }
-        let created = UserSettings()
-        created.unitSystem = defaultUnitSystem
-        context.insert(created)
-        return created
-    }
-
-    /// First-launch default: follow the device's measurement system (user
-    /// decision 2026-07-21). `.uk` counts as metric — food there is labeled
-    /// in g/ml. Also the reset target for "Delete all data".
-    static var defaultUnitSystem: UnitSystem {
-        Locale.current.measurementSystem == .us ? .us : .metric
-    }
-
-    /// Deterministic post-merge winner: prefer the instance with real
-    /// accumulated state — finished onboarding, then the longer
-    /// nutrient-tracking log — so a fresh install's defaults never replace a
-    /// long-time user's settings. UUID only breaks exact ties. Pure function
-    /// of content → every device picks the same winner, no coordination.
-    private static func mergePriority(_ a: UserSettings, _ b: UserSettings) -> Bool {
-        if a.onboardingCompleted != b.onboardingCompleted { return a.onboardingCompleted }
-        if a.nutrientTrackingLog.count != b.nutrientTrackingLog.count {
-            return a.nutrientTrackingLog.count > b.nutrientTrackingLog.count
-        }
-        return a.id.uuidString < b.id.uuidString
-    }
 }

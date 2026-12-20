@@ -26,8 +26,7 @@ struct CalendarTabView: View {
     @State private var kcalByDay: [String: Double] = [:]
     /// Per-day averages over the visible period, shown in the stat cards.
     @State private var periodStats: CalendarPeriodStats?
-    /// Per-nutrient mean daily intake over the visible period, respecting the
-    /// per-day tracked set. Empty when nothing tracked has data → card hidden.
+    /// Per-nutrient mean daily intake over the visible period (per-day tracked set).
     @State private var nutrientAverages: [NutrientPeriodAverage] = []
     /// True when every day of the visible period is outside the free history
     /// window — the stats give way to the unlock CTA instead of leaking averages.
@@ -74,7 +73,8 @@ struct CalendarTabView: View {
                             goals: statGoals,
                             caption: periodCaption,
                             nutrientAverages: nutrientAverages,
-                            settings: settings
+                            settings: settings,
+                            onLockedNutrientTap: { showingPaywall = true }
                         )
                     }
                 }

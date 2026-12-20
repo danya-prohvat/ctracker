@@ -1,0 +1,43 @@
+{
+  "rows": 175,
+  "unique_countries": 175,
+  "all_manually_adjusted": true,
+  "all_at_least_50_percent_off": true,
+  "issues": [],
+  "rounded": [
+    [
+      "Czech Republic",
+      "CZK",
+      "320.0",
+      "324"
+    ],
+    [
+      "Denmark",
+      "DKK",
+      "120.0",
+      "124"
+    ],
+    [
+      "Hong Kong",
+      "HKD",
+      "113.0",
+      "114"
+    ],
+    [
+      "Korea, Republic of",
+      "KRW",
+      "22000",
+      "22450"
+    ],
+    [
+      "Tanzania",
+      "TZS",
+      "18000.0",
+      "18450"
+    ]
+  ],
+  "localizations_verified_after_reload": 42,
+  "screenshot": "User will add later",
+  "review_submission": "Not submitted; waiting for screenshot and app version implementing exit offer",
+  "product_url": "https://appstoreconnect.apple.com/apps/6759148967/distribution/iaps/6846625560"
+}

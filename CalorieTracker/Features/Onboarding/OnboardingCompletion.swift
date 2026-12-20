@@ -1,22 +1,50 @@
 import SwiftUI
+import SwiftData
 
 /// Onboarding flow control that writes to the store: plan computation, the
-/// remembered body profile, Skip and Continue. Split out of OnboardingFlow
-/// to keep it under the file-size limit (the state is internal on purpose).
+/// remembered body profile and quiz answers, meal times, Skip and Continue.
+/// Split out of OnboardingFlow to keep it under the file-size limit (the
+/// state is internal on purpose).
 extension OnboardingFlow {
-    func computePlan() {
-        let plan = GoalCalculator.plan(
+    /// The calculator input for the current answers.
+    var planRequest: GoalPlanRequest {
+        GoalPlanRequest(
             sex: sex ?? .unspecified,
             age: age,
             heightCm: heightCm,
             weightKg: weightKg,
             activity: activity ?? .moderate,
-            targetWeightKg: targetInitialized ? targetWeightKg : weightKg
+            goal: goal ?? legacyGoal,
+            targetWeightKg: targetInitialized ? targetWeightKg : nil,
+            weeklyPaceKg: weeklyPaceKg
         )
-        planCalories = plan.calories
-        planProtein = plan.protein
-        planFat = plan.fat
-        planCarbs = plan.carbs
+    }
+
+    /// Answers restored from the old flow carry no explicit goal — derive it
+    /// from the stored target, as the old calculator did.
+    private var legacyGoal: CalcGoalDirection {
+        targetInitialized
+            ? GoalCalculator.direction(currentKg: weightKg, targetKg: targetWeightKg)
+            : .maintain
+    }
+
+    /// The pace the slider starts from: the legacy −17.5 % / +10 % of TDEE,
+    /// capped like every other pace.
+    var defaultPace: Double {
+        let bmr = GoalCalculator.bmr(sex: sex ?? .unspecified, age: age,
+                                     heightCm: heightCm, weightKg: weightKg)
+        let tdee = bmr * (activity ?? .moderate).multiplier
+        return min(GoalRules.defaultWeeklyPace(tdee: tdee, goal: effectiveGoal),
+                   GoalRules.maxWeeklyPace(weightKg: weightKg))
+    }
+
+    func computePlan() {
+        let result = GoalCalculator.compute(planRequest)
+        planResult = result
+        planCalories = result.plan.calories
+        planProtein = result.plan.protein
+        planFat = result.plan.fat
+        planCarbs = result.plan.carbs
     }
 
     /// Remembered answers (user decision 2026-09-28, overrides spec §8 "raw
@@ -30,14 +58,19 @@ extension OnboardingFlow {
             activity: activity,
             targetWeightKg: targetInitialized ? targetWeightKg : nil
         )
+        settings.updateQuizAnswers(
+            goal: goal, weeklyPaceKg: weeklyPaceKg, event: event,
+            obstacles: obstacles, diet: diet, focuses: focuses
+        )
     }
 
-    /// Skip: finish immediately, defaults stay untouched (spec §8).
+    /// Skip (Welcome only): finish immediately, defaults stay untouched (spec §8).
     func skip() {
         settings.onboardingCompleted = true
         settings.onboardingStep = 0
+        settings.onboardingFlowVersion = OnboardingStep.flowVersion
         try? context.save()
-        onFinish()
+        onFinish(nil)
     }
 
     /// Continue on "Your plan": write the resulting plan and the final
@@ -49,9 +82,29 @@ extension OnboardingFlow {
         settings.fatGoal = planFat
         settings.carbGoal = planCarbs
         saveProfile()
+        // Focuses → key nutrients, and the tier's share of them switched on
+        // through the tracking log (Stage 2, `NutrientAccessPolicy`).
+        NutrientAccessPolicy.saveFocuses(focuses, settings: settings)
         settings.onboardingCompleted = true
         settings.onboardingStep = 0
+        settings.onboardingFlowVersion = OnboardingStep.flowVersion
         try? context.save()
-        onFinish()
+        onFinish(paywallContext)
+    }
+
+    /// Meal-times Continue: store the chosen times, ask for notification
+    /// permission (system prompt, once), replan the smart reminders at the
+    /// new times, then move on.
+    func continueFromMealTimes() {
+        settings.reminderLunchMinutes = lunchMinutes
+        settings.reminderDinnerMinutes = dinnerMinutes
+        try? context.save()
+        Task { @MainActor in
+            await NotificationStartupPrompt.requestIfUndetermined(settings: settings, in: context)
+            if settings.notificationsEnabled {
+                MealReminderScheduler.reschedule(in: context)
+            }
+            advance()
+        }
     }
 }

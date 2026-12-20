@@ -17,6 +17,8 @@ struct RootView: View {
     /// An onboarding question was answered — the iCloud probe keeps the flow.
     @State private var onboardingStarted = false
     @State private var postOnboardingPaywall = false
+    /// Personalisation handed over by the finished onboarding (Stage 3).
+    @State private var paywallContext: PaywallContext?
     @State private var tabBarHidden = false
     @State private var selectedTab: AppTab = {
         #if DEBUG
@@ -88,15 +90,15 @@ struct RootView: View {
         }
         .fullScreenCover(isPresented: $showOnboarding) {
             if let settings = settingsList.first {
-                OnboardingFlow(settings: settings, onStarted: { onboardingStarted = true }) {
-                    closeOnboarding()
+                OnboardingFlow(settings: settings, onStarted: { onboardingStarted = true }) { paywall in
+                    closeOnboarding(paywall: paywall)
                 }
                 .appLanguage(settings.languageCode)
             }
         }
         // Full-screen cover can't be swiped down, so this one keeps the X.
         .fullScreenCover(isPresented: $postOnboardingPaywall) {
-            PaywallView(showsCloseButton: true).presentationLanguage()
+            PaywallView(showsCloseButton: true, context: paywallContext).presentationLanguage()
         }
         // In-app language override takes effect immediately (locale + RTL);
         // AppleLanguages completes the switch on the next launch. Presented
@@ -110,7 +112,8 @@ struct RootView: View {
     /// checked at the moment of showing, not when the flow ends (fixed
     /// 2026-10-15): a restore or a late CloudKit import during the beat
     /// counts, and a premium user never sees the paywall.
-    private func closeOnboarding() {
+    private func closeOnboarding(paywall: PaywallContext? = nil) {
+        paywallContext = paywall
         showOnboarding = false
         Task { @MainActor in
             try? await Task.sleep(for: .seconds(1))

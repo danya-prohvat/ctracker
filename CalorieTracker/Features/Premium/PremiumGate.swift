@@ -19,10 +19,10 @@ enum PremiumGate {
     /// product decision, one source of truth.
     static let freeNutrientIDs: Set<String> = NutrientCatalog.defaultEnabled
 
-    /// Per-nutrient gate: free-set nutrients are always available, the rest
-    /// follow the premium `.nutrients` feature.
+    /// Per-nutrient gate — delegates to `NutrientAccessPolicy` (free staples,
+    /// the free key nutrient, or premium), the single source of truth.
     static func isNutrientUnlocked(_ nutrientID: String, settings: UserSettings) -> Bool {
-        freeNutrientIDs.contains(nutrientID) || isUnlocked(.nutrients, settings: settings)
+        NutrientAccessPolicy.isUnlocked(nutrientID, settings: settings)
     }
 
     /// Premium status for banners / bookkeeping. Views read this instead of
@@ -60,19 +60,24 @@ enum PremiumGate {
     /// failed) must not call this at all.
     static func applyEntitlement(_ isPremium: Bool, settings: UserSettings) {
         let lostPremium = settings.isPremium && !isPremium
+        let gainedPremium = !settings.isPremium && isPremium
         settings.isPremium = isPremium
         if lostPremium { trimNutrientsToFreeSet(settings: settings) }
+        // A new premium turns every key nutrient on, today forward (Stage 2).
+        if gainedPremium { NutrientAccessPolicy.enableKeyNutrients(settings: settings) }
     }
 
-    /// Intersect the current set with the free set through the tracking log
+    /// Intersect the current set with the free set (staples + the free key
+    /// nutrient, `NutrientAccessPolicy.freeSet`) through the tracking log
     /// (baseline first, then record — past days keep what they tracked then).
     /// Free nutrients the user had switched off stay off, and stored goal
     /// overrides for trimmed nutrients are kept for a future re-enable.
     private static func trimNutrientsToFreeSet(settings: UserSettings) {
-        guard settings.enabledNutrients.contains(where: { !freeNutrientIDs.contains($0) })
+        let keep = NutrientAccessPolicy.freeSet(settings: settings)
+        guard settings.enabledNutrients.contains(where: { !keep.contains($0) })
         else { return }
         settings.ensureNutrientTrackingBaseline()
-        settings.enabledNutrients.removeAll { !freeNutrientIDs.contains($0) }
+        settings.enabledNutrients.removeAll { !keep.contains($0) }
         settings.recordNutrientTrackingChange()
     }
 }

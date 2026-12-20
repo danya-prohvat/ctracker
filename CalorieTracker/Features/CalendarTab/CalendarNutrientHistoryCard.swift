@@ -9,6 +9,8 @@ struct CalendarNutrientHistoryCard: View {
     let averages: [NutrientPeriodAverage]
     /// Localized label of the averaged period, e.g. "July" or "Jul 6 – 12".
     let caption: Text
+    /// A blurred teaser row was tapped (Stage 2) — the host opens the paywall.
+    var onLockedTap: () -> Void = {}
 
     @State private var isExpanded = false
 
@@ -18,7 +20,12 @@ struct CalendarNutrientHistoryCard: View {
             if isExpanded {
                 VStack(spacing: 16) {
                     ForEach(averages) { avg in
-                        NutrientProgressRow(def: avg.def, consumed: avg.average, goal: avg.goal)
+                        if avg.locked {
+                            LockedNutrientRow(def: avg.def, consumed: avg.average, goal: avg.goal,
+                                              onTap: onLockedTap)
+                        } else {
+                            NutrientProgressRow(def: avg.def, consumed: avg.average, goal: avg.goal)
+                        }
                     }
                 }
                 .padding(.top, 16)

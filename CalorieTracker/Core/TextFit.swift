@@ -12,7 +12,12 @@ extension View {
 
     /// Fixed-height CTA and tab labels: stay on one line, shrinking slightly
     /// when a long localization (or large Dynamic Type) would otherwise wrap.
-    func ctaFit() -> some View {
-        self.lineLimit(1).minimumScaleFactor(0.75)
+    /// The main onboarding / paywall buttons pass `minimumScale: 0.85,
+    /// lines: 2` (user decision 2026-11-13): their text must stay big, so a
+    /// long localization wraps to a second line instead of shrinking further.
+    func ctaFit(minimumScale: CGFloat = 0.75, lines: Int = 1) -> some View {
+        self.lineLimit(lines)
+            .minimumScaleFactor(minimumScale)
+            .multilineTextAlignment(.center)
     }
 }

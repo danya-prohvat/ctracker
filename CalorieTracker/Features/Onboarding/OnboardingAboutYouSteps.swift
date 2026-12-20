@@ -1,11 +1,12 @@
 import SwiftUI
 
-/// Onboarding steps 1–3 (spec §8): sex, age, height & weight. Split out of
+/// Onboarding steps 2–4 (spec §8): sex, age, height & weight. Split out of
 /// OnboardingFlow to keep files under the 200-line budget; state and flow
-/// control live on the struct itself.
+/// control live on the struct itself. Ages run 13…99; under 18 the plan is
+/// always "maintain" (`GoalRules`), explained gently right under the wheel.
 extension OnboardingFlow {
 
-    // Step 1 — Sex.
+    // Step 2 — Sex.
     var sexStep: some View {
         stepScaffold(
             title: "What's your sex?",
@@ -42,23 +43,34 @@ extension OnboardingFlow {
         }
     }
 
-    // Step 2 — Age.
+    // Step 3 — Age.
     var ageStep: some View {
         stepScaffold(title: "How old are you?") {
-            Picker("Age", selection: $age) {
-                ForEach(10...99, id: \.self) { value in
-                    Text("\(value)").tag(value)
+            VStack(spacing: 12) {
+                Picker("Age", selection: $age) {
+                    ForEach(13...99, id: \.self) { value in
+                        Text("\(value)").tag(value)
+                    }
+                }
+                .pickerStyle(.wheel)
+                .frame(height: 200)
+                .clipped()
+
+                if GoalRules.isMinor(age: age), let goal, goal != .maintain {
+                    Text("Under 18 we build a plan to maintain your weight — a growing body needs its full energy.")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Theme.textSecondary)
+                        .multilineTextAlignment(.center)
+                        .transition(.opacity)
                 }
             }
-            .pickerStyle(.wheel)
-            .frame(height: 200)
-            .clipped()
+            .animation(.easeInOut(duration: 0.2), value: GoalRules.isMinor(age: age))
         } footer: {
             OnboardingPrimaryButton(title: "Continue") { advance() }
         }
     }
 
-    // Step 3 — Height & weight (one screen, unit toggle on the screen).
+    // Step 4 — Height & weight (one screen, unit toggle on the screen).
     var bodyStep: some View {
         stepScaffold(title: "Height & weight") {
             VStack(spacing: 20) {

@@ -1,74 +1,36 @@
-import SwiftUI
+import Foundation
 
 /// Onboarding answers → daily macro plan (spec §8). Pure math, no persistence.
-/// Raw answers are consumed here and only the resulting plan is ever stored.
+/// Onboarding v2 (2026-11-12) added an explicit goal, a weekly pace, safety
+/// rules (`GoalRules`) and a goal date + weight forecast (`GoalForecast`).
 
-enum CalcSex: String, CaseIterable, Identifiable {
-    case female
-    case male
-    case unspecified
-
-    var id: String { rawValue }
-
-    var label: LocalizedStringKey {
-        switch self {
-        case .female: return "Female"
-        case .male: return "Male"
-        case .unspecified: return "Prefer not to say"
-        }
-    }
+/// Everything the calculator needs. `weeklyPaceKg` nil = the legacy default
+/// pace (−17.5 % / +10 % of TDEE), so Settings → Goals keeps its numbers.
+struct GoalPlanRequest {
+    var sex: CalcSex
+    var age: Int
+    var heightCm: Double
+    var weightKg: Double
+    var activity: CalcActivity
+    var goal: CalcGoalDirection
+    var targetWeightKg: Double?
+    var weeklyPaceKg: Double?
 }
 
-enum CalcActivity: String, CaseIterable, Identifiable {
-    case sedentary
-    case light
-    case moderate
-    case intense
-
-    var id: String { rawValue }
-
-    /// TDEE multiplier applied over BMR.
-    var multiplier: Double {
-        switch self {
-        case .sedentary: return 1.2
-        case .light: return 1.375
-        case .moderate: return 1.55
-        case .intense: return 1.725
-        }
-    }
-
-    /// Short card title.
-    var label: LocalizedStringKey {
-        switch self {
-        case .sedentary: return "Sedentary"
-        case .light: return "Lightly active"
-        case .moderate: return "Active"
-        case .intense: return "Very active"
-        }
-    }
-
-    /// Plain-life description shown on the onboarding cards.
-    var descriptionKey: LocalizedStringKey {
-        switch self {
-        case .sedentary: return "Desk job, little exercise"
-        case .light: return "Light training 1–3× a week"
-        case .moderate: return "Training 3–5× a week"
-        case .intense: return "Daily intense training"
-        }
-    }
-}
-
-enum CalcGoalDirection {
-    case lose
-    case maintain
-    case gain
-}
-
-struct MacroPlan {
-    var calories: Double
-    var protein: Double
-    var fat: Double
-    var carbs: Double
+/// The plan plus the numbers the plan screen and the paywall explain it with.
+struct GoalPlanResult {
+    var plan: MacroPlan
+    /// Effective goal — a minor's lose/gain is turned into maintain.
+    var goal: CalcGoalDirection
+    var bmr: Double
+    var tdee: Double
+    /// kg per week actually planned, after the pace cap and the calorie floor.
+    var weeklyPaceKg: Double
+    /// Plan calories minus TDEE: negative deficit, positive surplus.
+    var dailyDeltaKcal: Double
+    var floorApplied: Bool
+    var goalDate: Date?
+    var weightForecast: [WeightForecastPoint]
 }
 
 enum GoalCalculator {
@@ -79,9 +41,20 @@ enum GoalCalculator {
         return diff < 0 ? .lose : .gain
     }
 
-    /// Mifflin-St Jeor BMR → TDEE → calorie target by goal direction → macros.
-    /// Macros are rounded to whole grams and calories is set to their exact sum
-    /// (protein×4 + fat×9 + carbs×4) so the plan is internally consistent.
+    /// Mifflin-St Jeor (spec §8 step 1); unspecified = average of both sexes.
+    static func bmr(sex: CalcSex, age: Int, heightCm: Double, weightKg: Double) -> Double {
+        let maleBMR = 10 * weightKg + 6.25 * heightCm - 5 * Double(age) + 5
+        let femaleBMR = 10 * weightKg + 6.25 * heightCm - 5 * Double(age) - 161
+        switch sex {
+        case .male: return maleBMR
+        case .female: return femaleBMR
+        case .unspecified: return (maleBMR + femaleBMR) / 2
+        }
+    }
+
+    /// Legacy entry point (Settings → Goals): direction from the target
+    /// weight, default pace. Same numbers as before onboarding v2, plus the
+    /// calorie floor and the under-18 rule.
     static func plan(
         sex: CalcSex,
         age: Int,
@@ -90,30 +63,69 @@ enum GoalCalculator {
         activity: CalcActivity,
         targetWeightKg: Double
     ) -> MacroPlan {
-        // Mifflin-St Jeor (spec §8 step 1); unspecified = average of both sexes.
-        let maleBMR = 10 * weightKg + 6.25 * heightCm - 5 * Double(age) + 5
-        let femaleBMR = 10 * weightKg + 6.25 * heightCm - 5 * Double(age) - 161
-        let bmr: Double
-        switch sex {
-        case .male: bmr = maleBMR
-        case .female: bmr = femaleBMR
-        case .unspecified: bmr = (maleBMR + femaleBMR) / 2
+        compute(GoalPlanRequest(
+            sex: sex, age: age, heightCm: heightCm, weightKg: weightKg, activity: activity,
+            goal: direction(currentKg: weightKg, targetKg: targetWeightKg),
+            targetWeightKg: targetWeightKg, weeklyPaceKg: nil
+        )).plan
+    }
+
+    /// BMR → TDEE → pace (capped) → calorie target (floored) → macros, plus
+    /// the goal date from the *effective* deficit and the weekly forecast.
+    static func compute(
+        _ request: GoalPlanRequest, today: Date = Date(), calendar: Calendar = .current
+    ) -> GoalPlanResult {
+        let bmr = bmr(sex: request.sex, age: request.age,
+                      heightCm: request.heightCm, weightKg: request.weightKg)
+        let tdee = bmr * request.activity.multiplier
+        let goal = GoalRules.effectiveGoal(request.goal, age: request.age)
+
+        var target = tdee
+        var floorApplied = false
+        if goal != .maintain {
+            let requested = request.weeklyPaceKg
+                ?? GoalRules.defaultWeeklyPace(tdee: tdee, goal: goal)
+            let pace = min(max(requested, 0), GoalRules.maxWeeklyPace(weightKg: request.weightKg))
+            let delta = GoalRules.dailyKcal(forWeeklyPace: pace)
+            target = goal == .lose ? tdee - delta : tdee + delta
+            if goal == .lose {
+                let floor = min(GoalRules.calorieFloor(sex: request.sex), tdee)
+                if target < floor {
+                    target = floor
+                    floorApplied = true
+                }
+            }
         }
 
-        let tdee = bmr * activity.multiplier
+        let dailyDelta = target - tdee
+        let effectivePace = GoalRules.weeklyPace(forDailyKcal: abs(dailyDelta))
+        let goalDate = goal == .maintain ? nil : GoalForecast.goalDate(
+            currentKg: request.weightKg, targetKg: request.targetWeightKg,
+            weeklyPaceKg: effectivePace, from: today, calendar: calendar
+        )
+        return GoalPlanResult(
+            plan: macros(forCalories: target, weightKg: request.weightKg),
+            goal: goal,
+            bmr: bmr,
+            tdee: tdee,
+            weeklyPaceKg: effectivePace,
+            dailyDeltaKcal: dailyDelta,
+            floorApplied: floorApplied,
+            goalDate: goalDate,
+            weightForecast: GoalForecast.points(
+                currentKg: request.weightKg,
+                targetKg: goal == .maintain ? request.weightKg : (request.targetWeightKg ?? request.weightKg),
+                goalDate: goalDate, from: today, calendar: calendar
+            )
+        )
+    }
 
-        let target: Double
-        switch direction(currentKg: weightKg, targetKg: targetWeightKg) {
-        case .lose: target = tdee * 0.825      // −17.5% (middle of the −15…−20% band)
-        case .maintain: target = tdee
-        case .gain: target = tdee * 1.10       // +10%
-        }
-
-        // Macros: protein from current body weight, fat 25% of calories, carbs the rest.
+    /// Protein from body weight, fat 25 % of calories, carbs the rest; whole
+    /// grams, and calories set to their exact sum so the plan is consistent.
+    static func macros(forCalories target: Double, weightKg: Double) -> MacroPlan {
         let protein = max(30, (1.8 * weightKg).rounded())
         let fat = max(20, (target * 0.25 / 9).rounded())
         let carbs = max(0, ((target - protein * 4 - fat * 9) / 4).rounded())
-
         return MacroPlan(
             calories: NutritionMath.calories(protein: protein, fat: fat, carbs: carbs),
             protein: protein,

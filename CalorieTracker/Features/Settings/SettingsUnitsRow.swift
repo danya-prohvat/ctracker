@@ -27,6 +27,9 @@ struct SettingsUnitsRow: View {
             .pickerStyle(.menu)
             .labelsHidden()
             .tint(Theme.textTertiary)
+            // Ideal width, never a wrapped value: squeezed in the HStack the
+            // menu label hyphenated "Метри-ческая" onto two lines (fix 2026-11-13).
+            .fixedSize()
         }
         .settingsIconRowPadding()
     }

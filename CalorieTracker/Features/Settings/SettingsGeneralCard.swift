@@ -57,7 +57,7 @@ struct SettingsGeneralCard: View {
         } label: {
             SettingsRowLabel(
                 icon: "bell.badge", tint: Theme.tileCoral, title: "Reminders",
-                subtitle: RemindersSchedule.summary(locale: locale),
+                subtitle: RemindersSchedule.summary(settings: settings, locale: locale),
                 value: onOff(settings.notificationsEnabled)
             )
         }

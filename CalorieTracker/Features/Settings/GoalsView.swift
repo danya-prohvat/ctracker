@@ -22,6 +22,10 @@ struct GoalsView: View {
     var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 12) {
+                if let settings {
+                    GoalsFocusCard(settings: settings)
+                        .padding(.top, 8)
+                }
                 GoalsSectionCaption("Daily goals")
                     .padding(.top, 8)
                 PlanEditor(

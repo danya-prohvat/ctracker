@@ -6,6 +6,8 @@ struct NutrientPeriodAverage: Identifiable {
     let def: NutrientDef
     let average: Double
     let goal: Double?
+    /// A key nutrient the free tier only teases: shown blurred, tap → paywall.
+    var locked = false
     var id: String { def.id }
 }
 
@@ -94,19 +96,27 @@ enum CalendarPeriodData {
     /// changing the tracked set never rewrites past averages, and "no data" days
     /// are not counted as zero (matching `VitaminsMineralsSection`). The
     /// denominator is those contributing days, not the whole period.
+    /// Teaser key nutrients (Stage 2) are averaged the same way from the frozen
+    /// snapshots and flagged `locked`, so the calendar can blur them.
     static func nutrientAverages(of entries: [DiaryEntry], settings: UserSettings) -> [NutrientPeriodAverage] {
         guard !entries.isEmpty else { return [] }
         let byDay = Dictionary(grouping: entries, by: { $0.dayKey })
+        let teasers = NutrientAccessPolicy.teaserNutrientIDs(settings: settings)
         // nutrient id → (running sum of daily totals, count of contributing days)
         var acc: [String: (sum: Double, days: Int)] = [:]
+        // Nutrients tracked on at least one contributing day stay readable —
+        // history is never gated (spec §2.1 / CLAUDE.md).
+        var trackedSomeDay = Set<String>()
         for (dayKey, dayEntries) in byDay {
-            for id in settings.enabledNutrientIDs(on: dayKey) {
+            let enabled = settings.enabledNutrientIDs(on: dayKey)
+            for id in enabled + teasers.filter({ !enabled.contains($0) }) {
                 let values = dayEntries.compactMap { $0.microValue(id) }
                 guard !values.isEmpty else { continue }   // no data that day → not counted
                 var running = acc[id] ?? (sum: 0, days: 0)
                 running.sum += values.reduce(0, +)
                 running.days += 1
                 acc[id] = running
+                if enabled.contains(id) { trackedSomeDay.insert(id) }
             }
         }
         return NutrientCatalog.all.compactMap { def in
@@ -114,7 +124,9 @@ enum CalendarPeriodData {
             return NutrientPeriodAverage(
                 def: def,
                 average: bucket.sum / Double(bucket.days),
-                goal: settings.goal(for: def.id)
+                goal: settings.goal(for: def.id),
+                locked: !trackedSomeDay.contains(def.id)
+                    && !NutrientAccessPolicy.isUnlocked(def.id, settings: settings)
             )
         }
     }

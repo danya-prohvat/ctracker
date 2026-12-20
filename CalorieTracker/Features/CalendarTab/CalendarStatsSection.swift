@@ -9,6 +9,8 @@ struct CalendarStatsSection: View {
     let caption: Text
     let nutrientAverages: [NutrientPeriodAverage]
     let settings: UserSettings?
+    /// Tap on a blurred teaser nutrient (Stage 2) — the tab shows the paywall.
+    var onLockedNutrientTap: () -> Void = {}
 
     var body: some View {
         VStack(alignment: .leading, spacing: 0) {
@@ -21,7 +23,8 @@ struct CalendarStatsSection: View {
             }
 
             if !nutrientAverages.isEmpty {
-                CalendarNutrientHistoryCard(averages: nutrientAverages, caption: caption)
+                CalendarNutrientHistoryCard(averages: nutrientAverages, caption: caption,
+                                            onLockedTap: onLockedNutrientTap)
                     .padding(.top, 12)
             }
 

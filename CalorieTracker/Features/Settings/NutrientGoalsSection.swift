@@ -14,7 +14,7 @@ struct NutrientGoalsSection: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
             if !PremiumGate.isPremium(settings: settings) {
-                NutrientsUpsellCard { showPaywall = true }
+                NutrientsUpsellCard(settings: settings) { showPaywall = true }
                     .padding(.top, 2)
             }
             ForEach(NutrientGroup.allCases) { group in

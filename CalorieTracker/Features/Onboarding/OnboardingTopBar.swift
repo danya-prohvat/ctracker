@@ -1,13 +1,14 @@
 import SwiftUI
 
 /// Onboarding top bar: Back chevron (hidden on the first step and the timed
-/// calculating interlude), thin progress bar and the small Skip.
+/// interlude), thin progress bar and — on Welcome only — the small Skip.
 struct OnboardingTopBar: View {
     /// 0...1 share of the flow already reached.
     let progress: Double
     let canGoBack: Bool
     let onBack: () -> Void
-    let onSkip: () -> Void
+    /// nil hides Skip (every quiz step but Welcome, user task 2026-11-12).
+    let onSkip: (() -> Void)?
 
     var body: some View {
         HStack(spacing: 16) {
@@ -35,9 +36,12 @@ struct OnboardingTopBar: View {
             }
             .frame(height: 4)
 
-            Button("Skip", action: onSkip)
-                .font(.subheadline.weight(.medium))
-                .foregroundStyle(Theme.textSecondary)
+            if let onSkip {
+                Button("Skip", action: onSkip)
+                    .font(.subheadline.weight(.medium))
+                    .foregroundStyle(Theme.textSecondary)
+                    .transition(.opacity)
+            }
         }
         .frame(minHeight: 32)
         .padding(.horizontal, 20)

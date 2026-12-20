@@ -70,18 +70,18 @@ struct RemindersSettingsView: View {
 
     private var scheduleCard: some View {
         VStack(spacing: 0) {
-            scheduleRow(hour: MealReminderScheduler.afternoonHour,
+            scheduleRow(minutes: settings.lunchReminderMinutes,
                         text: "Only if nothing is logged yet")
             SettingsRowDivider()
-            scheduleRow(hour: MealReminderScheduler.eveningHour,
+            scheduleRow(minutes: settings.dinnerReminderMinutes,
                         text: "If you're still well under your calorie goal")
         }
         .glassCard(cornerRadius: Theme.cornerRadius)
     }
 
-    private func scheduleRow(hour: Int, text: LocalizedStringKey) -> some View {
+    private func scheduleRow(minutes: Int, text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(RemindersSchedule.time(hour, locale: locale))
+            Text(RemindersSchedule.time(minutes: minutes, locale: locale))
                 .font(.callout.weight(.semibold).monospacedDigit())
                 .foregroundStyle(Theme.textPrimary)
                 .frame(minWidth: 56, alignment: .leading)

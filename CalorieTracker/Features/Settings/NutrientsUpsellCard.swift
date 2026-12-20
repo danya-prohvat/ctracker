@@ -2,13 +2,15 @@ import SwiftUI
 
 /// Soft green card above the nutrient groups for free users (user decision
 /// 2026-11-12): "Track all 37 nutrients · 4 free, 33 with Premium" → paywall.
-/// Counts come from the catalog and `PremiumGate.freeNutrientIDs`, never
-/// hardcoded. Hidden for premium users (see `NutrientGoalsSection`).
+/// Counts come from the catalog and `NutrientAccessPolicy.freeSet` (the
+/// staples plus the free key nutrient), never hardcoded. Hidden for premium
+/// users (see `NutrientGoalsSection`).
 struct NutrientsUpsellCard: View {
+    let settings: UserSettings
     let action: () -> Void
 
     private var total: Int { NutrientCatalog.all.count }
-    private var free: Int { PremiumGate.freeNutrientIDs.count }
+    private var free: Int { NutrientAccessPolicy.freeSet(settings: settings).count }
 
     var body: some View {
         Button(action: action) {
@@ -41,7 +43,7 @@ struct NutrientsUpsellCard: View {
 #Preview {
     ZStack {
         AppBackground()
-        NutrientsUpsellCard {}
+        NutrientsUpsellCard(settings: UserSettings()) {}
             .padding(20)
     }
 }
@@ -49,7 +51,7 @@ struct NutrientsUpsellCard: View {
 #Preview("Dark") {
     ZStack {
         AppBackground()
-        NutrientsUpsellCard {}
+        NutrientsUpsellCard(settings: UserSettings()) {}
             .padding(20)
     }
     .preferredColorScheme(.dark)

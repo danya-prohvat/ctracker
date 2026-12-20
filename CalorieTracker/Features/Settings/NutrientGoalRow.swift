@@ -23,9 +23,14 @@ struct NutrientGoalRow: View {
         HStack(spacing: 12) {
             tile
             VStack(alignment: .leading, spacing: 4) {
-                Text(def.nameKey)
-                    .font(.callout)
-                    .foregroundStyle(Theme.textPrimary)
+                HStack(spacing: 6) {
+                    Text(def.nameKey)
+                        .font(.callout)
+                        .foregroundStyle(Theme.textPrimary)
+                    if settings.keyNutrientIDs.contains(def.id) {
+                        keyBadge
+                    }
+                }
                 if isOn {
                     stepperLine
                     if let hint = def.hint {
@@ -97,6 +102,17 @@ struct NutrientGoalRow: View {
             return Text(verbatim: Format.nutrient(goal, unit: def.unit))
         }
         return Text(verbatim: "—")
+    }
+
+    /// Marks a nutrient derived from the user's focuses (Stage 2).
+    private var keyBadge: some View {
+        Text("Key")
+            .font(.caption2.weight(.semibold))
+            .foregroundStyle(Theme.accentDeep)
+            .padding(.horizontal, 6)
+            .padding(.vertical, 2)
+            .background(Theme.accentSoft, in: Capsule())
+            .badgeFit()
     }
 
     private var limitBadge: some View {

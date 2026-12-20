@@ -3,9 +3,11 @@ import SwiftData
 import UserNotifications
 
 /// Plans the two daily "smart" meal reminders (user decision 2026-07-19):
-/// 14:00 — only when nothing is logged for that day yet; 20:00 — nothing
-/// logged → nudge to log, logged under 80% of the calorie goal → says how
-/// many kcal are left, at/over 80% → stays silent.
+/// lunch time — only when nothing is logged for that day yet; dinner time —
+/// nothing logged → nudge to log, logged under 80% of the calorie goal → says
+/// how many kcal are left, at/over 80% → stays silent. The times default to
+/// 14:00 / 20:00; onboarding v2 (2026-11-12) lets the user pick them
+/// (`UserSettings.reminderLunchMinutes` / `reminderDinnerMinutes`).
 ///
 /// Local notifications can't evaluate conditions at delivery time, so the
 /// next 7 days are planned ahead from the current diary state and fully
@@ -16,9 +18,10 @@ enum MealReminderScheduler {
     /// Pre-2026-07-19 user-configured meal reminders — cleaned up on every pass.
     private static let legacyIDPrefix = "settings.mealReminder."
 
-    /// Fire hours — internal so Settings can describe the schedule.
-    static let afternoonHour = 14
-    static let eveningHour = 20
+    /// Default fire times, minutes from midnight — used when the user never
+    /// picked their own in onboarding.
+    static let defaultLunchMinutes = 14 * 60
+    static let defaultDinnerMinutes = 20 * 60
     private static let daysPlanned = 7
     private static let goalFraction = 0.8
 
@@ -51,6 +54,8 @@ enum MealReminderScheduler {
         let requests = plan(
             todayCalories: todayCalories(in: context),
             calorieGoal: settings.calorieGoal,
+            lunchMinutes: settings.lunchReminderMinutes,
+            dinnerMinutes: settings.dinnerReminderMinutes,
             now: Date(),
             bundle: AppLanguage.bundle(for: settings.languageCode)
         )
@@ -79,7 +84,8 @@ enum MealReminderScheduler {
     /// "nothing logged" variants — logging requires opening the app, which
     /// triggers a full replan anyway.
     private static func plan(
-        todayCalories: Double?, calorieGoal: Double?, now: Date, bundle: Bundle
+        todayCalories: Double?, calorieGoal: Double?,
+        lunchMinutes: Int, dinnerMinutes: Int, now: Date, bundle: Bundle
     ) -> [UNNotificationRequest] {
         let calendar = Calendar.current
         var requests: [UNNotificationRequest] = []
@@ -90,7 +96,7 @@ enum MealReminderScheduler {
             let logged = offset == 0 ? todayCalories : nil
 
             if logged == nil,
-               let fire = fireDate(hour: afternoonHour, of: day, calendar: calendar),
+               let fire = fireDate(minutes: lunchMinutes, of: day, calendar: calendar),
                fire > now {
                 requests.append(request(
                     id: idPrefix + "afternoon." + key,
@@ -104,7 +110,7 @@ enum MealReminderScheduler {
                 ))
             }
 
-            if let fire = fireDate(hour: eveningHour, of: day, calendar: calendar),
+            if let fire = fireDate(minutes: dinnerMinutes, of: day, calendar: calendar),
                fire > now,
                let body = eveningBody(logged: logged, goal: calorieGoal, bundle: bundle) {
                 requests.append(request(
@@ -132,8 +138,8 @@ enum MealReminderScheduler {
         )
     }
 
-    private static func fireDate(hour: Int, of day: Date, calendar: Calendar) -> Date? {
-        calendar.date(bySettingHour: hour, minute: 0, second: 0, of: day)
+    private static func fireDate(minutes: Int, of day: Date, calendar: Calendar) -> Date? {
+        calendar.date(bySettingHour: minutes / 60, minute: minutes % 60, second: 0, of: day)
     }
 
     private static func request(

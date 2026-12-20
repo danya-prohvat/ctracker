@@ -25,6 +25,8 @@ struct SettingsAppearanceRow: View {
             .labelsHidden()
             // Value text reads like the Language row's value, not like a link.
             .tint(Theme.textTertiary)
+            // Ideal width, never a wrapped value (same fix as the Units row).
+            .fixedSize()
         }
         .settingsIconRowPadding()
     }

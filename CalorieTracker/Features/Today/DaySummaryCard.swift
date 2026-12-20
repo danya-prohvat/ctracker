@@ -81,6 +81,12 @@ struct DaySummaryCard: View {
                 .frame(maxWidth: .infinity)
             }
 
+            // Key nutrients from the chosen focuses (Stage 2): always open,
+            // above the collapsed full list; teaser rows open the paywall.
+            if let settings, !settings.keyNutrientIDs.isEmpty {
+                KeyNutrientsSection(entries: entries, settings: settings)
+            }
+
             if let settings, !settings.enabledNutrientIDs(on: dayKey).isEmpty {
                 VitaminsMineralsSection(entries: entries, settings: settings, dayKey: dayKey)
             }

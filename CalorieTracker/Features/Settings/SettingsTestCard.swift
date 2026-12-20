@@ -13,6 +13,7 @@ struct SettingsTestCard: View {
     @State private var seedNote: LocalizedStringKey?
     @State private var onboardingNote: LocalizedStringKey?
     @State private var showScheduled = false
+    @State private var showSamplePaywall = false
     @State private var reviewNote: LocalizedStringKey?
     @State private var adsGraceNote: LocalizedStringKey?
     /// The override itself, not the live premium flag: a fresh install shows
@@ -58,6 +59,19 @@ struct SettingsTestCard: View {
                 onboardingNote = "Restart the app"
             }
             SettingsRowDivider()
+            actionRow(
+                "Reset focuses",
+                note: settings.keyNutrientIDs.isEmpty ? "None" : "\(settings.keyNutrientIDs.count) key"
+            ) {
+                settings.profileFocuses = []
+                settings.keyNutrientIDs = []
+                try? context.save()
+            }
+            SettingsRowDivider()
+            actionRow("Show post-onboarding paywall with sample context", note: nil) {
+                showSamplePaywall = true
+            }
+            SettingsRowDivider()
             actionRow("Scheduled notifications", note: nil) {
                 showScheduled = true
             }
@@ -83,6 +97,9 @@ struct SettingsTestCard: View {
         .glassCard(cornerRadius: Theme.cornerRadius)
         .adaptiveSheet(isPresented: $showScheduled) {
             PendingNotificationsSheet()
+        }
+        .fullScreenCover(isPresented: $showSamplePaywall) {
+            PaywallView(showsCloseButton: true, context: .sample).presentationLanguage()
         }
     }
 

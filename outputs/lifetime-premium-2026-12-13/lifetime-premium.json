@@ -1,0 +1,1520 @@
+{
+  "metadata": {
+    "extracted_at": "2026-12-13T06:31:19+02:00",
+    "source_url": "https://appstoreconnect.apple.com/apps/6759148967/distribution/iaps/6768884910",
+    "app_name": "Pill and Vitamin Reminder",
+    "app_apple_id": "6759148967",
+    "reference_name": "Lifetime Premium",
+    "product_id": "com.pillowt.app.lifetime",
+    "in_app_purchase_apple_id": "6768884910",
+    "type": "Non-Consumable",
+    "status": "Approved",
+    "family_sharing_enabled": false,
+    "availability": "All countries or regions selected",
+    "availability_country_count": 175,
+    "automatically_available_in_future_territories": true,
+    "base_country": "Panama",
+    "base_currency": "USD",
+    "base_price": "19.99",
+    "price_schedule": [
+      "Current Price"
+    ],
+    "upcoming_price_changes_displayed": false,
+    "prices_may_adjust_automatically": false,
+    "offer_codes": "No existing offers displayed; Create Offer button only",
+    "promotional_image_uploaded": false,
+    "tax_category": "Match to parent app",
+    "review_notes": "",
+    "review_screenshot": "review-screenshot.png",
+    "review_screenshot_source": "https://is1-ssl.mzstatic.com/image/thumb/2RTNzbi_-WDM4mh7v2WNuQ/1320x2868bb.png",
+    "review_screenshot_dimensions": [
+      1320,
+      2868
+    ],
+    "review_screenshot_lifetime_price_text": "$79.99",
+    "review_screenshot_note": "Static review image shows $79.99; authoritative current country prices are in Apple-Current-Price.csv",
+    "localization_count": 42,
+    "currency_count": 43
+  },
+  "localizations": [
+    {
+      "locale": "ar-SA",
+      "language": "Arabic",
+      "display_name": "مدى الحياة",
+      "description": "دفعة واحدة. كل المميزات للأبد، بدون إعلانات"
+    },
+    {
+      "locale": "bn-BD",
+      "language": "Bangla",
+      "display_name": "আজীবন",
+      "description": "একবার পেমেন্ট। অসীম ওষুধ, বিশ্লেষণ, PDF, বিজ্ঞাপন নেই"
+    },
+    {
+      "locale": "ca",
+      "language": "Catalan",
+      "display_name": "Per sempre",
+      "description": "Pagament únic. Fàrmacs ∞, anàlisi, PDF, 0 anuncis"
+    },
+    {
+      "locale": "zh-Hans",
+      "language": "Chinese (Simplified)",
+      "display_name": "终身",
+      "description": "一次付费，永久使用全部功能，无广告"
+    },
+    {
+      "locale": "zh-Hant",
+      "language": "Chinese (Traditional)",
+      "display_name": "終身",
+      "description": "一次付費，永久使用全部功能，無廣告"
+    },
+    {
+      "locale": "hr",
+      "language": "Croatian",
+      "display_name": "Doživotno",
+      "description": "Jedna uplata: lijekovi bez limita, uvidi, PDF, 0 oglasa"
+    },
+    {
+      "locale": "cs",
+      "language": "Czech",
+      "display_name": "Doživotní",
+      "description": "Jednorázová platba. Vše bez limitu, PDF, bez reklam"
+    },
+    {
+      "locale": "da",
+      "language": "Danish",
+      "display_name": "Livstid",
+      "description": "Engangskøb: medicin uden loft, indsigt, PDF, 0 reklamer"
+    },
+    {
+      "locale": "nl-NL",
+      "language": "Dutch",
+      "display_name": "Levenslang",
+      "description": "Eenmalige aankoop. Alles onbeperkt, PDF, geen reclame"
+    },
+    {
+      "locale": "en-AU",
+      "language": "English (Australia)",
+      "display_name": "Lifetime",
+      "description": "Pay once. Unlimited meds, insights, PDF, no ads"
+    },
+    {
+      "locale": "en-CA",
+      "language": "English (Canada)",
+      "display_name": "Lifetime",
+      "description": "Pay once. Unlimited meds, insights, PDF, no ads"
+    },
+    {
+      "locale": "en-GB",
+      "language": "English (U.K.)",
+      "display_name": "Lifetime",
+      "description": "Pay once. Unlimited meds, insights, PDF, no ads"
+    },
+    {
+      "locale": "en-US",
+      "language": "English (U.S.)",
+      "display_name": "Lifetime",
+      "description": "Pay once. Unlimited meds, insights, PDF, no ads"
+    },
+    {
+      "locale": "fi",
+      "language": "Finnish",
+      "display_name": "Elinikäinen",
+      "description": "Kertaosto. Kaikki rajaton, PDF, ei mainoksia"
+    },
+    {
+      "locale": "fr-FR",
+      "language": "French",
+      "display_name": "À vie",
+      "description": "Achat unique. Tout illimité, PDF, sans pub"
+    },
+    {
+      "locale": "fr-CA",
+      "language": "French (Canada)",
+      "display_name": "À vie",
+      "description": "Achat unique. Médicaments illimités, stats, PDF, 0 pub"
+    },
+    {
+      "locale": "de-DE",
+      "language": "German",
+      "display_name": "Lebenslang",
+      "description": "Einmalkauf. Alle Funktionen für immer, werbefrei"
+    },
+    {
+      "locale": "el",
+      "language": "Greek",
+      "display_name": "Εφ' όρου ζωής",
+      "description": "Μία αγορά. Όλα απεριόριστα, PDF, χωρίς διαφημίσεις"
+    },
+    {
+      "locale": "he",
+      "language": "Hebrew",
+      "display_name": "לכל החיים",
+      "description": "רכישה חד-פעמית. כל התכונות לתמיד, ללא פרסומות"
+    },
+    {
+      "locale": "hi",
+      "language": "Hindi",
+      "display_name": "आजीवन",
+      "description": "एक बार खरीदें, सभी सुविधाएँ हमेशा के लिए "
+    },
+    {
+      "locale": "hu",
+      "language": "Hungarian",
+      "display_name": "Örökös",
+      "description": "Egyszeri díj. Gyógyszer ∞, elemzés, PDF, reklámmentes"
+    },
+    {
+      "locale": "id",
+      "language": "Indonesian",
+      "display_name": "Seumur Hidup",
+      "description": "Beli sekali, semua fitur selamanya, tanpa iklan"
+    },
+    {
+      "locale": "it",
+      "language": "Italian",
+      "display_name": "A vita",
+      "description": "Acquisto unico. Tutto illimitato, PDF, no pub"
+    },
+    {
+      "locale": "ja",
+      "language": "Japanese",
+      "display_name": "買い切り",
+      "description": "一度の購入で永久に全機能、広告なし"
+    },
+    {
+      "locale": "ko",
+      "language": "Korean",
+      "display_name": "평생 이용",
+      "description": "한 번 결제, 모든 기능 평생, 광고 없음 "
+    },
+    {
+      "locale": "ms",
+      "language": "Malay",
+      "display_name": "Seumur Hidup",
+      "description": "Beli sekali, semua ciri selamanya, tiada iklan"
+    },
+    {
+      "locale": "no",
+      "language": "Norwegian",
+      "display_name": "Livstid",
+      "description": "Engangskjøp. Alt ubegrenset, PDF, ingen annonser"
+    },
+    {
+      "locale": "pl",
+      "language": "Polish",
+      "display_name": "Dożywotni",
+      "description": "Płać raz. Wszystko bez limitu, PDF, bez reklam"
+    },
+    {
+      "locale": "pt-BR",
+      "language": "Portuguese (Brazil)",
+      "display_name": "Vitalício",
+      "description": "Compra única: remédios sem limite, análise, PDF, 0 pub"
+    },
+    {
+      "locale": "pt-PT",
+      "language": "Portuguese (Portugal)",
+      "display_name": "Vitalício",
+      "description": "Compra única. Tudo ilimitado, PDF, s/ads"
+    },
+    {
+      "locale": "ro",
+      "language": "Romanian",
+      "display_name": "Pe viață",
+      "description": "Plată unică: medicamente fără limită, date, PDF, 0 pub"
+    },
+    {
+      "locale": "ru",
+      "language": "Russian",
+      "display_name": "Навсегда",
+      "description": "Разово. Безлимит, аналитика, PDF, без рекламы"
+    },
+    {
+      "locale": "sk",
+      "language": "Slovak",
+      "display_name": "Doživotne",
+      "description": "Jednorazová platba. Všetko bez limitu, PDF, bez reklám"
+    },
+    {
+      "locale": "sl-SI",
+      "language": "Slovenian",
+      "display_name": "Doživljenjsko",
+      "description": "Enkratno: neomejeno zdravil, vpogledi, PDF, 0 oglasov"
+    },
+    {
+      "locale": "es-MX",
+      "language": "Spanish (Mexico)",
+      "display_name": "De por vida",
+      "description": "Pago único. Todo ilimitado, PDF, sin ads"
+    },
+    {
+      "locale": "es-ES",
+      "language": "Spanish (Spain)",
+      "display_name": "De por vida",
+      "description": "Pago único. Todo ilimitado, PDF, sin ads"
+    },
+    {
+      "locale": "sv",
+      "language": "Swedish",
+      "display_name": "Livstid",
+      "description": "Engångsköp: läkemedel utan tak, insikter, PDF, 0 reklam"
+    },
+    {
+      "locale": "th",
+      "language": "Thai",
+      "display_name": "ตลอดชีพ",
+      "description": "จ่ายครั้งเดียว ใช้ตลอดชีพ ไม่มีโฆษณา"
+    },
+    {
+      "locale": "tr",
+      "language": "Turkish",
+      "display_name": "Ömür Boyu",
+      "description": "Tek seferlik. Sınırsız ilaç, PDF, reklamsız"
+    },
+    {
+      "locale": "uk",
+      "language": "Ukrainian",
+      "display_name": "Назавжди",
+      "description": "Разово. Безліміт ліків, аналітика, PDF, без реклами"
+    },
+    {
+      "locale": "ur-PK",
+      "language": "Urdu",
+      "display_name": "تاحیات",
+      "description": "ایک بار ادائیگی۔ لامحدود ادویات، تجزیہ، PDF، بلا اشتہار"
+    },
+    {
+      "locale": "vi",
+      "language": "Vietnamese",
+      "display_name": "Trọn đời",
+      "description": "Mua một lần, dùng mãi mãi, no ads"
+    }
+  ],
+  "current_prices": [
+    {
+      "Countries or Regions": "Panama",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Afghanistan",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Albania",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Algeria",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Angola",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Anguilla",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Antigua and Barbuda",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Argentina",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Armenia",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Australia",
+      "Currency Code": "AUD",
+      "Price": "49.99",
+      "Proceeds": "38.63",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Austria",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.24",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Azerbaijan",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.52",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bahamas",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "23.17",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bahrain",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "23.17",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Barbados",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "14.46",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Belarus",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Belgium",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.07",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Belize",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Benin",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.64",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bermuda",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "25.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bhutan",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "9.71",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bolivia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bosnia and Herzegovina",
+      "Currency Code": "EUR",
+      "Price": "15.99",
+      "Proceeds": "11.62",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Botswana",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.92",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Brazil",
+      "Currency Code": "BRL",
+      "Price": "89.9",
+      "Proceeds": "66.77",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "British Virgin Islands",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Brunei",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "25.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Bulgaria",
+      "Currency Code": "EUR",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Burkina Faso",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Cambodia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "9.27",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Cameroon",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.51",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Canada",
+      "Currency Code": "CAD",
+      "Price": "39.99",
+      "Proceeds": "33.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Cape Verde",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Cayman Islands",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "25.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Chad",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Chile",
+      "Currency Code": "CLP",
+      "Price": "24990",
+      "Proceeds": "17850",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "China mainland",
+      "Currency Code": "CNY",
+      "Price": "128.0",
+      "Proceeds": "107.83",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Colombia",
+      "Currency Code": "COP",
+      "Price": "81900.0",
+      "Proceeds": "58500.0",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Congo, Democratic Republic of the",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Congo, Republic of the",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.64",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Costa Rica",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Côte d’Ivoire",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.38",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Croatia",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Cyprus",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.42",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Czech Republic",
+      "Currency Code": "CZK",
+      "Price": "649.0",
+      "Proceeds": "455.91",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Denmark",
+      "Currency Code": "DKK",
+      "Price": "249.0",
+      "Proceeds": "169.32",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Dominica",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Dominican Republic",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Ecuador",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Egypt",
+      "Currency Code": "EGP",
+      "Price": "699.99",
+      "Proceeds": "521.92",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "El Salvador",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Estonia",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "13.7",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Eswatini",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Fiji",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Finland",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "20.31",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "France",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.24",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Gabon",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Gambia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Georgia",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.52",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Germany",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.42",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Ghana",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Greece",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "13.7",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Grenada",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Guatemala",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Guinea-Bissau",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Guyana",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Honduras",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Hong Kong",
+      "Currency Code": "HKD",
+      "Price": "228.0",
+      "Proceeds": "193.8",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Hungary",
+      "Currency Code": "HUF",
+      "Price": "10990",
+      "Proceeds": "7356",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Iceland",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "20.56",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "India",
+      "Currency Code": "INR",
+      "Price": "1199.0",
+      "Proceeds": "863.69",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Indonesia",
+      "Currency Code": "IDR",
+      "Price": "219000",
+      "Proceeds": "167703",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Iraq",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Ireland",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "20.72",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Israel",
+      "Currency Code": "ILS",
+      "Price": "129.9",
+      "Proceeds": "110.42",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Italy",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "20.81",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Jamaica",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Japan",
+      "Currency Code": "JPY",
+      "Price": "5000",
+      "Proceeds": "3864",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Jordan",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Kazakhstan",
+      "Currency Code": "KZT",
+      "Price": "9990.0",
+      "Proceeds": "7320.26",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Kenya",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.77",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Korea, Republic of",
+      "Currency Code": "KRW",
+      "Price": "44900",
+      "Proceeds": "34695",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Kosovo",
+      "Currency Code": "EUR",
+      "Price": "15.99",
+      "Proceeds": "11.52",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Kuwait",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "25.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Kyrgyzstan",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "9.1",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Laos",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "9.27",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Latvia",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "14.04",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Lebanon",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Liberia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Libya",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Lithuania",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "14.04",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Luxembourg",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.79",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Macau",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "25.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Madagascar",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Malawi",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Malaysia",
+      "Currency Code": "MYR",
+      "Price": "79.9",
+      "Proceeds": "62.88",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Maldives",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Mali",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Malta",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.6",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Mauritania",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Mauritius",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.82",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Mexico",
+      "Currency Code": "MXN",
+      "Price": "349.0",
+      "Proceeds": "255.73",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Micronesia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Moldova",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Mongolia",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Montenegro",
+      "Currency Code": "EUR",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Montserrat",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Morocco",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Mozambique",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Myanmar",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Namibia",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Naoero",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Nepal",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.84",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Netherlands",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.07",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "New Zealand",
+      "Currency Code": "NZD",
+      "Price": "59.99",
+      "Proceeds": "44.34",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Nicaragua",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Niger",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Nigeria",
+      "Currency Code": "NGN",
+      "Price": "19900.0",
+      "Proceeds": "15734.88",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "North Macedonia",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Norway",
+      "Currency Code": "NOK",
+      "Price": "399.0",
+      "Proceeds": "271.32",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Oman",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "24.28",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Pakistan",
+      "Currency Code": "PKR",
+      "Price": "3300.0",
+      "Proceeds": "2805.0",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Palau",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Papua New Guinea",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Paraguay",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Peru",
+      "Currency Code": "PEN",
+      "Price": "69.9",
+      "Proceeds": "50.35",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Philippines",
+      "Currency Code": "PHP",
+      "Price": "799.0",
+      "Proceeds": "606.38",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Poland",
+      "Currency Code": "PLN",
+      "Price": "109.99",
+      "Proceeds": "76.01",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Portugal",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "13.81",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Qatar",
+      "Currency Code": "QAR",
+      "Price": "109.99",
+      "Proceeds": "93.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Romania",
+      "Currency Code": "RON",
+      "Price": "89.99",
+      "Proceeds": "63.22",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Russia",
+      "Currency Code": "RUB",
+      "Price": "1790.0",
+      "Proceeds": "1247.13",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Rwanda",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.64",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "São Tomé and Príncipe",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Saudi Arabia",
+      "Currency Code": "SAR",
+      "Price": "129.99",
+      "Proceeds": "96.08",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Senegal",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.64",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Serbia",
+      "Currency Code": "EUR",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Seychelles",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Sierra Leone",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Singapore",
+      "Currency Code": "SGD",
+      "Price": "44.98",
+      "Proceeds": "35.08",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Slovakia",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "13.81",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Slovenia",
+      "Currency Code": "EUR",
+      "Price": "19.99",
+      "Proceeds": "13.93",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Solomon Islands",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "South Africa",
+      "Currency Code": "ZAR",
+      "Price": "349.99",
+      "Proceeds": "258.69",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Spain",
+      "Currency Code": "EUR",
+      "Price": "29.99",
+      "Proceeds": "21.02",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Sri Lanka",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "St. Kitts and Nevis",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "St. Lucia",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "St. Vincent and the Grenadines",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Suriname",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "12.36",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Sweden",
+      "Currency Code": "SEK",
+      "Price": "399.0",
+      "Proceeds": "271.32",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Switzerland",
+      "Currency Code": "CHF",
+      "Price": "30.0",
+      "Proceeds": "23.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Taiwan",
+      "Currency Code": "TWD",
+      "Price": "1000",
+      "Proceeds": "785",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Tajikistan",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.94",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Tanzania",
+      "Currency Code": "TZS",
+      "Price": "36900.0",
+      "Proceeds": "25783.09",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Thailand",
+      "Currency Code": "THB",
+      "Price": "599.0",
+      "Proceeds": "475.84",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Tonga",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "13.59",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Trinidad and Tobago",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Tunisia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Türkiye",
+      "Currency Code": "TRY",
+      "Price": "799.99",
+      "Proceeds": "538.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Turkmenistan",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Turks and Caicos Islands",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.99",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Uganda",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.21",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Ukraine",
+      "Currency Code": "USD",
+      "Price": "15.99",
+      "Proceeds": "11.33",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "United Arab Emirates",
+      "Currency Code": "AED",
+      "Price": "119.99",
+      "Proceeds": "97.13",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "United Kingdom",
+      "Currency Code": "GBP",
+      "Price": "29.99",
+      "Proceeds": "21.18",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "United States",
+      "Currency Code": "USD",
+      "Price": "29.99",
+      "Proceeds": "25.49",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Uruguay",
+      "Currency Code": "USD",
+      "Price": "19.99",
+      "Proceeds": "16.72",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Uzbekistan",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "9.1",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Vanuatu",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Venezuela",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Vietnam",
+      "Currency Code": "VND",
+      "Price": "299000",
+      "Proceeds": "228735",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Yemen",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "10.19",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Zambia",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.79",
+      "May Adjust Automatically": "N"
+    },
+    {
+      "Countries or Regions": "Zimbabwe",
+      "Currency Code": "USD",
+      "Price": "11.99",
+      "Proceeds": "8.38",
+      "May Adjust Automatically": "N"
+    }
+  ]
+}
