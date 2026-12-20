@@ -3,52 +3,119 @@ import StoreKit
 import SwiftData
 import UIKit
 
-/// Asks iOS for the App Store rating dialog (`AppStore.requestReview`) on two
-/// independent triggers (user decision 2026-07-21):
-/// 1. App open on day 2/5/14/21/31/62/93 since first launch, if the store
-///    already holds at least one product or diary entry.
-/// 2. Today lands in the green zone (75–105% of the calorie goal) on day
-///    1/3/7/14/21/31/62/93 since first launch.
-/// Day 1 = the first-launch day. Each trigger-day fires at most once; iOS
-/// itself decides whether the dialog actually appears (max 3 per year), so
-/// this only *requests* — repeat requests are ignored by the system. State
-/// lives in UserDefaults: review prompts are a per-device concern and must
-/// not sync via CloudKit.
+/// System App Store rating request (`AppStore.requestReview`), user decision
+/// 2026-12-20 — replaces the calendar days since install (2026-07-21).
+///
+/// - Three counters (`ReviewCounter`): open days, logged days, green days,
+///   each with its own thresholds (`ReviewMilestones`).
+/// - Open-day trigger: ~1.5 s after the scene becomes active, only once the
+///   user has a product or a diary entry. Logged/green triggers: ~1 s after a
+///   log or an entry edit, once the sheet is gone.
+/// - A threshold counts once the counter is equal or greater. A request that
+///   can't be made right now doesn't burn: the threshold waits for the next
+///   trigger. One request closes every threshold reached so far.
+/// - At least 3 days between two requests, shared by all counters.
+/// - After a Pro purchase: a request ~1.75 s after the paywall closes,
+///   regardless of the pause — and it starts the pause.
+/// - Never during onboarding or over a paywall, offer or any other sheet.
+///
+/// iOS still decides whether the dialog appears (max 3 per 365 days; always
+/// in development builds, never in TestFlight).
 @MainActor
 enum ReviewPromptService {
-    private static let openDays: Set<Int> = [2, 5, 14, 21, 31, 62, 93]
-    private static let greenDays: Set<Int> = [1, 3, 7, 14, 21, 31, 62, 93]
-    private static let greenZone = 0.75...1.05
+    static let greenZone = 0.75...1.05
+    /// Minimum pause between two requests, whatever triggered them.
+    static let cooldown: TimeInterval = 3 * 24 * 60 * 60
 
-    private static let firstLaunchKey = "review.firstLaunchAt"
-    private static let consumedKey = "review.consumedTriggers"
+    // Internal, not private: the DEBUG extension resets them.
+    nonisolated static let lastRequestKey = "review.v2.lastRequestAt"
+    nonisolated static let pendingPurchaseKey = "review.v2.pendingPurchase"
 
-    /// Both triggers — call on every scene activation.
-    static func checkOnActivation(in context: ModelContext) {
-        checkAppOpen(in: context)
-        checkGreenZone(in: context)
+    // MARK: - Triggers
+
+    /// Scene became active: today counts as an open day; the request check
+    /// follows 1.5 s later.
+    static func appBecameActive(in context: ModelContext) {
+        ReviewPromptMigration.runIfNeeded(in: context)
+        ReviewCounter.openDays.record(day: DayKey.today)
+        schedule(after: .milliseconds(1500), in: context, requiresData: true)
     }
 
-    /// Green-zone trigger only — call after a diary mutation for today.
-    /// Deletes are not hooked on purpose: prompting right after a removal
-    /// feels off, and the next activation re-checks the day anyway.
-    static func checkGreenZone(in context: ModelContext) {
-        let day = dayNumber
-        guard greenDays.contains(day), !isConsumed("green.\(day)") else { return }
-        guard let goal = UserSettings.current(in: context).calorieGoal, goal > 0 else { return }
-        let today = DayKey.today
-        let descriptor = FetchDescriptor<DiaryEntry>(predicate: #Predicate { $0.dayKey == today })
+    /// An entry was logged or edited for `dayKey`: the day counts as logged,
+    /// and as green when its total now sits in the green zone. The request
+    /// check follows ~1 s later, once the logging sheet has closed.
+    static func diaryChanged(dayKey: String, in context: ModelContext) {
+        ReviewPromptMigration.runIfNeeded(in: context)
+        ReviewCounter.loggedDays.record(day: dayKey)
+        if isGreen(dayKey, in: context) {
+            ReviewCounter.greenDays.record(day: dayKey)
+        }
+        schedule(after: .seconds(1), in: context, requiresData: false)
+    }
+
+    /// A Pro purchase (subscription or lifetime) succeeded on the paywall.
+    /// The request waits for the paywall to close (`paywallClosed`); until it
+    /// is made, it stays pending across triggers and launches.
+    nonisolated static func notePurchase() {
+        UserDefaults.standard.set(true, forKey: pendingPurchaseKey)
+    }
+
+    /// The paywall is gone: after a purchase, ask 1.75 s later.
+    static func paywallClosed(in context: ModelContext) {
+        guard UserDefaults.standard.bool(forKey: pendingPurchaseKey) else { return }
+        schedule(after: .milliseconds(1750), in: context, requiresData: false)
+    }
+
+    // MARK: - Decision
+
+    private static func schedule(after delay: Duration, in context: ModelContext, requiresData: Bool) {
+        Task { @MainActor in
+            try? await Task.sleep(for: delay)
+            requestIfDue(in: context, requiresData: requiresData)
+        }
+    }
+
+    /// The single decision point. Nothing is consumed unless a request is
+    /// actually made, so a blocked or paused threshold waits for the next
+    /// trigger instead of burning.
+    private static func requestIfDue(in context: ModelContext, requiresData: Bool) {
+        guard let scene = presentableScene(in: context) else { return }
+        let defaults = UserDefaults.standard
+        // The post-purchase request skips the pause and the other conditions.
+        if !defaults.bool(forKey: pendingPurchaseKey) {
+            guard !isPaused, ReviewCounter.allCases.contains(where: \.hasPending) else { return }
+            if requiresData && !hasAnyData(in: context) { return }
+        }
+        defaults.set(false, forKey: pendingPurchaseKey)
+        defaults.set(Date().timeIntervalSince1970, forKey: lastRequestKey)
+        ReviewCounter.allCases.forEach { $0.consumeReached() }
+        AppStore.requestReview(in: scene)
+    }
+
+    /// The foreground scene, if the prompt may appear now: onboarding is
+    /// finished and nothing modal is on screen — that covers the onboarding
+    /// cover, every paywall and offer sheet, and any other sheet. A sheet
+    /// that is already animating away doesn't block.
+    private static func presentableScene(in context: ModelContext) -> UIWindowScene? {
+        guard UserSettings.current(in: context).onboardingCompleted else { return nil }
+        let scene = UIApplication.shared.connectedScenes
+            .compactMap { $0 as? UIWindowScene }
+            .first { $0.activationState == .foregroundActive }
+        guard let scene, let root = scene.keyWindow?.rootViewController else { return nil }
+        if let modal = root.presentedViewController, !modal.isBeingDismissed { return nil }
+        return scene
+    }
+
+    private static var isPaused: Bool {
+        let last = UserDefaults.standard.double(forKey: lastRequestKey)
+        return last > 0 && Date().timeIntervalSince1970 - last < cooldown
+    }
+
+    private static func isGreen(_ dayKey: String, in context: ModelContext) -> Bool {
+        guard let goal = UserSettings.current(in: context).calorieGoal, goal > 0 else { return false }
+        let descriptor = FetchDescriptor<DiaryEntry>(predicate: #Predicate { $0.dayKey == dayKey })
         let eaten = ((try? context.fetch(descriptor)) ?? []).reduce(0) { $0 + $1.calories }
-        guard greenZone.contains(eaten / goal) else { return }
-        consume("green.\(day)")
-        requestReview()
-    }
-
-    private static func checkAppOpen(in context: ModelContext) {
-        let day = dayNumber
-        guard openDays.contains(day), !isConsumed("open.\(day)"), hasAnyData(in: context) else { return }
-        consume("open.\(day)")
-        requestReview()
+        return greenZone.contains(eaten / goal)
     }
 
     private static func hasAnyData(in context: ModelContext) -> Bool {
@@ -59,64 +126,4 @@ enum ReviewPromptService {
         entries.fetchLimit = 1
         return ((try? context.fetchCount(entries)) ?? 0) > 0
     }
-
-    /// 1-based day since first launch (day 1 = the first-launch day). Seeds the
-    /// stored date on first access, so installs that predate this feature start
-    /// counting from this build's first run.
-    private static var dayNumber: Int {
-        let defaults = UserDefaults.standard
-        var first = Date(timeIntervalSince1970: defaults.double(forKey: firstLaunchKey))
-        if first.timeIntervalSince1970 <= 0 {
-            first = Date()
-            defaults.set(first.timeIntervalSince1970, forKey: firstLaunchKey)
-        }
-        let calendar = Calendar.current
-        let days = calendar.dateComponents(
-            [.day],
-            from: calendar.startOfDay(for: first),
-            to: calendar.startOfDay(for: Date())
-        ).day ?? 0
-        return days + 1
-    }
-
-    private static func isConsumed(_ trigger: String) -> Bool {
-        (UserDefaults.standard.stringArray(forKey: consumedKey) ?? []).contains(trigger)
-    }
-
-    private static func consume(_ trigger: String) {
-        var all = UserDefaults.standard.stringArray(forKey: consumedKey) ?? []
-        all.append(trigger)
-        UserDefaults.standard.set(all, forKey: consumedKey)
-    }
-
-    /// Requests after a beat so a dismissing sheet (the log flow) settles first.
-    private static func requestReview() {
-        Task { @MainActor in
-            try? await Task.sleep(for: .seconds(1))
-            let scene = UIApplication.shared.connectedScenes
-                .compactMap { $0 as? UIWindowScene }
-                .first { $0.activationState == .foregroundActive }
-            guard let scene else { return }
-            AppStore.requestReview(in: scene)
-        }
-    }
 }
-
-#if DEBUG
-extension ReviewPromptService {
-    static var debugDayNumber: Int { dayNumber }
-
-    /// Moves the stored first launch one day back → `dayNumber` advances by 1.
-    static func debugAdvanceDay() {
-        let defaults = UserDefaults.standard
-        let stored = defaults.double(forKey: firstLaunchKey)
-        let base = stored > 0 ? stored : Date().timeIntervalSince1970
-        defaults.set(base - 86_400, forKey: firstLaunchKey)
-    }
-
-    static func debugReset() {
-        UserDefaults.standard.removeObject(forKey: consumedKey)
-        UserDefaults.standard.set(Date().timeIntervalSince1970, forKey: firstLaunchKey)
-    }
-}
-#endif

@@ -40,8 +40,8 @@ extension RootView {
                 // whenever the paywall opens (user decision 2026-08-03).
                 await PaywallQuotesCache.prefetch(settings: settings)
             }
-            // App-open + green-zone review triggers (user decision 2026-07-21).
-            ReviewPromptService.checkOnActivation(in: context)
+            // Open-day counter + rating request check (user decision 2026-12-20).
+            ReviewPromptService.appBecameActive(in: context)
             // Keep the CloudKit-store mirror in sync with the toggle —
             // applies on the next start.
             CloudSync.refresh(in: context)

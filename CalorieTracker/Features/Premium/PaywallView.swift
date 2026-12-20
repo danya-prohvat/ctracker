@@ -78,6 +78,7 @@ struct PaywallView: View {
         .onChange(of: currentSettings.isPremium) { _, premium in
             if premium { dismiss() }
         }
+        .onDisappear { ReviewPromptService.paywallClosed(in: modelContext) }
     }
 
     // MARK: - Sections
@@ -103,6 +104,9 @@ struct PaywallView: View {
         let trialDays = selectedTrialDays
         run(phase: .purchase) { service in
             try await service.purchase(selected)
+            // Rating request once the paywall has closed (user decision
+            // 2026-12-20); a cancelled or failed purchase throws above.
+            ReviewPromptService.notePurchase()
             if let trialDays {
                 TrialReminderService.schedule(trialDays: trialDays,
                                               languageCode: currentSettings.languageCode)

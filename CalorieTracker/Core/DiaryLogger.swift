@@ -39,9 +39,7 @@ enum DiaryLogger {
 
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         WidgetBridge.refresh(in: context)
-
-        if dayKey == DayKey.today {
-            ReviewPromptService.checkGreenZone(in: context)
-        }
+        // Logged-day / green-day counters + rating request check.
+        ReviewPromptService.diaryChanged(dayKey: dayKey, in: context)
     }
 }

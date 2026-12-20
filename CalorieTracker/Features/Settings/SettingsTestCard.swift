@@ -14,7 +14,8 @@ struct SettingsTestCard: View {
     @State private var onboardingNote: LocalizedStringKey?
     @State private var showScheduled = false
     @State private var showSamplePaywall = false
-    @State private var reviewNote: LocalizedStringKey?
+    /// Bumped after a rating-request action so its notes re-read UserDefaults.
+    @State private var reviewRefresh = 0
     /// The override itself, not the live premium flag: a fresh install shows
     /// it OFF even while a real subscription keeps premium on (user decision
     /// 2026-10-19). Same key `RootView.skipsEntitlementSync` reads.
@@ -58,17 +59,15 @@ struct SettingsTestCard: View {
                     .scheduleTestSeriesMinutes(languageCode: settings.languageCode)
             }
             SettingsRowDivider()
-            actionRow(
-                "Review: advance day",
-                note: reviewNote ?? "Day \(ReviewPromptService.debugDayNumber)"
-            ) {
-                ReviewPromptService.debugAdvanceDay()
-                reviewNote = "Day \(ReviewPromptService.debugDayNumber)"
-            }
+            reviewRow("Review: add open day", counter: .openDays)
             SettingsRowDivider()
-            actionRow("Review: reset triggers", note: nil) {
-                ReviewPromptService.debugReset()
-                reviewNote = "Day \(ReviewPromptService.debugDayNumber)"
+            reviewRow("Review: add logged day", counter: .loggedDays)
+            SettingsRowDivider()
+            reviewRow("Review: add green day", counter: .greenDays)
+            SettingsRowDivider()
+            actionRow("Review: reset all", note: reviewPauseNote) {
+                ReviewPromptService.debugResetAll()
+                reviewRefresh += 1
             }
         }
         .glassCard(cornerRadius: Theme.cornerRadius)
@@ -93,6 +92,24 @@ struct SettingsTestCard: View {
                 .tint(Theme.accent)
         }
         .settingsRowPadding()
+    }
+
+    /// "3 · next 7" — or "7 · due" once a threshold waits for a request.
+    private func reviewRow(_ title: LocalizedStringKey, counter: ReviewCounter) -> some View {
+        _ = reviewRefresh
+        let note: LocalizedStringKey = counter.hasPending
+            ? "\(counter.count) · due"
+            : "\(counter.count) · next \(counter.nextThreshold)"
+        return actionRow(title, note: note) {
+            ReviewPromptService.debugAddDay(counter)
+            reviewRefresh += 1
+        }
+    }
+
+    private var reviewPauseNote: LocalizedStringKey {
+        _ = reviewRefresh
+        guard let hours = ReviewPromptService.debugPauseHoursLeft else { return "No pause" }
+        return "Pause \(hours) h"
     }
 
     private func actionRow(
