@@ -4,32 +4,35 @@ import SwiftUI
 /// (Health-style) neutral base — flat grouped background and plain cards.
 /// Every entry is a light/dark pair (`Color(light:dark:)`, see AdaptiveColor):
 /// the light values are the original palette, the dark ones follow the system
-/// dark look — near-black base (not pure black, so the aurora washes read),
-/// elevated gray cards, brighter accents for contrast. Views never branch on
-/// `colorScheme`; adding a color here is the only way to adapt one.
+/// dark look — neutral graphite base and iOS grouped-card gray (no green tint:
+/// green-tinted blacks + mint text read as a "hacker terminal", user decision
+/// 2026-12-20), greens muted and desaturated so they sit on black instead of
+/// glowing. Views never branch on `colorScheme`; adding a color here is the
+/// only way to adapt one.
 enum Theme {
     // Neutral base under the aurora washes (see AppBackground) and cards.
-    static let background = Color(light: 0xF5F6F5, dark: 0x121413)
-    static let card = Color(light: 0xFFFFFF, dark: 0x1E201F)
+    static let background = Color(light: 0xF5F6F5, dark: 0x121214)
+    static let card = Color(light: 0xFFFFFF, dark: 0x1C1C1E)
 
     // Aurora backdrop washes — brand green, cool blue, warm amber at low
     // opacity over `background`. Echo the accent/macro palette but are
     // deliberately standalone so retuning macros never shifts the backdrop.
-    // Dark: darker, less saturated, lower alpha — a glow, not a spotlight.
-    static let auroraGreen = Color(light: 0x5CC388, dark: 0x3E9A68, alpha: 0.28, darkAlpha: 0.16)
-    static let auroraBlue = Color(light: 0x558CB9, dark: 0x4A7FA8, alpha: 0.17, darkAlpha: 0.12)
-    static let auroraWarm = Color(light: 0xC99B5A, dark: 0xB88A4F, alpha: 0.15, darkAlpha: 0.10)
+    // Dark: desaturated and barely there — a hint of color, never a green cast.
+    static let auroraGreen = Color(light: 0x5CC388, dark: 0x4F8A6A, alpha: 0.28, darkAlpha: 0.07)
+    static let auroraBlue = Color(light: 0x558CB9, dark: 0x4A7FA8, alpha: 0.17, darkAlpha: 0.10)
+    static let auroraWarm = Color(light: 0xC99B5A, dark: 0xB88A4F, alpha: 0.15, darkAlpha: 0.08)
 
-    // Greens (hue 156 family from the prototype).
-    static let accent = Color(light: 0x43A26D, dark: 0x4FB87C)        // rings, toggles
-    static let accentStrong = Color(light: 0x39A36A, dark: 0x43B276)  // CTA buttons
-    static let accentLabel = Color(light: 0x359561, dark: 0x5CC388)   // links, nav actions
-    static let accentIcon = Color(light: 0x0D8750, dark: 0x4FBF82)    // small icons
-    static let accentDeep = Color(light: 0x28744A, dark: 0x8FDDB0)    // text on soft green
-    static let accentSoft = Color(light: 0xDFF5E6, dark: 0x1E3A2B)    // soft green chips
-    static let accentSoftAlt = Color(light: 0xDAF7E3, dark: 0x213F2F) // icon circles
-    static let accentChipBorder = Color(light: 0xB4D8C0, dark: 0x3F7A58, alpha: 0.6)
-    static let barcodeGlyph = Color(light: 0x14653D, dark: 0x8FDDB0)  // SavedBarcodeChip bars
+    // Greens (hue 156 family from the prototype). Dark: lower saturation and
+    // lightness than the light set's "brighter" first pass — no neon mint.
+    static let accent = Color(light: 0x43A26D, dark: 0x4A9E70)        // rings, toggles
+    static let accentStrong = Color(light: 0x39A36A, dark: 0x3A9465)  // CTA buttons
+    static let accentLabel = Color(light: 0x359561, dark: 0x70B28D)   // links, nav actions
+    static let accentIcon = Color(light: 0x0D8750, dark: 0x67AD86)    // small icons
+    static let accentDeep = Color(light: 0x28744A, dark: 0xA9D3BA)    // text on soft green
+    static let accentSoft = Color(light: 0xDFF5E6, dark: 0x1F2B25)    // soft green chips
+    static let accentSoftAlt = Color(light: 0xDAF7E3, dark: 0x22302A) // icon circles
+    static let accentChipBorder = Color(light: 0xB4D8C0, dark: 0x3D5E4B, alpha: 0.6)
+    static let barcodeGlyph = Color(light: 0x14653D, dark: 0xA9D3BA)  // SavedBarcodeChip bars
 
     // Text.
     static let textPrimary = Color(light: 0x1C1C1E, dark: 0xF2F2F7)
@@ -41,12 +44,12 @@ enum Theme {
     static let chevron = Color(light: 0xC4C4C9, dark: 0x5A5A60)
 
     // Fills.
-    static let ringTrack = Color(light: 0xECECED, dark: 0x2E302F)
+    static let ringTrack = Color(light: 0xECECED, dark: 0x2C2C2E)
     static let barTrack = Color(light: 0x3C3C43, dark: 0xEBEBF5, alpha: 0.10, darkAlpha: 0.12)
     static let separator = Color(light: 0x3C3C43, dark: 0xEBEBF5, alpha: 0.07, darkAlpha: 0.10)
     static let controlFill = Color(light: 0x787880, dark: 0x787880, alpha: 0.16, darkAlpha: 0.24)
     static let segmentSelected = Color(light: 0xFFFFFF, dark: 0x636366) // mini g/ml segment
-    static let stepperFill = Color(light: 0xF0F0F2, dark: 0x2C2E2D)   // "−" stepper circles
+    static let stepperFill = Color(light: 0xF0F0F2, dark: 0x2C2C2E)   // "−" stepper circles
     static let toggleOff = Color(light: 0xD8D8DC, dark: 0x39393D)
     static let destructive = Color(light: 0xFF3B30, dark: 0xFF453A)
     static let warning = Color(light: 0xFF9500, dark: 0xFF9F0A)       // near-limit amber
@@ -59,23 +62,24 @@ enum Theme {
     static let carbs = Color(light: 0x558CB9, dark: 0x6DA2CF)
     static let microBar = Color(light: 0x57A6B4, dark: 0x68B9C7)
 
-    // Floating add button gradient (saturated enough for both schemes).
-    static let fabTop = Color(light: 0x5CC388, dark: 0x5CC388)
-    static let fabBottom = Color(light: 0x15985B, dark: 0x15985B)
+    // Floating add button gradient. Dark: the same gradient, muted to match
+    // the dark accents (the light one glowed on black).
+    static let fabTop = Color(light: 0x5CC388, dark: 0x58A57C)
+    static let fabBottom = Color(light: 0x15985B, dark: 0x237A51)
     static let fabShadow = Color(light: 0x14653D, dark: 0x14653D)
 
     // Calendar day rings — colored by the day's calories vs. calorie target.
-    static let calendarRingOnTarget = Color(light: 0x39A36A, dark: 0x43B276) // 80–105%
+    static let calendarRingOnTarget = Color(light: 0x39A36A, dark: 0x4A9E70) // 80–105%
     static let calendarRingUnder = Color(light: 0xC4C4C9, dark: 0x5A5A60)    // under / no target
     // Over 105% of target uses `warning` (amber). Empty days draw no ring.
-    static let calendarRingTrack = Color(light: 0xEEEEF0, dark: 0x2E302F)
+    static let calendarRingTrack = Color(light: 0xEEEEF0, dark: 0x2C2C2E)
     static let calendarDayMuted = Color(light: 0xC4C4C9, dark: 0x5A5A60)
 
     // Settings row icon tiles (iOS Settings style, user decision 2026-11-12):
     // white SF Symbol on a filled rounded square. Hues echo the accent/macro
     // palette so Settings reads as one system with the rings; dark values are
-    // a touch brighter, like the accents.
-    static let tileGreen = Color(light: 0x43A26D, dark: 0x4FB87C)
+    // a touch brighter, like the macros (green follows the muted dark accent).
+    static let tileGreen = Color(light: 0x43A26D, dark: 0x4A9E70)
     static let tileTeal = Color(light: 0x57A6B4, dark: 0x68B9C7)
     static let tileBlue = Color(light: 0x558CB9, dark: 0x6DA2CF)
     static let tileSlate = Color(light: 0x5B7FA6, dark: 0x7396BD)
@@ -85,7 +89,7 @@ enum Theme {
     static let tileRed = Color(light: 0xFF3B30, dark: 0xFF453A)
     // Goals & nutrients page: tint behind a tracked (switched-on) nutrient
     // row, and the soft amber behind the "Limit" badge.
-    static let rowActiveFill = Color(light: 0xF4FAF6, dark: 0x232A26)
+    static let rowActiveFill = Color(light: 0xF4FAF6, dark: 0x232725)
     static let warningSoft = Color(light: 0xFFF1DC, dark: 0x3F2F12)
 
     // Goals & nutrients page: one hue per catalog group for the soft
@@ -102,9 +106,9 @@ enum Theme {
     static let scanLine = Color(hex: 0x3FC07C)
 
     // Empty-state plate icon (green for Today, muted for past days).
-    static let emptyCircleFill = Color(light: 0xE8F6EC, dark: 0x1E3A2B)
-    static let emptyCircleRing = Color(light: 0x7EBF96, dark: 0x5CA47A)
-    static let emptyCircleFillMuted = Color(light: 0xF4F4F6, dark: 0x2A2C2B)
+    static let emptyCircleFill = Color(light: 0xE8F6EC, dark: 0x1F2B25)
+    static let emptyCircleRing = Color(light: 0x7EBF96, dark: 0x5A8F71)
+    static let emptyCircleFillMuted = Color(light: 0xF4F4F6, dark: 0x2A2A2C)
     static let emptyCircleRingMuted = Color(light: 0xD0D0D5, dark: 0x5A5A60)
 
     // Corner radii from the prototype.
