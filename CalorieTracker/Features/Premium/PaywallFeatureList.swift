@@ -15,9 +15,6 @@ struct PaywallFeatureList: View {
             PaywallFeatureRow(icon: "pills.fill",
                               title: Text("All 37 vitamins & minerals"),
                               subtitle: "The complete micronutrient picture, every day.")
-            PaywallFeatureRow(icon: "barcode.viewfinder",
-                              title: Text("Ad-free scanning"),
-                              subtitle: "Scan as much as you like, no ad breaks.")
             PaywallFeatureRow(icon: "calendar",
                               title: Text("Full calendar history"),
                               subtitle: "Look back further than 30 days.")

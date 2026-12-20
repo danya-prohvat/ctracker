@@ -3,7 +3,7 @@ import SwiftUI
 import SwiftData
 
 /// Debug-only "Test" card on the Settings root: runtime switches that mirror
-/// the DEBUG launch arguments (premium override, scan counter, sample data,
+/// the DEBUG launch arguments (premium override, sample data,
 /// onboarding reset). The whole file is compiled out of release builds.
 struct SettingsTestCard: View {
     @Environment(\.modelContext) private var context
@@ -15,7 +15,6 @@ struct SettingsTestCard: View {
     @State private var showScheduled = false
     @State private var showSamplePaywall = false
     @State private var reviewNote: LocalizedStringKey?
-    @State private var adsGraceNote: LocalizedStringKey?
     /// The override itself, not the live premium flag: a fresh install shows
     /// it OFF even while a real subscription keeps premium on (user decision
     /// 2026-10-19). Same key `RootView.skipsEntitlementSync` reads.
@@ -28,28 +27,6 @@ struct SettingsTestCard: View {
             actionRow("Seed sample data", note: seedNote) {
                 let count = Seeder.seedSampleData(context)
                 seedNote = count > 0 ? "Seeded \(count) entries" : "Store not empty"
-            }
-            SettingsRowDivider()
-            actionRow(
-                "Reset today's scans",
-                note: "Today: \(settings.dailyScanCount)"
-            ) {
-                settings.dailyScanCount = 0
-                settings.dailyScanDayKey = nil
-                try? context.save()
-            }
-            SettingsRowDivider()
-            actionRow(
-                "Ads: skip ad-free day",
-                note: adsGraceNote ?? (AdsGracePeriod.isActive ? "Active" : "Over")
-            ) {
-                AdsGracePeriod.debugSkip()
-                adsGraceNote = "Over"
-            }
-            SettingsRowDivider()
-            actionRow("Ads: restart ad-free day", note: nil) {
-                AdsGracePeriod.debugReset()
-                adsGraceNote = "Active"
             }
             SettingsRowDivider()
             actionRow("Reset onboarding", note: onboardingNote) {

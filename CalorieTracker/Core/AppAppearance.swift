@@ -6,8 +6,8 @@ import SwiftUI
 /// where nil means "follow the system" — the palette itself adapts through
 /// the light/dark pairs in `Theme`.
 ///
-/// Stored in UserDefaults, deliberately not in `UserSettings`: like
-/// `ads.firstLaunchAt` and the review-prompt state it is a per-device choice,
+/// Stored in UserDefaults, deliberately not in `UserSettings`: like the
+/// review-prompt state it is a per-device choice,
 /// and a new @Model field would mean another CloudKit schema redeploy.
 /// Read and written through `@AppStorage(AppAppearance.storageKey)` so the
 /// Settings row and the root view share one live value.

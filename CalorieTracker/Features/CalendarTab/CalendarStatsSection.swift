@@ -1,14 +1,13 @@
 import SwiftUI
 
 /// Everything below the calendar grid for an (at least partially) unlocked
-/// period: macro averages, ad banner, nutrient history card, ring legend and
+/// period: macro averages, nutrient history card, ring legend and
 /// the tap hint. Fully-locked periods show `CalendarHistoryLockedCard` instead.
 struct CalendarStatsSection: View {
     let stats: CalendarPeriodStats?
     let goals: CalendarStatGoals
     let caption: Text
     let nutrientAverages: [NutrientPeriodAverage]
-    let settings: UserSettings?
     /// Tap on a blurred teaser nutrient (Stage 2) — the tab shows the paywall.
     var onLockedNutrientTap: () -> Void = {}
 
@@ -16,11 +15,6 @@ struct CalendarStatsSection: View {
         VStack(alignment: .leading, spacing: 0) {
             CalendarStatsRow(stats: stats, goals: goals, caption: caption)
                 .padding(.top, 18)
-
-            if let settings {
-                AdBannerView(settings: settings)
-                    .padding(.top, 12)
-            }
 
             if !nutrientAverages.isEmpty {
                 CalendarNutrientHistoryCard(averages: nutrientAverages, caption: caption,
@@ -48,8 +42,7 @@ struct CalendarStatsSection: View {
                 stats: nil,
                 goals: CalendarStatGoals(calories: 2200, protein: 150, fat: 67, carbs: 200),
                 caption: Text(verbatim: "July"),
-                nutrientAverages: [],
-                settings: nil
+                nutrientAverages: []
             )
             .padding(.horizontal, 16)
         }

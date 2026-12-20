@@ -105,10 +105,10 @@ struct SettingsPremiumCard: View {
                     upgradeTitle
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
-                    // iCloud sync is a free feature since 2026-07-28 and the
-                    // scanner is unlimited for everyone since 2026-10-19 —
-                    // the upsell sells ad-free scanning, not more scans.
-                    Text("All nutrients, ad-free scanner & full history")
+                    // iCloud sync (2026-07-28) and the scanner (no limits,
+                    // no ads since 2026-12-20) are free for everyone — the
+                    // upsell sells nutrients and history only.
+                    Text("All nutrients & full history")
                         .font(.footnote)
                         .foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.leading)

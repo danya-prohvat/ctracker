@@ -10,9 +10,8 @@ enum PremiumFeature {
 }
 
 /// Single source of truth for what the current user may access (spec §9).
-/// The barcode scanner is not gated here: it is unlimited for everyone, and
-/// a free user's scans past the daily ad-free ones cost an opt-in rewarded ad
-/// instead (user decision 2026-10-19, see `ScanRewardGate`).
+/// The barcode scanner is not gated here: it is free and unlimited for
+/// everyone, with no ads (user decision 2026-12-20).
 enum PremiumGate {
     /// Nutrients every user gets for free — deliberately the same set as the
     /// first-launch defaults (fiber, sugar, sodium, saturated fat): one

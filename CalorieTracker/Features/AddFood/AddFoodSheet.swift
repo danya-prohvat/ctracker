@@ -38,7 +38,7 @@ struct AddFoodSheet: View {
         _lead = State(initialValue: AddFoodLead(start))
     }
 
-    var settings: UserSettings? { settingsList.first }
+    private var settings: UserSettings? { settingsList.first }
     private var unitSystem: UnitSystem { settings?.unitSystem ?? .metric }
 
     // List ordering and filtering live in AddFoodProductFiltering.swift; the
@@ -120,7 +120,6 @@ struct AddFoodSheet: View {
                 }
                 VStack(alignment: .leading, spacing: 0) {
                     AddFoodActionCards(
-                        scanToll: settings.map { ScanRewardGate.toll(settings: $0) } ?? .none,
                         onNewProduct: { addSheet = AddSheet(kind: .newProduct(NewProductRoute())) },
                         onScan: startScan
                     )
@@ -134,10 +133,6 @@ struct AddFoodSheet: View {
                         onDelete: { productToDelete = $0 },
                         onCreate: { creatingProduct = true }
                     )
-                    if let settings {
-                        AdBannerView(settings: settings)
-                            .padding(.top, 14)
-                    }
                 }
                 .padding(.horizontal, 20)
             }

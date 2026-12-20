@@ -73,7 +73,6 @@ struct CalendarTabView: View {
                             goals: statGoals,
                             caption: periodCaption,
                             nutrientAverages: nutrientAverages,
-                            settings: settings,
                             onLockedNutrientTap: { showingPaywall = true }
                         )
                     }

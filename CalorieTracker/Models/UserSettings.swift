@@ -33,8 +33,8 @@ final class UserSettings {
     /// The single reminders toggle (user decision 2026-07-21): covers both the
     /// smart meal reminders (`MealReminderScheduler`) and the re-engagement
     /// series (`ReengagementNotificationService`). ON by default (user
-    /// decision 2026-09-27); the system permission is asked at startup right
-    /// after ATT (`NotificationStartupPrompt`), a refusal flips this off.
+    /// decision 2026-09-27); the system permission is asked at startup
+    /// (`NotificationStartupPrompt`), a refusal flips this off.
     var notificationsEnabled: Bool = true
     /// Smart-reminder times chosen in onboarding v2, minutes from midnight.
     /// nil = the original 14:00 / 20:00 (`MealReminderScheduler` defaults).
@@ -48,10 +48,9 @@ final class UserSettings {
     /// scanning became unlimited; kept so the released schema / CloudKit
     /// record stays unchanged.
     var scanCount: Int = 0
-    /// Successful OFF-lookup scans a free user made today past the grace day
-    /// (user decision 2026-10-19: `ScanRewardGate.dailyAdFreeScans` of them
-    /// are ad-free, the rest cost an opt-in ad). Meaningful only while
-    /// `dailyScanDayKey == DayKey.today`; a stale key reads as zero.
+    /// Legacy daily counter of the rewarded-ad scan toll (2026-10-19 …
+    /// 2026-12-20). Unused since ads were removed; kept so the released
+    /// schema / CloudKit record stays unchanged — do not read.
     var dailyScanCount: Int = 0
     var dailyScanDayKey: String? = nil
 

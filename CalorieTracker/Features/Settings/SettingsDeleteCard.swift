@@ -42,9 +42,8 @@ struct SettingsDeleteCard: View {
     /// tracking) and keep the device/account *preferences*: `onboardingCompleted`
     /// (onboarding shows only once, spec §8), `isPremium` (mirrors the paid
     /// entitlement), `iCloudSyncEnabled` (see below), `languageCode`,
-    /// `unitSystem` and the free-scan counters (fix 2026-10-10: resetting
-    /// them handed out a fresh welcome pool of 10 scans per wipe, and the
-    /// units snapped to the device default instead of the user's choice).
+    /// `unitSystem` and the legacy scan counters (fix 2026-10-10: the units
+    /// snapped to the device default instead of the user's choice).
     private func deleteAllData() {
         // Object-by-object, not `context.delete(model:)`: batch deletes bypass
         // the CloudKit export pipeline, so the synced copies would survive in
@@ -71,8 +70,8 @@ struct SettingsDeleteCard: View {
         // choice. Re-enabling it here would silently resurrect the wiped data
         // from iCloud on the next launch (and re-upload future data) for a
         // user who deliberately opted out of sync.
-        // isPremium and the scan counters intentionally survive — wiping local
-        // data neither cancels the subscription nor refills the free quota.
+        // isPremium intentionally survives — wiping local data does not
+        // cancel the subscription.
         settings.onboardingCompleted = true
 
         MealReminderScheduler.cancelAll()

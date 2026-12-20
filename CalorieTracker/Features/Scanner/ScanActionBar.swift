@@ -10,10 +10,6 @@ struct ScanActionBar: View {
     let onCreateManually: (String) -> Void
     let onScanAgain: () -> Void
     let onRetry: (String) -> Void
-    /// Opt-in rewarded ad: the found product is revealed after it.
-    let onWatchAd: () -> Void
-    /// Opens the paywall over the scanner (offer state).
-    let onGoPremium: () -> Void
 
     var body: some View {
         switch phase {
@@ -34,11 +30,6 @@ struct ScanActionBar: View {
                 primaryButton("Retry") { onRetry(code) }
                 secondaryButton("Scan again", action: onScanAgain)
             }
-        case .rewardOffer:
-            VStack(spacing: 10) {
-                primaryButton("Watch ad", systemImage: "play.fill", action: onWatchAd)
-                secondaryButton("Go Premium", action: onGoPremium)
-            }
         case .scanning, .searching, .found, .requestingPermission, .handedOff:
             EmptyView()
         }
@@ -47,32 +38,23 @@ struct ScanActionBar: View {
     // MARK: - Buttons
 
     private func primaryButton(
-        _ title: LocalizedStringKey, systemImage: String? = nil,
-        action: @escaping () -> Void
+        _ title: LocalizedStringKey, action: @escaping () -> Void
     ) -> some View {
-        Button(action: action) { primaryLabel(title, systemImage: systemImage) }
+        Button(action: action) { primaryLabel(title) }
     }
 
-    private func primaryLabel(
-        _ title: LocalizedStringKey, systemImage: String? = nil
-    ) -> some View {
-        HStack(spacing: 8) {
-            if let systemImage {
-                Image(systemName: systemImage)
-                    .font(.subheadline.weight(.bold))
-            }
-            Text(title)
-                .font(.body.bold())
-                .ctaFit()
-        }
-        .foregroundStyle(.white)
-        .frame(maxWidth: .infinity)
-        .frame(height: 54)
-        .background(
-            RoundedRectangle(cornerRadius: 14, style: .continuous)
-                .fill(Theme.accentStrong)
-        )
-        .shadow(color: Theme.accentStrong.opacity(0.5), radius: 10, x: 0, y: 8)
+    private func primaryLabel(_ title: LocalizedStringKey) -> some View {
+        Text(title)
+            .font(.body.bold())
+            .ctaFit()
+            .foregroundStyle(.white)
+            .frame(maxWidth: .infinity)
+            .frame(height: 54)
+            .background(
+                RoundedRectangle(cornerRadius: 14, style: .continuous)
+                    .fill(Theme.accentStrong)
+            )
+            .shadow(color: Theme.accentStrong.opacity(0.5), radius: 10, x: 0, y: 8)
     }
 
     private func secondaryButton(
@@ -101,17 +83,13 @@ struct ScanActionBar: View {
                 phase: .notFound("4820000123456"),
                 onCreateManually: { _ in },
                 onScanAgain: {},
-                onRetry: { _ in },
-                onWatchAd: {},
-                onGoPremium: {}
+                onRetry: { _ in }
             )
             ScanActionBar(
-                phase: .rewardOffer,
+                phase: .offline("4820000123456"),
                 onCreateManually: { _ in },
                 onScanAgain: {},
-                onRetry: { _ in },
-                onWatchAd: {},
-                onGoPremium: {}
+                onRetry: { _ in }
             )
         }
         .padding(.horizontal, 20)

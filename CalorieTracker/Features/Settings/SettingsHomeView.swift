@@ -76,9 +76,6 @@ struct SettingsHomeView: View {
                     .padding(.top, 14)
                 SettingsDeleteCard(settings: settings)
 
-                AdBannerView(settings: settings)
-                    .padding(.top, 14)
-
                 #if DEBUG
                 caption("Test")
                     .padding(.top, 14)

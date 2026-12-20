@@ -1,9 +1,7 @@
 import SwiftUI
 
 /// Per-state content shown under (or instead of) the viewfinder in the dark
-/// scan flow: hints, spinner, not-found / denied / offline messages. The ad
-/// offer state lives in ScanStatusPanelGates.swift, which is why the shared
-/// pieces below are internal.
+/// scan flow: hints, spinner, not-found / denied / offline messages.
 struct ScanStatusPanel: View {
     let phase: ScanFlowPhase
 
@@ -23,8 +21,6 @@ struct ScanStatusPanel: View {
             offline
         case .serverError:
             serverError
-        case .rewardOffer:
-            rewardOffer
         case .requestingPermission, .handedOff:
             EmptyView()
         }
@@ -142,7 +138,7 @@ struct ScanStatusPanel: View {
 
     // MARK: - Pieces
 
-    func message(
+    private func message(
         title: LocalizedStringKey, body: LocalizedStringKey, maxWidth: CGFloat
     ) -> some View {
         VStack(spacing: 5) {
@@ -158,7 +154,7 @@ struct ScanStatusPanel: View {
         .multilineTextAlignment(.center)
     }
 
-    func statusCircle(@ViewBuilder content: () -> some View) -> some View {
+    private func statusCircle(@ViewBuilder content: () -> some View) -> some View {
         ZStack {
             Circle()
                 .fill(.white.opacity(0.08))

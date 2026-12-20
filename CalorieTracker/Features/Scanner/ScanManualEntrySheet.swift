@@ -3,8 +3,7 @@ import SwiftUI
 /// Manual barcode entry (user decision 2026-09-28): a small sheet over the
 /// scanner for torn or glared codes and for denied camera access. The typed
 /// code leaves through `onLookup` into the flow's `handleCode` — the very
-/// path a camera read takes: own base first, then Open Food Facts, with the
-/// free-scan counter and the rewarded ad applying identically. A sheet, not
+/// path a camera read takes: own base first, then Open Food Facts. A sheet, not
 /// an inline field: the keyboard would squeeze the viewfinder layout.
 struct ScanManualEntrySheet: View {
     @Environment(\.dismiss) private var dismiss
@@ -79,7 +78,7 @@ struct ScanManualEntrySheet: View {
     }
 
     /// Hands the code over and closes; the flow runs the lookup from the
-    /// sheet's `onDismiss`, so an ad or a hand-off never races the dismissal.
+    /// sheet's `onDismiss`, so a hand-off never races the dismissal.
     private func lookUp() {
         guard verdict == .valid else { return }
         onLookup(BarcodeInput.normalizedForLookup(code))

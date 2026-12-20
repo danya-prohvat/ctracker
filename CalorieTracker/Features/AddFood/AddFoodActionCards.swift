@@ -2,10 +2,6 @@ import SwiftUI
 
 /// "New product" + "Scan" action cards row of the Add food sheet.
 struct AddFoodActionCards: View {
-    /// Ad-free scans left today, shown on the Scan card so the "Watch ad"
-    /// offer never comes as a surprise (user decision 2026-10-19). No
-    /// caption for premium, the grace day, or once today's are spent.
-    var scanToll: ScanToll = .none
     let onNewProduct: () -> Void
     let onScan: () -> Void
 
@@ -58,24 +54,10 @@ struct AddFoodActionCards: View {
                 .font(.caption.weight(.semibold))
                 .foregroundStyle(Theme.accentDeep)
                 .ctaFit()
-            if let scanCaption {
-                Text(scanCaption)
-                    .font(.caption2)
-                    .foregroundStyle(Theme.textTertiary)
-                    .ctaFit()
-                    .padding(.top, -2)
-            }
         }
         .frame(width: 84)
         .frame(maxHeight: .infinity)
         .glassCard(cornerRadius: 14)
-    }
-}
-
-extension AddFoodActionCards {
-    private var scanCaption: LocalizedStringKey? {
-        guard case .freeToday(let left) = scanToll else { return nil }
-        return "\(left) of \(ScanRewardGate.dailyAdFreeScans) today"
     }
 }
 
@@ -126,10 +108,7 @@ private struct ViewfinderCornersShape: Shape {
 #Preview {
     ZStack {
         AppBackground()
-        VStack(spacing: 16) {
-            AddFoodActionCards(onNewProduct: {}, onScan: {})
-            AddFoodActionCards(scanToll: .freeToday(left: 2), onNewProduct: {}, onScan: {})
-        }
-        .padding(20)
+        AddFoodActionCards(onNewProduct: {}, onScan: {})
+            .padding(20)
     }
 }

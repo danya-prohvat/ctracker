@@ -6,10 +6,9 @@ import AVFoundation
 ///
 /// State machine: scanning → (own DB hit → `onLocalProduct`) → searching →
 /// found (`onPrefill`) / not found (`onCreateManually`) / offline (retry),
-/// plus camera-permission-denied and the opt-in "Watch ad" offer that holds
-/// a found product back (user decision 2026-09-28; scanning itself is never
-/// limited — 2026-10-19). The caller owns navigation: this view only reports
-/// outcomes through its callbacks and dismisses itself.
+/// plus camera-permission-denied. Scanning is free and unlimited for everyone,
+/// with no ads (user decision 2026-12-20). The caller owns navigation: this
+/// view only reports outcomes through its callbacks and dismisses itself.
 struct ScanFlowView: View {
     // Internal (not private): ScanFlowLookup.swift extends this type.
     @Environment(\.modelContext) var context
@@ -30,20 +29,15 @@ struct ScanFlowView: View {
     /// Last camera-reported code, for the same-code debounce.
     @State private var lastScan: (code: String, at: Date)?
     /// In-flight OFF lookup — cancelled when the scanner is dismissed, so a
-    /// late response can't fire ads/callbacks over an unrelated screen.
+    /// late response can't fire callbacks over an unrelated screen.
     @State var lookupTask: Task<Void, Never>?
-    /// The found product held back behind the "Watch ad" offer.
-    @State var pendingPrefill: ScanPrefill?
-    /// Paywall opened from the offer; a fresh premium on return reveals the
-    /// held-back result (`paywallClosed`).
-    @State var showPaywall = false
 
     var body: some View {
         VStack(spacing: 0) {
             // Cancel on the tap, not in onDisappear: that fires only after
             // the ~0.4 s close animation, and a response landing in that
-            // window still opened the form and ticked the scan counter
-            // (fix 2026-10-10, closes the §17 race).
+            // window still opened the form (fix 2026-10-10, closes the §17
+            // race).
             ScanFlowHeader(onBack: { lookupTask?.cancel(); dismiss() })
             ScanCenterContent(
                 phase: phase,
@@ -55,9 +49,7 @@ struct ScanFlowView: View {
                 phase: phase,
                 onCreateManually: onCreateManually,
                 onScanAgain: restartScanning,
-                onRetry: lookup,
-                onWatchAd: watchAd,
-                onGoPremium: { showPaywall = true }
+                onRetry: lookup
             )
         }
         .background(Theme.scanBackground.ignoresSafeArea())
@@ -66,12 +58,8 @@ struct ScanFlowView: View {
         .adaptiveSheet(isPresented: $showManualEntry, onDismiss: finishManualEntry) {
             ScanManualEntrySheet { code in pendingManualCode = code }
         }
-        .adaptiveSheet(isPresented: $showPaywall, onDismiss: paywallClosed) {
-            PaywallView()
-        }
         .task {
             await ensurePermission()
-            await ScanRewardGate.preloadIfNeeded(context: context)
             #if DEBUG
             // Screenshot flow: `-scanAutoLookup <code>` fires the lookup as if
             // that barcode was just scanned (pairs with `-scanMockPhoto`).
@@ -85,7 +73,7 @@ struct ScanFlowView: View {
         .onDisappear { lookupTask?.cancel() }
     }
 
-    // MARK: - Logic (lookup, ad offer and reveal live in ScanFlowLookup.swift)
+    // MARK: - Logic (lookup and hand-off live in ScanFlowLookup.swift)
 
     private func ensurePermission() async {
         guard !didRequestPermission else { return }
@@ -130,7 +118,7 @@ struct ScanFlowView: View {
     }
 
     /// Runs after the manual-entry sheet is fully gone, so a local hand-off
-    /// or the ad offer never races the sheet's dismissal. Closed without a
+    /// never races the sheet's dismissal. Closed without a
     /// code: recreate the scanner — it reports each code once, and a code
     /// seen while the sheet was up was ignored.
     private func finishManualEntry() {
@@ -140,15 +128,6 @@ struct ScanFlowView: View {
         } else if case .scanning = phase {
             scanToken += 1
         }
-    }
-
-    /// Back from the paywall: a fresh premium reveals the held-back result.
-    /// Still free: stay on the offer.
-    private func paywallClosed() {
-        guard PremiumGate.isPremium(settings: UserSettings.current(in: context)),
-              case .rewardOffer = phase
-        else { return }
-        revealPending()
     }
 }
 

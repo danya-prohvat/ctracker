@@ -2,7 +2,7 @@ import SwiftData
 import UserNotifications
 
 /// Notification permission (user decision 2026-09-27): reminders are ON by
-/// default, so the system prompt is asked once, right after ATT, instead of
+/// default, so the system prompt is asked once on activation, instead of
 /// waiting for the Settings toggle. Only fires while the status is still
 /// `.notDetermined` — that also covers installs created when the default was
 /// OFF (the toggle was never turned on there, otherwise the status would be

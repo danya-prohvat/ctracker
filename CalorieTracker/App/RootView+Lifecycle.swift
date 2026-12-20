@@ -5,13 +5,12 @@ import SwiftData
 extension RootView {
     func handleScenePhase(_ phase: ScenePhase) {
         if phase == .active {
-            // ATT on first launch (user decision 2026-07-13). The system alert
-            // only appears while active, hence scenePhase and not .task.
-            // Notifications follow right after ATT (user decision
-            // 2026-09-27): reminders are on by default, so the permission
-            // is asked here once, not from the Settings toggle.
+            // Notification permission on first launch (user decision
+            // 2026-09-27): reminders are on by default, so it is asked here
+            // once, not from the Settings toggle. The system alert only
+            // appears while active, hence scenePhase and not .task. No ATT
+            // prompt: ads and tracking were removed (user decision 2026-12-20).
             Task {
-                await TrackingConsent.requestIfNeeded()
                 await NotificationStartupPrompt.requestIfNeeded(in: context)
             }
         }
