@@ -12,7 +12,6 @@ enum OnboardingStep: Int, CaseIterable {
     case body
     case target
     case pace
-    case event
     case activity
     case obstacles
     case diet
@@ -22,8 +21,9 @@ enum OnboardingStep: Int, CaseIterable {
     case building
     case plan
 
-    /// Bump whenever the case list changes.
-    static let flowVersion = 2
+    /// Bump whenever the case list changes (3: the occasion step was removed
+    /// 2026-12-21).
+    static let flowVersion = 3
 
     /// Steps shown for the given answers: target and pace exist only when the
     /// plan is to lose or gain (minors are always on maintain).

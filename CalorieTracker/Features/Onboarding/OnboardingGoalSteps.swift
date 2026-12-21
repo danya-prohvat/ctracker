@@ -9,7 +9,8 @@ extension OnboardingFlow {
         stepScaffold(title: "How active are you?") {
             VStack(spacing: 12) {
                 ForEach(CalcActivity.allCases) { option in
-                    OnboardingRowCard(
+                    OnboardingOptionRow(
+                        icon: option.icon,
                         title: option.label,
                         subtitle: option.descriptionKey,
                         selected: activity == option

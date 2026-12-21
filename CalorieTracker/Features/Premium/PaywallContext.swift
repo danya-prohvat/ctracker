@@ -11,7 +11,6 @@ struct PaywallContext: Equatable {
     var targetWeightText: String
     /// Key nutrient ids in priority order; the paywall names at most three.
     var keyNutrientIDs: [String]
-    var event: OnboardingEvent?
 
     var keyNutrientDefs: [NutrientDef] {
         keyNutrientIDs.prefix(3).compactMap(NutrientCatalog.def)
@@ -24,8 +23,7 @@ struct PaywallContext: Equatable {
             goal: .lose,
             goalDate: Calendar.current.date(byAdding: .day, value: 84, to: Date()),
             targetWeightText: "65 kg",
-            keyNutrientIDs: ["iron", "vitaminB12", "magnesium"],
-            event: .vacation
+            keyNutrientIDs: ["iron", "vitaminB12", "magnesium"]
         )
     }
     #endif

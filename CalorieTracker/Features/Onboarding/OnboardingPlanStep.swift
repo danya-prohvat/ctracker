@@ -1,45 +1,34 @@
 import SwiftUI
 
 /// Onboarding v2 step 15 — the plan screen (Stage 3): headline with the goal
-/// date, the weight forecast chart, the read-only calories ring, the key
+/// date (the weight forecast chart was removed 2026-12-21 at the user's
+/// request — the headline already says it), the read-only calories ring, the key
 /// nutrients card (locks for the free tier), two "Made for you" points, the
 /// collapsed manual editor (the existing `PlanEditor`) and a pinned CTA.
 /// Both CTAs finish exactly like the old Continue; RootView then shows the
 /// paywall with `PaywallContext` for non-premium users.
 extension OnboardingFlow {
     var resultStep: some View {
-        VStack(spacing: 0) {
-            ScrollView {
-                VStack(spacing: 16) {
-                    planHeadline
-                        .padding(.top, 20)
-                    if let result = planResult, result.goal != .maintain {
-                        WeightForecastChart(
-                            points: result.weightForecast,
-                            useImperial: useImperial,
-                            event: event
-                        )
-                        .padding(16)
-                        .glassCard(cornerRadius: 20)
-                    }
-                    PlanRingCard(calories: planCalories, protein: planProtein,
-                                 fat: planFat, carbs: planCarbs)
-                    PlanKeyNutrientsCard(
-                        settings: settings, focuses: focuses, isPremium: isPremiumUser
-                    ) {
-                        showPlanPaywall = true
-                    }
-                    PlanMadeForYouCard(lines: madeForYouLines)
-                    adjustDisclosure
+        ScrollView {
+            VStack(spacing: 16) {
+                planHeadline
+                    .padding(.top, 20)
+                PlanRingCard(calories: planCalories, protein: planProtein,
+                             fat: planFat, carbs: planCarbs)
+                PlanKeyNutrientsCard(
+                    settings: settings, focuses: focuses, isPremium: isPremiumUser
+                ) {
+                    showPlanPaywall = true
                 }
-                .padding(.horizontal, 20)
-                .padding(.bottom, 16)
-                .contentColumn()
+                PlanMadeForYouCard(lines: madeForYouLines)
+                adjustDisclosure
             }
-            .dismissesKeyboardOnTap()
-
-            planFooter
+            .padding(.horizontal, 20)
+            .padding(.bottom, 16)
+            .contentColumn()
         }
+        .dismissesKeyboardOnTap()
+        .onboardingFloatingFooter { planFooter }
         .adaptiveSheet(isPresented: $showPlanPaywall) {
             PaywallView(context: paywallContext)
         }
@@ -103,9 +92,9 @@ extension OnboardingFlow {
         }
     }
 
-    /// Pinned: "Unlock my full plan" + "Continue with free plan" (same save
-    /// and finish; the paywall follows for non-premium). Premium users get a
-    /// single "Start my plan".
+    /// Floating (no bar behind it): "Unlock my full plan" + "Continue with
+    /// free plan" (same save and finish; the paywall follows for non-premium).
+    /// Premium users get a single "Start my plan".
     private var planFooter: some View {
         VStack(spacing: 10) {
             OnboardingPrimaryButton(title: isPremiumUser ? "Start my plan" : "Unlock my full plan") {
@@ -117,9 +106,6 @@ extension OnboardingFlow {
                     .foregroundStyle(Theme.textSecondary)
             }
         }
-        .padding(20)
-        .contentColumn()
-        .background(.ultraThinMaterial)
     }
 
     /// Blur any in-progress PlanEditor edit so it commits first.

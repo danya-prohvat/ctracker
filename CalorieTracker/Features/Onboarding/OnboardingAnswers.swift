@@ -20,35 +20,25 @@ extension CalcGoalDirection {
         case .gain: return "A gentle surplus to build up"
         }
     }
-}
 
-/// What the goal is for — labels the forecast chart near the goal date.
-enum OnboardingEvent: String, CaseIterable, Identifiable {
-    case vacation
-    case wedding
-    case summer
-    case other
-    case justForMe
-
-    var id: String { rawValue }
-
-    var label: LocalizedStringKey {
-        switch self {
-        case .vacation: return "Vacation"
-        case .wedding: return "Wedding"
-        case .summer: return "Summer"
-        case .other: return "Another event"
-        case .justForMe: return "Just for me"
-        }
-    }
-
+    /// Vertical arrows on purpose: unlike trend-chart symbols they read the
+    /// same in RTL layouts.
     var icon: String {
         switch self {
-        case .vacation: return "sun.max.fill"
-        case .wedding: return "heart.fill"
-        case .summer: return "beach.umbrella.fill"
-        case .other: return "calendar"
-        case .justForMe: return "person.fill"
+        case .lose: return "arrow.down"
+        case .maintain: return "equal"
+        case .gain: return "arrow.up"
+        }
+    }
+}
+
+extension CalcActivity {
+    var icon: String {
+        switch self {
+        case .sedentary: return "sofa.fill"
+        case .light: return "figure.walk"
+        case .moderate: return "figure.run"
+        case .intense: return "figure.strengthtraining.traditional"
         }
     }
 }

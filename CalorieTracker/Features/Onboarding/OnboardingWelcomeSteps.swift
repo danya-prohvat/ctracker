@@ -25,7 +25,8 @@ extension OnboardingFlow {
         stepScaffold(title: "What's your goal?") {
             VStack(spacing: 12) {
                 ForEach(CalcGoalDirection.allCases) { option in
-                    OnboardingRowCard(
+                    OnboardingOptionRow(
+                        icon: option.icon,
                         title: option.title,
                         subtitle: option.subtitle,
                         selected: goal == option

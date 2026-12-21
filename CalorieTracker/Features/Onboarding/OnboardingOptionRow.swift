@@ -1,8 +1,9 @@
 import SwiftUI
 
 /// Full-width option row with an icon tile, title, optional subtitle and —
-/// for multi-select steps — a trailing checkmark. Single-select steps use the
-/// same filled/outlined look as `OnboardingRowCard`.
+/// for multi-select steps — a trailing checkmark. Every list step of the
+/// onboarding uses it (goal and activity too since 2026-12-21, so no step is
+/// plain text).
 struct OnboardingOptionRow: View {
     let icon: String
     let title: LocalizedStringKey

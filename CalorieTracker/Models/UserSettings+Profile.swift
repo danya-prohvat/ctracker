@@ -18,11 +18,10 @@ extension UserSettings {
     /// The single writer of the quiz answers (onboarding v2). Obstacles are
     /// stored in catalog order so the stored list is deterministic.
     func updateQuizAnswers(goal: CalcGoalDirection?, weeklyPaceKg: Double?,
-                           event: OnboardingEvent?, obstacles: Set<OnboardingObstacle>,
+                           obstacles: Set<OnboardingObstacle>,
                            diet: DietType?, focuses: [NutrientFocus]) {
         profileGoal = goal
         profileWeeklyPaceKg = weeklyPaceKg
-        profileEvent = event
         profileObstacles = OnboardingObstacle.allCases
             .filter { obstacles.contains($0) }
             .map(\.rawValue)
@@ -53,7 +52,7 @@ extension UserSettings {
         profileTargetWeightKg = nil
         profileGoal = nil
         profileWeeklyPaceKg = nil
-        profileEvent = nil
+        profileEventRaw = nil
         profileObstacles = []
         profileDiet = nil
         profileFocuses = []

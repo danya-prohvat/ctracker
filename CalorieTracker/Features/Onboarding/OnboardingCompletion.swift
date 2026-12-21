@@ -59,7 +59,7 @@ extension OnboardingFlow {
             targetWeightKg: targetInitialized ? targetWeightKg : nil
         )
         settings.updateQuizAnswers(
-            goal: goal, weeklyPaceKg: weeklyPaceKg, event: event,
+            goal: goal, weeklyPaceKg: weeklyPaceKg,
             obstacles: obstacles, diet: diet, focuses: focuses
         )
     }

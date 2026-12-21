@@ -2,12 +2,16 @@ import SwiftUI
 
 /// Onboarding v2 step 13 — lunch & dinner times for the smart reminders
 /// (replacing the fixed 14:00 / 20:00), then the system notification prompt
-/// on Continue (`OnboardingFlow.continueFromMealTimes`).
+/// on Continue (`OnboardingFlow.continueFromMealTimes`). Asked as "When
+/// should we remind you?", not "When do you usually eat?" (user decision
+/// 2026-12-21): the times only drive the two reminders, and a meal question
+/// made people look for breakfast. No breakfast row — it would need a third
+/// daily notification.
 extension OnboardingFlow {
     var mealTimesStep: some View {
         stepScaffold(
-            title: "When do you usually eat?",
-            subtitle: "We'll check in at lunch if nothing is logged, and in the evening if you're well under your goal — never when you're on track."
+            title: "When should we remind you?",
+            subtitle: "At lunch if nothing is logged yet, and in the evening if you're well under your goal."
         ) {
             VStack(spacing: 0) {
                 timeRow(title: "Lunch", icon: "sun.max.fill", minutes: $lunchMinutes)

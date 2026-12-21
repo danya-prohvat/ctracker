@@ -37,8 +37,7 @@ extension OnboardingFlow {
             goal: result.goal,
             goalDate: result.goalDate,
             targetWeightText: bodyWeightText(targetKg),
-            keyNutrientIDs: KeyNutrientMapper.keyNutrientIDs(for: focuses),
-            event: event
+            keyNutrientIDs: KeyNutrientMapper.keyNutrientIDs(for: focuses)
         )
     }
 }

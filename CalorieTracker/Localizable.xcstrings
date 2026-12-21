@@ -94225,216 +94225,216 @@
         }
       }
     },
-    "We'll check in at lunch if nothing is logged, and in the evening if you're well under your goal — never when you're on track." : {
+    "At lunch if nothing is logged yet, and in the evening if you're well under your goal." : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "سنذكّرك عند الغداء إن لم تسجّل شيئًا، وفي المساء إن كنت أقل بكثير من هدفك — وليس أبدًا عندما تكون على المسار الصحيح."
+            "value" : "عند الغداء إن لم تسجّل شيئًا بعد، وفي المساء إن كنت أقل بكثير من هدفك."
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "কিছু লগ না হলে দুপুরে মনে করিয়ে দেব, আর সন্ধ্যায় লক্ষ্যের বেশ নিচে থাকলে — ঠিকমতো চললে কখনও না।"
+            "value" : "দুপুরে, যদি এখনও কিছু লগ না হয়, আর সন্ধ্যায়, যদি আপনি লক্ষ্যের বেশ নিচে থাকেন।"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ozveme se v poledne, pokud nic nezapíšete, a večer, pokud budete výrazně pod cílem — nikdy, když vše jde podle plánu."
+            "value" : "V poledne, pokud ještě nic nemáte zapsané, a večer, pokud jste výrazně pod cílem."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi minder dig om det ved frokosttid, hvis intet er logget, og om aftenen, hvis du er langt under dit mål – aldrig når du er på rette spor."
+            "value" : "Ved frokosttid, hvis intet er logget endnu, og om aftenen, hvis du er langt under dit mål."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wir melden uns mittags, wenn nichts eingetragen ist, und abends, wenn du deutlich unter deinem Ziel liegst – nie, wenn du auf Kurs bist."
+            "value" : "Mittags, wenn noch nichts eingetragen ist, und abends, wenn du deutlich unter deinem Ziel liegst."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Θα σας υπενθυμίσουμε το μεσημέρι αν δεν έχετε καταγράψει κάτι, και το βράδυ αν είστε αρκετά κάτω από τον στόχο σας — ποτέ όταν είστε σε καλό δρόμο."
+            "value" : "Το μεσημέρι, αν δεν έχετε καταγράψει ακόμα τίποτα, και το βράδυ, αν είστε αρκετά κάτω από τον στόχο σας."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Te avisaremos a la hora de comer si no has registrado nada, y por la noche si estás muy por debajo de tu objetivo; nunca cuando vas por buen camino."
+            "value" : "A la hora de comer si aún no has registrado nada, y por la noche si estás muy por debajo de tu objetivo."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Muistutamme lounasaikaan, jos mitään ei ole kirjattu, ja illalla, jos olet selvästi alle tavoitteesi — ei koskaan, kun pysyt suunnitelmassa."
+            "value" : "Lounasaikaan, jos mitään ei ole vielä kirjattu, ja illalla, jos olet selvästi alle tavoitteesi."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nous vous ferons signe à midi si rien n’est enregistré, et le soir si vous êtes bien en dessous de votre objectif — jamais quand vous êtes sur la bonne voie."
+            "value" : "À midi si rien n’est encore enregistré, et le soir si vous êtes bien en dessous de votre objectif."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נבדוק בצהריים אם לא נרשם כלום, ובערב אם עדיין רחוק מהיעד — לעולם לא כשהכול מתקדם כמו שצריך."
+            "value" : "בצהריים אם עדיין לא נרשם כלום, ובערב אם עדיין רחוק מהיעד."
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "अगर कुछ लॉग न हो तो हम लंच पर याद दिलाएँगे, और शाम को अगर आप लक्ष्य से काफ़ी पीछे हों — जब सब सही चल रहा हो तो कभी नहीं।"
+            "value" : "लंच पर, अगर अभी तक कुछ लॉग नहीं हुआ है, और शाम को, अगर आप लक्ष्य से काफ़ी पीछे हैं।"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Javit ćemo se za ručak ako ništa nije zabilježeno i navečer ako ste znatno ispod cilja — nikad kad ste na dobrom putu."
+            "value" : "Za ručak ako još ništa nije zabilježeno i navečer ako ste znatno ispod cilja."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ebédkor jelzünk, ha semmit sem naplóztál, és este, ha jócskán a célod alatt vagy — soha, ha jól haladsz."
+            "value" : "Ebédkor, ha még semmit sem naplóztál, este pedig, ha jócskán a célod alatt vagy."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kami akan mengingatkan saat makan siang jika belum ada catatan, dan di malam hari jika Anda jauh di bawah target — tidak pernah saat Anda sudah sesuai rencana."
+            "value" : "Saat makan siang jika belum ada catatan, dan di malam hari jika Anda jauh di bawah target."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ti scriveremo a pranzo se non hai registrato nulla e la sera se sei molto sotto il tuo obiettivo: mai quando sei in linea."
+            "value" : "A pranzo se non hai ancora registrato nulla e la sera se sei molto sotto il tuo obiettivo."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "昼に記録がなければ、また夜に目標を大きく下回っていればお知らせします。順調な時には通知しません。"
+            "value" : "昼までに記録がなければお昼に、目標を大きく下回っていれば夜にお知らせします。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "점심에 기록이 없거나 저녁에 목표에 많이 못 미치면 알려 드려요 — 잘하고 있을 땐 조용히 있을게요."
+            "value" : "점심까지 기록이 없으면 점심에, 목표에 많이 못 미치면 저녁에 알려 드려요."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kami akan ingatkan pada waktu makan tengah hari jika tiada rekod, dan pada waktu malam jika anda jauh di bawah matlamat — bukan apabila anda sudah di landasan."
+            "value" : "Pada waktu makan tengah hari jika belum ada rekod, dan pada waktu malam jika anda jauh di bawah matlamat."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi sier fra ved lunsj hvis ingenting er logget, og om kvelden hvis du ligger godt under målet – aldri når du er i rute."
+            "value" : "Ved lunsj hvis ingenting er logget ennå, og om kvelden hvis du ligger godt under målet."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "We sturen rond de lunch een seintje als er niets is gelogd, en ’s avonds als je ver onder je doel zit — nooit als je op koers zit."
+            "value" : "Rond de lunch als er nog niets is gelogd, en ’s avonds als je ver onder je doel zit."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Przypomnimy w porze obiadu, jeśli nic nie zapiszesz, i wieczorem, jeśli będziesz wyraźnie poniżej celu — nigdy, gdy wszystko idzie zgodnie z planem."
+            "value" : "W porze obiadu, jeśli nic jeszcze nie zapisano, i wieczorem, jeśli jesteś wyraźnie poniżej celu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vamos avisar na hora do almoço se nada foi registrado, e à noite se você estiver bem abaixo da meta — nunca quando está no caminho certo."
+            "value" : "No almoço, se nada foi registrado ainda, e à noite, se você estiver bem abaixo da meta."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Avisamos à hora do almoço se nada foi registado e à noite se estiver bem abaixo do objetivo — nunca quando está no bom caminho."
+            "value" : "Ao almoço, se ainda nada foi registado, e à noite, se estiver bem abaixo do objetivo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Îți dăm de știre la prânz dacă nu ai înregistrat nimic și seara dacă ești mult sub obiectiv — niciodată când ești pe drumul cel bun."
+            "value" : "La prânz, dacă nu ai înregistrat încă nimic, și seara, dacă ești mult sub obiectiv."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Напомним в обед, если ничего не записано, и вечером, если вы заметно ниже цели — и никогда, когда всё по плану."
+            "value" : "В обед, если ещё ничего не записано, и вечером, если вы заметно ниже цели."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ozveme sa na obed, ak nič nezapíšete, a večer, ak budete výrazne pod cieľom — nikdy, keď všetko ide podľa plánu."
+            "value" : "Na obed, ak ešte nemáte nič zapísané, a večer, ak ste výrazne pod cieľom."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Oglasimo se ob kosilu, če ni nič zabeleženo, in zvečer, če ste precej pod ciljem — nikoli, ko ste na pravi poti."
+            "value" : "Ob kosilu, če še ni nič zabeleženo, in zvečer, če ste precej pod ciljem."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vi hör av oss vid lunch om inget är loggat, och på kvällen om du ligger långt under ditt mål – aldrig när du är på rätt spår."
+            "value" : "Vid lunch om inget är loggat än, och på kvällen om du ligger långt under ditt mål."
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "เราจะเตือนตอนกลางวันถ้ายังไม่มีการบันทึก และตอนเย็นถ้าคุณยังห่างจากเป้าหมายมาก — ไม่เตือนเลยถ้าทุกอย่างเป็นไปตามแผน"
+            "value" : "ตอนกลางวันถ้ายังไม่มีการบันทึก และตอนเย็นถ้าคุณยังห่างจากเป้าหมายมาก"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Öğlen hiçbir şey kaydedilmemişse ve akşam hedefinizin çok altındaysanız hatırlatırız — yolunda gidiyorsanız asla."
+            "value" : "Öğlen henüz hiçbir şey kaydedilmemişse, akşam da hedefinizin çok altındaysanız."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Нагадаємо в обід, якщо нічого не записано, та ввечері, якщо ви значно нижче цілі — і ніколи, коли все йде за планом."
+            "value" : "В обід, якщо ще нічого не записано, і ввечері, якщо ви значно нижче цілі."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اگر کچھ لاگ نہ ہو تو ہم دوپہر کے کھانے پر یاد دلائیں گے، اور شام کو اگر آپ ہدف سے کافی پیچھے ہوں — جب سب ٹھیک چل رہا ہو تو کبھی نہیں۔"
+            "value" : "دوپہر کے کھانے پر اگر ابھی تک کچھ لاگ نہ ہوا ہو، اور شام کو اگر آپ ہدف سے کافی پیچھے ہوں۔"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chúng tôi sẽ nhắc vào bữa trưa nếu chưa ghi gì, và buổi tối nếu bạn còn cách xa mục tiêu — không bao giờ nhắc khi bạn đang đi đúng hướng."
+            "value" : "Vào bữa trưa nếu bạn chưa ghi gì, và buổi tối nếu bạn còn cách xa mục tiêu."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "午餐时如果没有记录，或晚上远低于目标，我们会提醒你——进展顺利时绝不打扰。"
+            "value" : "午餐时还没有记录，或晚上远低于目标时提醒你。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "午餐時若沒有記錄，或晚上遠低於目標，我們會提醒你——進度順利時絕不打擾。"
+            "value" : "午餐時還沒有記錄，或晚上遠低於目標時提醒你。"
           }
         }
       }
@@ -95723,216 +95723,216 @@
         }
       }
     },
-    "When do you usually eat?" : {
+    "When should we remind you?" : {
       "localizations" : {
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "متى تتناول طعامك عادةً؟"
+            "value" : "متى نذكّرك؟"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "আপনি সাধারণত কখন খান?"
+            "value" : "কখন আপনাকে মনে করিয়ে দেব?"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kdy obvykle jíte?"
+            "value" : "Kdy vám máme připomínat?"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hvornår spiser du normalt?"
+            "value" : "Hvornår vil du have påmindelser?"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wann isst du normalerweise?"
+            "value" : "Wann sollen wir dich erinnern?"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Πότε τρώτε συνήθως;"
+            "value" : "Πότε να σας στέλνουμε υπενθυμίσεις;"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "¿A qué hora sueles comer?"
+            "value" : "¿Cuándo quieres que te avisemos?"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Milloin yleensä syöt?"
+            "value" : "Milloin haluat muistutuksia?"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "À quelle heure mangez-vous d’habitude ?"
+            "value" : "Quand voulez-vous vos rappels ?"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "באילו שעות בדרך כלל אוכלים?"
+            "value" : "מתי לשלוח תזכורות?"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आप आम तौर पर कब खाते हैं?"
+            "value" : "हम आपको कब याद दिलाएँ?"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kada obično jedete?"
+            "value" : "Kada da vas podsjetimo?"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mikor étkezel általában?"
+            "value" : "Mikor emlékeztessünk?"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kapan Anda biasanya makan?"
+            "value" : "Kapan kami perlu mengingatkan Anda?"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A che ora mangi di solito?"
+            "value" : "Quando vuoi i promemoria?"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "普段の食事の時間は？"
+            "value" : "いつお知らせしましょうか？"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "보통 언제 식사하시나요?"
+            "value" : "언제 알려 드릴까요?"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bilakah anda biasanya makan?"
+            "value" : "Bilakah kami patut ingatkan anda?"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Når pleier du å spise?"
+            "value" : "Når vil du ha påminnelser?"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wanneer eet je meestal?"
+            "value" : "Wanneer wil je een herinnering?"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kiedy zwykle jesz?"
+            "value" : "Kiedy mamy Ci przypominać?"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Em que horários você costuma comer?"
+            "value" : "Quando devemos te lembrar?"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A que horas costuma comer?"
+            "value" : "Quando quer receber lembretes?"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "La ce ore mănânci de obicei?"
+            "value" : "Când să îți reamintim?"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Когда вы обычно едите?"
+            "value" : "Когда вам напоминать?"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kedy zvyčajne jete?"
+            "value" : "Kedy vám máme pripomínať?"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kdaj običajno jeste?"
+            "value" : "Kdaj naj vas opomnimo?"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "När brukar du äta?"
+            "value" : "När vill du få påminnelser?"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ปกติคุณกินตอนไหน"
+            "value" : "ให้เราเตือนคุณตอนไหน"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Genellikle ne zaman yemek yersiniz?"
+            "value" : "Size ne zaman hatırlatalım?"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Коли ви зазвичай їсте?"
+            "value" : "Коли вам нагадувати?"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آپ عموماً کب کھاتے ہیں؟"
+            "value" : "ہم آپ کو کب یاد دلائیں؟"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn thường ăn vào lúc nào?"
+            "value" : "Khi nào chúng tôi nên nhắc bạn?"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你通常几点吃饭？"
+            "value" : "什么时候提醒你？"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你通常幾點吃飯？"
+            "value" : "什麼時候提醒你？"
           }
         }
       }

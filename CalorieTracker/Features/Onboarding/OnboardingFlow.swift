@@ -42,7 +42,6 @@ struct OnboardingFlow: View {
     // Quiz answers (onboarding v2).
     @State var goal: CalcGoalDirection?
     @State var weeklyPaceKg: Double?
-    @State var event: OnboardingEvent?
     @State var obstacles: Set<OnboardingObstacle>
     @State var diet: DietType?
     /// Up to three focuses → key nutrients (Stage 2).
@@ -85,7 +84,6 @@ struct OnboardingFlow: View {
         _targetInitialized = State(initialValue: settings.profileTargetWeightKg != nil)
         _goal = State(initialValue: settings.profileGoal)
         _weeklyPaceKg = State(initialValue: settings.profileWeeklyPaceKg)
-        _event = State(initialValue: settings.profileEvent)
         _obstacles = State(initialValue: settings.quizObstacles)
         _diet = State(initialValue: settings.profileDiet)
         _focuses = State(initialValue: settings.focuses)
@@ -140,7 +138,6 @@ struct OnboardingFlow: View {
         case .body: bodyStep.transition(stepTransition)
         case .target: targetStep.transition(stepTransition)
         case .pace: paceStep.transition(stepTransition)
-        case .event: eventStep.transition(stepTransition)
         case .activity: activityStep.transition(stepTransition)
         case .obstacles: obstaclesStep.transition(stepTransition)
         case .diet: dietStep.transition(stepTransition)

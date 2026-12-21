@@ -77,7 +77,10 @@ final class UserSettings {
     private var profileGoalRaw: String? = nil
     /// Chosen pace, kg per week; nil = never chosen (calculator default).
     var profileWeeklyPaceKg: Double? = nil
-    private var profileEventRaw: String? = nil
+    /// Legacy: the "What's the occasion?" step was removed 2026-12-21 — never
+    /// read or written again, only cleared by "Delete all data". Kept because
+    /// the field is in the CloudKit Production schema.
+    var profileEventRaw: String? = nil
     /// `OnboardingObstacle` raw values, in catalog order.
     var profileObstacles: [String] = []
     private var profileDietRaw: String? = nil
@@ -110,11 +113,6 @@ final class UserSettings {
     var profileGoal: CalcGoalDirection? {
         get { profileGoalRaw.flatMap(CalcGoalDirection.init(rawValue:)) }
         set { profileGoalRaw = newValue?.rawValue }
-    }
-
-    var profileEvent: OnboardingEvent? {
-        get { profileEventRaw.flatMap(OnboardingEvent.init(rawValue:)) }
-        set { profileEventRaw = newValue?.rawValue }
     }
 
     var profileDiet: DietType? {
