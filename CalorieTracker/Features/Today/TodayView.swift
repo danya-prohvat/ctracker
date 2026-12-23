@@ -32,6 +32,11 @@ struct TodayView: View {
                 .navigationDestination(for: String.self) { key in
                     DayView(dayKey: key, isToday: key == dayKey, modalFlowActive: $modalFlowActive)
                 }
+                .navigationDestination(for: TodayRoute.self) { route in
+                    switch route {
+                    case .weight: WeightProgressView()
+                    }
+                }
         }
         .onPossibleDayChange {
             if modalFlowActive { pendingDayKey = DayKey.today } else { dayKey = DayKey.today }

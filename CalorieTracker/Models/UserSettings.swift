@@ -90,6 +90,11 @@ final class UserSettings {
     /// written together with the focuses by `NutrientAccessPolicy.saveFocuses`.
     var keyNutrientIDs: [String] = []
 
+    /// "Add activity calories" (release 1.1): the day's active energy from
+    /// Apple Health raises the calorie budget (`CalorieBudget`). On by default;
+    /// it has no effect until Health is connected and a day has activity.
+    var addActivityCalories: Bool = true
+
     /// Local mirror of the RevenueCat premium entitlement, kept in sync by
     /// `PurchaseService.syncEntitlement()` on every scene activation. The rest
     /// of the app reads it only through `PremiumGate`.

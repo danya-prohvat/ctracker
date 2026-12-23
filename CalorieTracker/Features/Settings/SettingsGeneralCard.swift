@@ -95,6 +95,7 @@ struct SettingsGeneralCard: View {
         // Pending notifications were baked in the previous language — replan
         // both series right away so they fire in the newly chosen one.
         MealReminderScheduler.reschedule(in: context)
+        WeeklySummaryScheduler.reschedule(in: context)
         ReengagementNotificationService.reschedule(in: context)
     }
 }

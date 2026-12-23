@@ -124,6 +124,10 @@ struct AddFoodSheet: View {
                         onScan: startScan
                     )
                     .padding(.bottom, 16)
+                    if search.isEmpty {
+                        AddFoodMealsSection(dayKey: dayKey, unitSystem: unitSystem,
+                                            onLogged: logFinished)
+                    }
                     AddFoodProductList(
                         products: filteredProducts,
                         searchQuery: search.trimmingCharacters(in: .whitespaces),

@@ -54,6 +54,14 @@ struct SettingsDeleteCard: View {
         for entry in (try? context.fetch(FetchDescriptor<DiaryEntry>())) ?? [] {
             context.delete(entry)
         }
+        // Release 1.1 data: weigh-ins, saved meals, stored activity.
+        for weight in (try? context.fetch(FetchDescriptor<WeightEntry>())) ?? [] {
+            context.delete(weight)
+        }
+        for meal in (try? context.fetch(FetchDescriptor<SavedMeal>())) ?? [] {
+            context.delete(meal)
+        }
+        ActivityStore.deleteAll(in: context)
 
         settings.calorieGoal = 2000
         settings.proteinGoal = 150
@@ -76,7 +84,9 @@ struct SettingsDeleteCard: View {
 
         MealReminderScheduler.cancelAll()
         ReengagementNotificationService.cancelAll()
+        WeeklySummaryScheduler.cancelAll()
         try? context.save()
+        DataEvents.post(.allDataDeleted)
         CloudSync.refresh(in: context)
     }
 }

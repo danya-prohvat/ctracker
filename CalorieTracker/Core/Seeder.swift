@@ -138,6 +138,7 @@ enum Seeder {
             }
         }
 
+        seedRelease11(context, products: products, now: now)
         try? context.save()
         return inserted
     }

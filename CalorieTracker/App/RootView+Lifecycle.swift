@@ -19,6 +19,7 @@ extension RootView {
         // 14:00/20:00 notifications in sync with the diary.
         if phase == .active || phase == .background {
             MealReminderScheduler.reschedule(in: context)
+            WeeklySummaryScheduler.reschedule(in: context)
             // Push today's totals to the home-screen widget — covers edits
             // and deletes too, since those only happen in-app.
             WidgetBridge.refresh(in: context)
@@ -40,6 +41,8 @@ extension RootView {
                 // whenever the paywall opens (user decision 2026-08-03).
                 await PaywallQuotesCache.prefetch(settings: settings)
             }
+            // Apple Health: today's active energy and new weigh-ins.
+            HealthSync.appBecameActive(in: context)
             // Open-day counter + rating request check (user decision 2026-12-20).
             ReviewPromptService.appBecameActive(in: context)
             // Keep the CloudKit-store mirror in sync with the toggle —

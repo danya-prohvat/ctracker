@@ -115,6 +115,7 @@ struct RemindersSettingsView: View {
                             guard granted else { return }
                             Task { @MainActor in
                                 MealReminderScheduler.reschedule(in: context)
+                                WeeklySummaryScheduler.reschedule(in: context)
                                 ReengagementNotificationService.reschedule(in: context)
                             }
                         }
@@ -122,6 +123,7 @@ struct RemindersSettingsView: View {
                 } else {
                     settings.notificationsEnabled = false
                     MealReminderScheduler.cancelAll()
+                    WeeklySummaryScheduler.cancelAll()
                     ReengagementNotificationService.cancelAll()
                     try? context.save()
                 }

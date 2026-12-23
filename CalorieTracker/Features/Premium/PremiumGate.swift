@@ -7,6 +7,10 @@ enum PremiumFeature {
     case nutrients
     /// Calendar days older than the last 30 days.
     case deepHistory
+    /// Trends over 30 and 90 days (the last 7 days are free) — release 1.1.
+    case trends
+    /// More saved meals than `PremiumGate.freeSavedMealLimit` — release 1.1.
+    case savedMeals
 }
 
 /// Single source of truth for what the current user may access (spec §9).
@@ -34,9 +38,24 @@ enum PremiumGate {
     static func isUnlocked(_ feature: PremiumFeature, settings: UserSettings) -> Bool {
         if settings.isPremium { return true }
         switch feature {
-        case .nutrients: return false
-        case .deepHistory: return false
+        case .nutrients, .deepHistory, .trends, .savedMeals: return false
         }
+    }
+
+    /// Saved meals a free user may keep (user decision 2026-12-23).
+    static let freeSavedMealLimit = 3
+
+    /// Whether one more saved meal may be created. Existing meals are never
+    /// taken away or locked — the gate is on creating, not on using.
+    static func canCreateSavedMeal(existingCount: Int, settings: UserSettings) -> Bool {
+        settings.isPremium || existingCount < freeSavedMealLimit
+    }
+
+    /// Trend ranges: 7 days are free, 30 and 90 need premium.
+    static let freeTrendsDays = 7
+
+    static func isTrendsRangeUnlocked(days: Int, settings: UserSettings) -> Bool {
+        settings.isPremium || days <= freeTrendsDays
     }
 
     /// True when a diary day is viewable: premium, or the day falls within the

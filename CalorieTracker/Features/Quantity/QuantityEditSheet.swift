@@ -43,13 +43,16 @@ struct QuantityEditSheet: View {
     private func save(_ canonical: Double) {
         entry.quantity = canonical
         try? context.save()
+        DataEvents.post(.entryChanged(entry))
         ReviewPromptService.diaryChanged(dayKey: entry.dayKey, in: context)
         dismiss()
     }
 
     private func deleteEntry() {
+        let (id, dayKey) = (entry.id, entry.dayKey)
         context.delete(entry)
         try? context.save()
+        DataEvents.post(.entryDeleted(id: id, dayKey: dayKey))
         dismiss()
     }
 }

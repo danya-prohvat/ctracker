@@ -1,3 +1,4 @@
+import Foundation
 import SwiftData
 import UserNotifications
 
@@ -17,6 +18,11 @@ enum NotificationStartupPrompt {
     static func requestIfNeeded(in context: ModelContext) async {
         let settings = UserSettings.current(in: context)
         guard settings.onboardingCompleted else { return }
+        #if DEBUG
+        // `-skipNotificationPrompt 1`: keeps the system alert out of
+        // simulator screenshots (it cannot be dismissed from the shell).
+        if UserDefaults.standard.bool(forKey: "skipNotificationPrompt") { return }
+        #endif
         await requestIfUndetermined(settings: settings, in: context)
     }
 
@@ -32,6 +38,7 @@ enum NotificationStartupPrompt {
         try? context.save()
         guard granted else { return }
         MealReminderScheduler.reschedule(in: context)
+        WeeklySummaryScheduler.reschedule(in: context)
         ReengagementNotificationService.reschedule(in: context)
     }
 }

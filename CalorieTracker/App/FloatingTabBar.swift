@@ -10,6 +10,7 @@ struct FloatingTabBar: View {
         HStack(spacing: 0) {
             tab(.today, label: "Today", symbol: "list.bullet")
             tab(.calendar, label: "Calendar", symbol: "calendar")
+            tab(.trends, label: "Trends", symbol: "chart.bar")
             tab(.settings, label: "Settings", symbol: "gearshape")
         }
         // iPad: keep the capsule compact instead of spanning the screen. The

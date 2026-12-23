@@ -36,6 +36,7 @@ enum DiaryLogger {
             }
         }
         try? context.save()
+        DataEvents.post(.entryLogged(entry))
 
         UINotificationFeedbackGenerator().notificationOccurred(.success)
         WidgetBridge.refresh(in: context)

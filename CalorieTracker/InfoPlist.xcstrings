@@ -245,6 +245,28 @@
           }
         }
       }
+    },
+    "NSHealthShareUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Your weight and active energy are read to show your progress and adjust your daily calorie budget."
+          }
+        }
+      }
+    },
+    "NSHealthUpdateUsageDescription" : {
+      "extractionState" : "manual",
+      "localizations" : {
+        "en" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "The calories, nutrients and weight you log are saved to Apple Health."
+          }
+        }
+      }
     }
   },
   "version" : "1.0"

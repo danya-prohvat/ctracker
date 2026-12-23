@@ -103,6 +103,7 @@ extension OnboardingFlow {
             await NotificationStartupPrompt.requestIfUndetermined(settings: settings, in: context)
             if settings.notificationsEnabled {
                 MealReminderScheduler.reschedule(in: context)
+                WeeklySummaryScheduler.reschedule(in: context)
             }
             advance()
         }

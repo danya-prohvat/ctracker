@@ -42,6 +42,7 @@ extension DayView {
                     onDelete: { pendingDelete = $0 },
                     onAdd: { startAdd(.list) }
                 )
+                DayDiaryActions(dayKey: dayKey, isToday: isToday, entries: shownEntries)
                 if isPresented {
                     Text("Swipe a row to delete · tap to edit quantity.")
                         .font(.footnote)
@@ -54,7 +55,9 @@ extension DayView {
     }
 
     func delete(_ entry: DiaryEntry) {
+        let (id, dayKey) = (entry.id, entry.dayKey)
         context.delete(entry)
         try? context.save()
+        DataEvents.post(.entryDeleted(id: id, dayKey: dayKey))
     }
 }

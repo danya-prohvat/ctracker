@@ -28,6 +28,11 @@ final class Product {
     /// seeded and scanned products).
     var servingAmount: Double? = nil
 
+    /// Id of the built-in food this product was saved from (`CatalogFood.id`,
+    /// release 1.1); nil for manual and scanned products. Lets the same
+    /// catalog food reuse one product instead of piling up duplicates.
+    var catalogFoodID: String? = nil
+
     /// Last logged quantity in canonical units (g / ml) — used for prefill & Recent chips.
     var lastQuantity: Double? = nil
     /// Last time this product was logged — drives "My products" recency sort & Recent chips.

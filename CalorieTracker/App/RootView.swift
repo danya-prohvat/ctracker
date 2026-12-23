@@ -2,7 +2,7 @@ import SwiftUI
 import SwiftData
 
 enum AppTab: String {
-    case today, calendar, settings
+    case today, calendar, trends, settings
 }
 
 struct RootView: View {
@@ -22,7 +22,7 @@ struct RootView: View {
     @State private var tabBarHidden = false
     @State private var selectedTab: AppTab = {
         #if DEBUG
-        // Launch with `-initialTab calendar|settings` to open a specific tab.
+        // Launch with `-initialTab calendar|trends|settings` to open a specific tab.
         if let raw = UserDefaults.standard.string(forKey: "initialTab"),
            let tab = AppTab(rawValue: raw) {
             return tab
@@ -39,6 +39,7 @@ struct RootView: View {
                 switch selectedTab {
                 case .today: TodayView()
                 case .calendar: CalendarTabView()
+                case .trends: TrendsView()
                 case .settings: SettingsHomeView()
                 }
             }
@@ -46,6 +47,8 @@ struct RootView: View {
             // Tab switch crossfades (branches use the default opacity transition).
             .animation(.easeInOut(duration: 0.2), value: selectedTab)
             .onPreferenceChange(TabBarHiddenPreferenceKey.self) { tabBarHidden = $0 }
+            // Lets a screen switch tabs (the weekly summary opens Trends).
+            .environment(\.selectTab) { selectedTab = $0 }
 
             if !tabBarHidden {
                 FloatingTabBar(selection: $selectedTab)
@@ -72,6 +75,7 @@ struct RootView: View {
         .onAppear {
             let settings = UserSettings.current(in: context)
             Seeder.seedIfRequested(context)
+            HealthSync.start()
             #if DEBUG
             // Launch with `-seedScreenshotDay 1` to rebuild today as the fixed
             // App Store screenshot day (see ScreenshotSeeder).

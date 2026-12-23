@@ -166,6 +166,12 @@ struct DayView: View {
         } else {
             VStack(alignment: .leading, spacing: 0) {
                 DaySummaryCard(entries: shownEntries, settings: settings, isToday: isToday, dayKey: dayKey)
+                // Today root only (release 1.1). Each card owns its top
+                // padding and renders nothing when it has nothing to show.
+                if showsAddButton {
+                    WeeklyReportCard(todayKey: dayKey, settings: settings)
+                    WeightTodayCard(settings: settings)
+                }
                 loggedSection
                     .padding(.top, 26)
                 // Today root only: the last past day with entries.
