@@ -7,7 +7,8 @@ import SwiftUI
 /// because inside the Today scroll a quick tap never showed the squeeze.
 /// Scanning is put first because the scanner is the fastest way to log a
 /// packaged product and used to be hidden two levels deep; "Add food" opens
-/// the new-product form directly (the list is empty for a newcomer).
+/// the add list, where the built-in food database is searched (release 1.1;
+/// it used to jump into the new-product form, the list being empty then).
 struct DayEmptyStateActions: View {
     let onScan: () -> Void
     let onAdd: () -> Void

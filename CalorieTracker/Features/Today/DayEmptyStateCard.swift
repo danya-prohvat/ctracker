@@ -4,7 +4,8 @@ import SwiftUI
 /// Today, the gray variant for past days. For a brand-new user (`onScan`
 /// set, nothing in the base yet) the Today card doubles as the start screen
 /// with two CTAs — scan a barcode or add a food (user decision 2026-11-11:
-/// the scanner used to be hidden behind "+" → Add food → a small tile). With
+/// the scanner used to be hidden behind "+" → Add food → a small tile); its
+/// text also says that foods can be searched (release 1.1). With
 /// data elsewhere the Today root shows the "+" hint (`onAdd` nil, FAB); a
 /// pushed day detail shows the inline "Add food" link.
 struct DayEmptyStateCard: View {
@@ -32,7 +33,7 @@ struct DayEmptyStateCard: View {
                     .foregroundStyle(Theme.textPrimary)
                 Group {
                     if showsActions {
-                        Text("Scan a product barcode or add a food to log your first meal.")
+                        Text("Scan a barcode or search for a food to log your first meal.")
                     } else if onAdd == nil {
                         Text("Tap the + button to add your first meal of the day.")
                     } else {
@@ -78,8 +79,8 @@ struct DayEmptyStateCard: View {
         VStack(spacing: 20) {
             DayEmptyStateCard(isToday: true, dateLabel: "July 4", onAdd: {}, onScan: {})
             DayEmptyStateCard(isToday: true, dateLabel: "July 4")
-            DayEmptyStateCard(isToday: true, dateLabel: "July 4") {}
-            DayEmptyStateCard(isToday: false, dateLabel: "July 4") {}
+            DayEmptyStateCard(isToday: true, dateLabel: "July 4", onAdd: {})
+            DayEmptyStateCard(isToday: false, dateLabel: "July 4", onAdd: {})
         }
         .padding(20)
     }

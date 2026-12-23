@@ -5,6 +5,8 @@ import UIKit
 /// The single writer of diary records: freezes the food's per-100 values into
 /// an immutable `DiaryEntry` snapshot (spec §2.1) and refreshes the source
 /// product's recency. Shared by the quantity screen and the log-once fast path.
+/// A food picked from the built-in database (`LoggableFood.catalogFoodID`)
+/// also becomes a product in "My products" here, once per catalog food.
 enum DiaryLogger {
     /// `quantity` is canonical g / ml.
     @MainActor
@@ -21,7 +23,14 @@ enum DiaryLogger {
         let now = Date()
         var entries: [DiaryEntry] = []
         for (offset, item) in items.enumerated() {
-            let food = item.food
+            var food = item.food
+            // A food of the built-in database is saved to "My products" the
+            // moment it is logged (owner decision 2026-12-23) — here, and not
+            // when its quantity screen opens — and the entry links to it.
+            if food.productID == nil,
+               let product = ProductStore.productForLoggedCatalogFood(food, in: context) {
+                food.productID = product.id
+            }
             let entry = DiaryEntry(
                 // A millisecond apart, so the day's list keeps the order.
                 loggedAt: now.addingTimeInterval(Double(offset) * 0.001),
