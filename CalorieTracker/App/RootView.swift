@@ -89,6 +89,11 @@ struct RootView: View {
             if UserDefaults.standard.bool(forKey: "skipOnboarding") {
                 settings.onboardingCompleted = true
             }
+            // `-debugPremium 1|0` pins premium for this launch, so locked and
+            // unlocked states can be screenshotted without a purchase.
+            if let pinned = UserDefaults.standard.string(forKey: "debugPremium") {
+                PremiumGate.applyEntitlement(pinned == "1", settings: settings)
+            }
             #endif
             decideOnboarding(settings)
         }

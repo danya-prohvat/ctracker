@@ -71,6 +71,7 @@ extension RootView {
         #if DEBUG
         UserDefaults.standard.bool(forKey: "seedScreenshotDay")
             || UserDefaults.standard.bool(forKey: "debugPremiumOverride")
+            || UserDefaults.standard.string(forKey: "debugPremium") != nil
         #else
         false
         #endif
