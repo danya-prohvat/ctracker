@@ -11,14 +11,6 @@ struct NutrientPeriodAverage: Identifiable {
     var id: String { def.id }
 }
 
-/// Everything the calendar tab derives from one visible period.
-struct CalendarPeriodSnapshot {
-    var kcalByDay: [String: Double] = [:]
-    var stats: CalendarPeriodStats?
-    var nutrientAverages: [NutrientPeriodAverage] = []
-    var fullyLocked = false
-}
-
 /// Pure period-aggregation for the calendar tab: one fetch per visible period
 /// and the per-day averages behind the stat cards and the nutrient history.
 /// Kept out of the view so the math stays small and self-contained. Averages
@@ -34,6 +26,13 @@ enum CalendarPeriodData {
     /// behind the 30-day wall (spec §9). The period counts as fully locked when
     /// even its newest day is out of the window (a period holding today or
     /// recent days always has one unlocked).
+    ///
+    /// Activity follows the same split (release 1.1): every day's stored
+    /// active kcal is returned for its ring, but the average behind the
+    /// period's budget is taken over the very days `stats` covers — so
+    /// "average eaten vs average budget" compares like with like and nothing
+    /// from behind the wall is aggregated.
+    @MainActor
     static func snapshot(
         mode: CalendarViewMode, anchor: Date, context: ModelContext,
         settings: UserSettings?, isDayUnlocked: (String) -> Bool
@@ -48,12 +47,30 @@ enum CalendarPeriodData {
         }
         let entries = allEntries.filter { isDayUnlocked($0.dayKey) }
         let newestKey = DayKey.string(from: interval.end.addingTimeInterval(-1))
+        let activity = ActivityStore.activeKcalByDay(
+            from: DayKey.string(from: interval.start), to: newestKey, in: context
+        )
+        let averagedDays = Set(entries.map(\.dayKey))
+        let activeSum = averagedDays.reduce(0) { $0 + (activity[$1] ?? 0) }
         return CalendarPeriodSnapshot(
             kcalByDay: totals,
+            activeKcalByDay: activity,
             stats: macroAverages(of: entries),
+            averageActiveKcal: averagedDays.isEmpty ? 0 : activeSum / Double(averagedDays.count),
             nutrientAverages: settings.map { nutrientAverages(of: entries, settings: $0) } ?? [],
             fullyLocked: !isDayUnlocked(newestKey)
         )
+    }
+
+    /// The most recently written activity record — a one-row "activity
+    /// changed" signal for the tab's `@Query`: the Health sync may store
+    /// today's energy (or backfill past days) while the calendar is on screen.
+    static var latestActivity: FetchDescriptor<DayActivity> {
+        var descriptor = FetchDescriptor<DayActivity>(
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        return descriptor
     }
 
     /// Entries whose `dayKey` falls in `interval`. "yyyy-MM-dd" strings sort

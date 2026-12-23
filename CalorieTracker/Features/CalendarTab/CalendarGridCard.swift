@@ -16,7 +16,9 @@ struct CalendarGridCard: View {
     /// freeze on yesterday past midnight.
     let todayKey: String
     let kcalByDay: [String: Double]
-    let calorieGoal: Double?
+    /// A day's calorie target — the goal plus that day's stored activity
+    /// (`CalorieBudget`); nil when no calorie goal is set.
+    let calorieBudget: (String) -> Double?
     /// Whether a day falls outside the free-tier history window (spec §9).
     let isDayLocked: (String) -> Bool
     let onStep: (Int) -> Void
@@ -153,7 +155,7 @@ struct CalendarGridCard: View {
         return CalendarDayCell(
             date: day,
             kcal: kcalByDay[key],
-            calorieGoal: calorieGoal,
+            calorieBudget: calorieBudget(key),
             isToday: key == todayKey,
             isFuture: key > todayKey,
             isLocked: isDayLocked(key),
@@ -172,14 +174,14 @@ struct CalendarGridCard: View {
             CalendarGridCard(
                 mode: .month, anchor: Date(), stepDirection: 0,
                 todayKey: DayKey.today,
-                kcalByDay: [DayKey.today: 1450], calorieGoal: 2200,
+                kcalByDay: [DayKey.today: 1450], calorieBudget: { _ in 2200 },
                 isDayLocked: { _ in false },
                 onStep: { _ in }, onTapDay: { _ in }
             )
             CalendarGridCard(
                 mode: .week, anchor: Date(), stepDirection: 0,
                 todayKey: DayKey.today,
-                kcalByDay: [DayKey.today: 1450], calorieGoal: 2200,
+                kcalByDay: [DayKey.today: 1450], calorieBudget: { _ in 2200 },
                 isDayLocked: { _ in false },
                 onStep: { _ in }, onTapDay: { _ in }
             )

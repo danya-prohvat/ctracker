@@ -7,7 +7,9 @@ import UIKit
 /// 2026-12-20 — replaces the calendar days since install (2026-07-21).
 ///
 /// - Three counters (`ReviewCounter`): open days, logged days, green days,
-///   each with its own thresholds (`ReviewMilestones`).
+///   each with its own thresholds (`ReviewMilestones`). A green day is
+///   75–105 % of that day's calorie budget — the goal plus the day's stored
+///   activity (`CalorieBudget`, release 1.1), like the rings.
 /// - Open-day trigger: ~1.5 s after the scene becomes active, only once the
 ///   user has a product or a diary entry. Logged/green triggers: ~1 s after a
 ///   log or an entry edit, once the sheet is gone.
@@ -112,10 +114,16 @@ enum ReviewPromptService {
     }
 
     private static func isGreen(_ dayKey: String, in context: ModelContext) -> Bool {
-        guard let goal = UserSettings.current(in: context).calorieGoal, goal > 0 else { return false }
+        let settings = UserSettings.current(in: context)
+        let budget = CalorieBudget.total(
+            goal: settings.calorieGoal,
+            activeKcal: ActivityStore.activeKcal(on: dayKey, in: context),
+            settings: settings
+        )
+        guard let budget, budget > 0 else { return false }
         let descriptor = FetchDescriptor<DiaryEntry>(predicate: #Predicate { $0.dayKey == dayKey })
         let eaten = ((try? context.fetch(descriptor)) ?? []).reduce(0) { $0 + $1.calories }
-        return greenZone.contains(eaten / goal)
+        return greenZone.contains(eaten / budget)
     }
 
     private static func hasAnyData(in context: ModelContext) -> Bool {

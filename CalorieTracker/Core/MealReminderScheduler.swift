@@ -9,6 +9,11 @@ import UserNotifications
 /// 14:00 / 20:00; onboarding v2 (2026-11-12) lets the user pick them
 /// (`UserSettings.reminderLunchMinutes` / `reminderDinnerMinutes`).
 ///
+/// "The calorie goal" is today's budget (release 1.1): the goal plus the
+/// activity stored for today at planning time (`CalorieBudget`) — the same
+/// number the Today ring counts against. Future days have no activity yet;
+/// they only ever plan the "nothing logged" texts, which name no number.
+///
 /// Local notifications can't evaluate conditions at delivery time, so the
 /// next 7 days are planned ahead from the current diary state and fully
 /// replanned on every scene-phase change. Logging only happens in-app, so
@@ -53,7 +58,11 @@ enum MealReminderScheduler {
         }
         let requests = plan(
             todayCalories: todayCalories(in: context),
-            calorieGoal: settings.calorieGoal,
+            todayBudget: CalorieBudget.total(
+                goal: settings.calorieGoal,
+                activeKcal: ActivityStore.activeKcal(on: DayKey.today, in: context),
+                settings: settings
+            ),
             lunchMinutes: settings.lunchReminderMinutes,
             dinnerMinutes: settings.dinnerReminderMinutes,
             now: Date(),
@@ -82,9 +91,10 @@ enum MealReminderScheduler {
 
     /// `todayCalories` nil = nothing logged today. Future days always plan the
     /// "nothing logged" variants — logging requires opening the app, which
-    /// triggers a full replan anyway.
+    /// triggers a full replan anyway. `todayBudget` (goal + today's activity
+    /// bonus, nil = no goal) is therefore only ever read for today.
     private static func plan(
-        todayCalories: Double?, calorieGoal: Double?,
+        todayCalories: Double?, todayBudget: Double?,
         lunchMinutes: Int, dinnerMinutes: Int, now: Date, bundle: Bundle
     ) -> [UNNotificationRequest] {
         let calendar = Calendar.current
@@ -112,7 +122,7 @@ enum MealReminderScheduler {
 
             if let fire = fireDate(minutes: dinnerMinutes, of: day, calendar: calendar),
                fire > now,
-               let body = eveningBody(logged: logged, goal: calorieGoal, bundle: bundle) {
+               let body = eveningBody(logged: logged, budget: todayBudget, bundle: bundle) {
                 requests.append(request(
                     id: idPrefix + "evening." + key,
                     fire: fire,
@@ -125,13 +135,14 @@ enum MealReminderScheduler {
         return requests
     }
 
-    /// Nil = stay silent (at/over 80% of the goal, or logged with no goal set).
-    private static func eveningBody(logged: Double?, goal: Double?, bundle: Bundle) -> String? {
+    /// Nil = stay silent (at/over 80% of the budget, or logged with no goal
+    /// set). `logged` is non-nil for today only, so `budget` is today's.
+    private static func eveningBody(logged: Double?, budget: Double?, bundle: Bundle) -> String? {
         guard let logged else {
             return String(localized: "Don't forget to log your meals for today.", bundle: bundle)
         }
-        guard let goal, goal > 0, logged < goal * goalFraction else { return nil }
-        let left = Format.kcal(goal - logged)
+        guard let budget, budget > 0, logged < budget * goalFraction else { return nil }
+        let left = Format.kcal(budget - logged)
         return String(
             localized: "You still have \(left) kcal left today. Log your dinner!",
             bundle: bundle

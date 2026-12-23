@@ -12,7 +12,7 @@ struct CalendarTabView: View {
     @Query private var settingsList: [UserSettings]
 
     /// Time scale of the grid; the segmented control and stat-card taps drive it.
-    @State private var mode: CalendarViewMode = .month
+    @State private var mode: CalendarViewMode = CalendarAnchorMath.initialMode()
     /// "Today" as state, not a render-time computation — refreshed via
     /// `onPossibleDayChange` so the grid marker survives midnight (same fix
     /// as TodayView, 2026-07-28).
@@ -22,16 +22,14 @@ struct CalendarTabView: View {
     @State private var anchor: Date = CalendarAnchorMath.initialAnchor()
     /// Last period step (-1/+1) — drives the grid's directional slide.
     @State private var stepDirection = 0
-    /// kcal totals per dayKey for the visible period. One fetch per period.
-    @State private var kcalByDay: [String: Double] = [:]
-    /// Per-day averages over the visible period, shown in the stat cards.
-    @State private var periodStats: CalendarPeriodStats?
-    /// Per-nutrient mean daily intake over the visible period (per-day tracked set).
-    @State private var nutrientAverages: [NutrientPeriodAverage] = []
-    /// True when every day of the visible period is outside the free history
-    /// window — the stats give way to the unlock CTA instead of leaking averages.
-    @State private var periodFullyLocked = false
-    @State private var selectedDayKey: String?
+    /// Everything derived from the visible period — day totals and stored
+    /// activity for the rings, the averages behind the stat cards, the
+    /// fully-locked flag. One fetch per period (`CalendarPeriodData`).
+    @State private var snapshot = CalendarPeriodSnapshot()
+    /// Newest activity record: a write by the Health sync refreshes the period.
+    @Query(CalendarPeriodData.latestActivity) private var latestActivity: [DayActivity]
+    /// Pushed day detail. Initial value honours `-calendarOpenDaysAgo` (DEBUG).
+    @State private var selectedDayKey: String? = CalendarAnchorMath.initialOpenDayKey()
     @State private var showingPaywall = false
 
     init() {}
@@ -54,25 +52,25 @@ struct CalendarTabView: View {
                         anchor: anchor,
                         stepDirection: stepDirection,
                         todayKey: todayKey,
-                        kcalByDay: kcalByDay,
-                        calorieGoal: settings?.calorieGoal,
+                        kcalByDay: snapshot.kcalByDay,
+                        calorieBudget: { snapshot.calorieBudget(on: $0, settings: settings) },
                         isDayLocked: { !isDayUnlocked($0) },
                         onStep: changeStep,
                         onTapDay: openDay
                     )
                     .animation(.easeInOut(duration: 0.2), value: mode)
 
-                    if periodFullyLocked {
+                    if snapshot.fullyLocked {
                         // Whole period behind the 30-day wall: offer the upgrade
                         // instead of averages computed over locked days.
                         CalendarHistoryLockedCard(onUnlock: { showingPaywall = true })
                             .padding(.top, 18)
                     } else {
                         CalendarStatsSection(
-                            stats: periodStats,
-                            goals: statGoals,
+                            stats: snapshot.stats,
+                            goals: snapshot.statGoals(settings: settings),
                             caption: periodCaption,
-                            nutrientAverages: nutrientAverages,
+                            nutrientAverages: snapshot.nutrientAverages,
                             onLockedNutrientTap: { showingPaywall = true }
                         )
                     }
@@ -95,6 +93,7 @@ struct CalendarTabView: View {
                 // of leaving stale locked-state @State until the next refetch.
                 refetch()
             }
+            .onChange(of: latestActivity.first?.updatedAt) { refetch() }
             .onChange(of: mode) { oldMode, newMode in
                 // Scale change is not a step — crossfade, don't slide.
                 stepDirection = 0
@@ -118,16 +117,6 @@ struct CalendarTabView: View {
         guard todayKey != DayKey.today else { return }
         todayKey = DayKey.today
         refetch()
-    }
-
-    /// Daily targets the stat cards compare their averages against.
-    private var statGoals: CalendarStatGoals {
-        CalendarStatGoals(
-            calories: settings?.calorieGoal,
-            protein: settings?.proteinGoal,
-            fat: settings?.fatGoal,
-            carbs: settings?.carbGoal
-        )
     }
 
     /// Sub-caption for the stat cards: the period being averaged.
@@ -169,14 +158,10 @@ struct CalendarTabView: View {
 
     /// One fetch + aggregation per visible period (`CalendarPeriodData`).
     private func refetch() {
-        let snapshot = CalendarPeriodData.snapshot(
+        snapshot = CalendarPeriodData.snapshot(
             mode: mode, anchor: anchor, context: context,
             settings: settings, isDayUnlocked: isDayUnlocked
         )
-        kcalByDay = snapshot.kcalByDay
-        periodStats = snapshot.stats
-        nutrientAverages = snapshot.nutrientAverages
-        periodFullyLocked = snapshot.fullyLocked
     }
 }
 
