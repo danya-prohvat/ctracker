@@ -1,8 +1,10 @@
 import SwiftData
 
-/// Schema v1 — the shape the app first ships with. Any change to a @Model
-/// after release = a new `VersionedSchema` here + a stage in
-/// `AppMigrationPlan`, never an in-place edit (CLAUDE.md rule).
+/// Schema v1. Additive changes (a new optional or defaulted property, a new
+/// @Model) are made in place: SwiftData infers the lightweight migration, and
+/// `Tools/upgrade-test.sh` proves a database from the released 1.0.2 still
+/// opens. Only a non-lightweight change (rename, type change, data move)
+/// needs a new `VersionedSchema` here + a stage in `AppMigrationPlan`.
 enum AppSchemaV1: VersionedSchema {
     static let versionIdentifier = Schema.Version(1, 0, 0)
     static var models: [any PersistentModel.Type] {

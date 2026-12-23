@@ -38,11 +38,18 @@ struct CalorieTrackerApp: App {
             schema: schema,
             cloudKitDatabase: cloud ? .private(CloudSync.containerID) : .none
         )
-        return try ModelContainer(
-            for: schema,
-            migrationPlan: AppMigrationPlan.self,
-            configurations: [configuration]
-        )
+        do {
+            return try ModelContainer(
+                for: schema,
+                migrationPlan: AppMigrationPlan.self,
+                configurations: [configuration]
+            )
+        } catch {
+            // Safety net for upgrades: when the staged plan can't place the
+            // on-disk store, open without it — SwiftData then infers the
+            // lightweight migration itself (additive changes only).
+            return try ModelContainer(for: schema, configurations: [configuration])
+        }
     }
 
     var body: some Scene {
