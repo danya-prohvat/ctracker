@@ -1,25 +1,39 @@
 import SwiftUI
 
-/// Value-proposition card on the paywall (spec §9). With an onboarding
-/// `PaywallContext` the first row names the user's key nutrients (Stage 3).
+/// Value card of the paywall: what Premium gives, strongest first, one line
+/// per benefit (release 1.1). Rows are Settings-style icon tiles, each in its
+/// own palette tint, so the card reads as part of the app, not as an ad.
+///
+/// Only what the free tier does not have is listed: every nutrient, trends
+/// beyond the last week with the weekly nutrient insights, history beyond 30
+/// days (calendar and weight chart) and saved meals beyond the free few. The
+/// scanner, the food database, Apple Health, weight tracking, copying a day
+/// and iCloud sync are free for everyone and must never appear here.
+///
+/// With an onboarding `PaywallContext` the first row names the user's key
+/// nutrients ("Track Iron, Vitamin B12 and Magnesium").
 struct PaywallFeatureList: View {
     var context: PaywallContext? = nil
+    var metrics: PaywallMetrics = .airy
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 18) {
+        VStack(alignment: .leading, spacing: metrics.featureRowSpacing) {
             if let keyRow {
-                PaywallFeatureRow(icon: "leaf.fill",
-                                  title: keyRow,
-                                  subtitle: "Your key nutrients, unlocked and tracked daily.")
+                PaywallFeatureRow(icon: "leaf.fill", tint: Theme.tileGreen, title: keyRow)
             }
-            PaywallFeatureRow(icon: "pills.fill",
-                              title: Text("All 37 vitamins & minerals"),
-                              subtitle: "The complete micronutrient picture, every day.")
-            PaywallFeatureRow(icon: "calendar",
-                              title: Text("Full calendar history"),
-                              subtitle: "Look back further than 30 days.")
+            // The count comes from the catalog — same wording as the upsell
+            // card in Goals & nutrients that leads here.
+            PaywallFeatureRow(icon: "pills.fill", tint: Theme.tileTeal,
+                              title: Text("Track all \(NutrientCatalog.all.count) nutrients"))
+            PaywallFeatureRow(icon: "chart.bar.fill", tint: Theme.tileBlue,
+                              title: Text("Spot 90-day trends and nutrient gaps"))
+            PaywallFeatureRow(icon: "calendar", tint: Theme.tileSand,
+                              title: Text("See your full food and weight history"))
+            PaywallFeatureRow(icon: "fork.knife", tint: Theme.tileCoral,
+                              title: Text("Save as many meals as you like"))
         }
-        .padding(18)
+        .padding(.horizontal, metrics.featureCardInset)
+        .padding(.vertical, metrics.featureCardPadding)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(
             RoundedRectangle(cornerRadius: Theme.cornerRadius)
@@ -40,27 +54,46 @@ struct PaywallFeatureList: View {
     }
 }
 
+/// One benefit: tile + a single promise. A long translation wraps to a second
+/// line and the row grows — the text is never shrunk or truncated.
 private struct PaywallFeatureRow: View {
     let icon: String
+    let tint: Color
     let title: Text
-    let subtitle: LocalizedStringKey
 
     var body: some View {
-        HStack(spacing: 14) {
-            Image(systemName: icon)
-                .font(.body.weight(.semibold))
-                .foregroundStyle(Theme.accent)
-                .frame(width: 36, height: 36)
-                .background(RoundedRectangle(cornerRadius: 10).fill(Theme.accentSoft))
-            VStack(alignment: .leading, spacing: 2) {
-                title
-                    .font(.subheadline.weight(.semibold))
-                    .foregroundStyle(Theme.textPrimary)
-                Text(subtitle)
-                    .font(.caption)
-                    .foregroundStyle(Theme.textSecondary)
-            }
-            Spacer(minLength: 0)
+        HStack(spacing: 12) {
+            // The tile is a fixed 28 pt: past this size its glyph would
+            // outgrow it.
+            SettingsRowIcon(systemName: icon, tint: tint)
+                .dynamicTypeSize(...DynamicTypeSize.xxLarge)
+            title
+                .font(.subheadline.weight(.medium))
+                .foregroundStyle(Theme.textPrimary)
+                .multilineTextAlignment(.leading)
+                .fixedSize(horizontal: false, vertical: true)
+                // Not a trailing Spacer: its gap would cost the text 12 pt
+                // and wrap lines that otherwise fit an iPhone SE.
+                .frame(maxWidth: .infinity, alignment: .leading)
         }
     }
 }
+
+#Preview {
+    ZStack {
+        AppBackground()
+        PaywallFeatureList()
+            .padding(20)
+    }
+}
+
+#if DEBUG
+#Preview("Personalised, dark") {
+    ZStack {
+        AppBackground()
+        PaywallFeatureList(context: .sample)
+            .padding(20)
+    }
+    .preferredColorScheme(.dark)
+}
+#endif

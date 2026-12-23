@@ -24,24 +24,46 @@ extension PaywallView {
         .accessibilityLabel("Close")
     }
 
-    /// CTA + legal links, inline at the end of the scroll content (user
-    /// decision 2026-07-21) — not a pinned bar, so plan rows never slide
-    /// underneath it while scrolling.
-    var footer: some View {
-        VStack(spacing: 14) {
-            ctaButton
+    /// Restore and the legal pages — the last thing on the page, after the
+    /// trial timeline. One line where the three fit; in long languages
+    /// (German, Russian) Restore takes a line of its own instead of every
+    /// label breaking mid-word.
+    var legalLinks: some View {
+        ViewThatFits(in: .horizontal) {
             HStack(spacing: 18) {
-                Button("Restore purchases") { restore() }
-                Button("Terms of Use") { legal = .terms }
-                Button("Privacy Policy") { legal = .privacy }
+                restoreLink
+                termsLink
+                privacyLink
             }
-            .font(.footnote)
-            .foregroundStyle(Theme.textSecondary)
-            .disabled(isWorking)
+            VStack(spacing: 10) {
+                restoreLink
+                HStack(spacing: 18) {
+                    termsLink
+                    privacyLink
+                }
+            }
+            VStack(spacing: 10) {
+                restoreLink
+                termsLink
+                privacyLink
+            }
         }
+        .font(.footnote)
+        .foregroundStyle(Theme.textSecondary)
+        .lineLimit(1)
+        .disabled(isWorking)
     }
 
-    private var ctaButton: some View {
+    private var restoreLink: some View { Button("Restore purchases") { restore() } }
+    private var termsLink: some View { Button("Terms of Use") { legal = .terms } }
+    private var privacyLink: some View { Button("Privacy Policy") { legal = .privacy } }
+
+    /// The main button stays inline in the scroll content (user decision
+    /// 2026-07-21), not a pinned bar, so plan rows never slide underneath
+    /// it. It closes the first screen, right under the plans (release 1.1):
+    /// the trial timeline moved below it, so the button no longer jumps when
+    /// the selection adds or removes the timeline.
+    func ctaButton(height: CGFloat) -> some View {
         Button {
             buy()
         } label: {
@@ -58,7 +80,7 @@ extension PaywallView {
             }
             .foregroundStyle(.white)
             .frame(maxWidth: .infinity)
-            .frame(minHeight: 54)
+            .frame(minHeight: height)
             .background(
                 RoundedRectangle(cornerRadius: Theme.cornerRadius)
                     .fill(Theme.accent)
