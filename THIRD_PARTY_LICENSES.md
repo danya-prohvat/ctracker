@@ -25,3 +25,7 @@ Permission is hereby granted, free of charge, to any person obtaining a copy of 
 The above copyright notice and this permission notice shall be included in all copies or substantial portions of the Software.
 
 THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+## USDA FoodData Central (public domain)
+The built-in food database (`CalorieTracker/Resources/Foods/foods.json`: calories, macros, vitamins and minerals of about 500 everyday foods) is derived from the SR Legacy release (April 2018) of FoodData Central. USDA data is a work of the US Government: it is in the public domain, published under CC0 1.0, and needs no permission; USDA asks to be cited as the source. Food names, search aliases and the choice of foods and servings are ours (`Tools/foods/`).
+Source: https://fdc.nal.usda.gov · U.S. Department of Agriculture, Agricultural Research Service. FoodData Central, 2019.

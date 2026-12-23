@@ -1,0 +1,537 @@
+# Curated food list for the built-in database. See README.md in this folder.
+# fdc_id	tier	category	name	aliases	basis	portion	usda_description
+171688	1	fruit	Apple	apples	g	1 medium (3" dia)	Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)
+173944	1	fruit	Banana	bananas	g	1 medium (7" to 7-7/8" long)	Bananas, raw
+169097	1	fruit	Orange	oranges	g	1 fruit (2-5/8" dia)	Oranges, raw, all commercial varieties
+167762	1	fruit	Strawberries	strawberry	g	1 cup, whole	Strawberries, raw
+174683	1	fruit	Grapes	grape	g	1 cup	Grapes, red or green (European type, such as Thompson seedless), raw
+171705	2	fruit	Avocado	avocados	g	1 cup, cubes	Avocados, raw, all commercial varieties
+167765	2	fruit	Watermelon	water melon	g	1 wedge (approx 1/16 of melon)	Watermelon, raw
+171711	2	fruit	Blueberries	blueberry;bilberries	g	1 cup	Blueberries, raw
+169105	2	fruit	Mandarin	tangerine;clementine;satsuma	g	1 medium (2-1/2" dia)	Tangerines, (mandarin oranges), raw
+169118	2	fruit	Pear	pears	g	1 medium	Pears, raw
+169928	2	fruit	Peach	peaches	g	1 medium (2-2/3" dia)	Peaches, yellow, raw
+169124	2	fruit	Pineapple	ananas	g	1 cup, chunks	Pineapple, raw, all varieties
+169910	2	fruit	Mango	mangoes	g	1 cup pieces	Mangos, raw
+167746	2	fruit	Lemon	lemons	g	1 fruit (2-1/8" dia)	Lemons, raw, without peel
+168153	2	fruit	Kiwi	kiwifruit;kiwi fruit	g	1 fruit (2" dia)	Kiwifruit, green, raw
+167755	2	fruit	Raspberries	raspberry	g	1 cup	Raspberries, raw
+171719	2	fruit	Cherries	cherry;sweet cherries	g	1 cup, with pits, yields	Cherries, sweet, raw
+169949	2	fruit	Plum	plums	g	1 fruit (2-1/8" dia)	Plums, raw
+169092	2	fruit	Cantaloupe	melon;rockmelon;muskmelon	g	1 cup, cubes	Melons, cantaloupe, raw
+174673	2	fruit	Grapefruit		g	0.5 fruit (3-3/4" dia)	Grapefruit, raw, pink and red, all areas
+171697	3	fruit	Apricot	apricots	g	1 apricot	Apricots, raw
+169914	3	fruit	Nectarine	nectarines	g	1 medium (2-1/2" dia)	Nectarines, raw
+169134	3	fruit	Pomegranate	pomegranates	g	0.5 cup arils (seed/juice sacs)	Pomegranates, raw
+173946	3	fruit	Blackberries	blackberry;brambles	g	1 cup	Blackberries, raw
+169911	3	fruit	Honeydew melon	melon;honeydew	g	1 cup, diced (approx 20 pieces per cup)	Melons, honeydew, raw
+168155	3	fruit	Lime	limes	g	1 fruit (2" dia)	Limes, raw
+169926	3	fruit	Papaya	pawpaw	g	1 cup 1" pieces	Papayas, raw
+169941	3	fruit	Persimmon	kaki;sharon fruit	g	1 fruit (2-1/2" dia)	Persimmons, japanese, raw
+173021	3	fruit	Figs	fig;fresh figs	g	1 medium (2-1/4" dia)	Figs, raw
+168191	3	fruit	Dates	date;medjool	g	1 date, pitted	Dates, medjool
+168165	3	fruit	Raisins	sultanas;dried grapes	g	1 oz (60 raisins)	Raisins, dark, seedless (Includes foods for USDA's Food Distribution Program)
+168162	3	fruit	Prunes	dried plums	g	4x 1 prune, pitted	Plums, dried (prunes), uncooked
+173941	3	fruit	Dried apricots	apricots dried	g	8x 1 half	Apricots, dried, sulfured, uncooked
+171722	3	fruit	Cranberries	cranberry	g	1 cup, whole	Cranberries, raw
+173954	3	fruit	Sour cherries	sour cherry;tart cherries;morello	g	1 cup, with pits, yields	Cherries, sour, red, raw
+170169	3	fruit	Coconut, fresh	coconut meat	g	1 piece (2" x 2" x 1/2")	Nuts, coconut meat, raw
+169130	3	fruit	Plantain	cooking banana;platano	g	1 plantain	Plantains, yellow, raw
+173044	3	fruit	Guava	guavas	g	1 fruit, without refuse	Guavas, common, raw
+171695	3	fruit	Applesauce	apple sauce;apple puree	g	0.5x 1 cup	Applesauce, canned, unsweetened, without added ascorbic acid (Includes foods for USDA's Food Distribution Program)
+173963	4	fruit	Black currants	blackcurrants;cassis	g	1 cup	Currants, european black, raw
+169086	4	fruit	Lychee	litchi;lychees	g	10x 1 fruit without refuse	Litchis, raw
+169108	4	fruit	Passion fruit	granadilla;maracuja	g	1 fruit without refuse	Passion-fruit, (granadilla), purple, raw
+171723	4	fruit	Dried cranberries	craisins	g	0.25 cup	Cranberries, dried, sweetened (Includes foods for USDA's Food Distribution Program)
+170170	4	fruit	Coconut, dried	desiccated coconut;coconut flakes;shredded coconut	g	1 oz	Nuts, coconut meat, dried (desiccated), not sweetened
+167754	4	fruit	Pomelo	pummelo;shaddock	g	1 cup, sections	Pummelo, raw
+169930	4	fruit	Peaches, canned	canned peach	g	1 half, with liquid	Peaches, canned, juice pack, solids and liquids
+169126	4	fruit	Pineapple, canned	canned pineapple	g	2x 1 slice or ring (3" dia) with liquid	Pineapple, canned, juice pack, solids and liquids
+170457	1	vegetable	Tomato	tomatoes;cherry tomatoes	g	1 medium whole (2-3/5" dia)	Tomatoes, red, ripe, raw, year round average
+170440	1	vegetable	Potato, boiled	potatoes;boiled potatoes	g	1 medium (2-1/4" to 3-1/4" dia.)	Potatoes, boiled, cooked without skin, flesh, without salt
+168409	1	vegetable	Cucumber	cucumbers	g	0.5x 1 cucumber (8-1/4")	Cucumber, with peel, raw
+170393	1	vegetable	Carrot	carrots	g	1 medium	Carrots, raw
+170379	1	vegetable	Broccoli		g	1 cup chopped	Broccoli, raw
+170000	2	vegetable	Onion	onions;yellow onion;red onion	g	1 medium (2-1/2" dia)	Onions, raw
+170108	2	vegetable	Bell pepper, red	capsicum;sweet pepper;paprika pepper	g	1 medium (approx 2-3/4" long, 2-1/2 dia.)	Peppers, sweet, red, raw
+170026	2	vegetable	Potato, raw	potatoes	g	1 Potato medium (2-1/4" to 3-1/4" dia)	Potatoes, flesh and skin, raw
+170093	2	vegetable	Potato, baked	jacket potato;baked potatoes	g	1 potato medium	Potatoes, baked, flesh and skin, without salt
+168555	2	vegetable	Mashed potatoes	potato puree;mash	g	1 cup	Potatoes, mashed, home-prepared, whole milk and butter added
+169248	2	vegetable	Lettuce, iceberg	salad;iceberg lettuce	g	1 cup shredded	Lettuce, iceberg (includes crisphead types), raw
+168462	2	vegetable	Spinach	baby spinach	g	1 cup	Spinach, raw
+169975	2	vegetable	Cabbage	white cabbage;green cabbage	g	1 cup, chopped	Cabbage, raw
+168483	2	vegetable	Sweet potato, baked	yam;kumara;batata	g	1 medium (2" dia, 5" long, raw)	Sweet potato, cooked, baked in skin, flesh, without salt
+169291	2	vegetable	Zucchini	courgette;courgettes	g	1 medium	Squash, summer, zucchini, includes skin, raw
+169230	2	vegetable	Garlic	garlic clove	g	1 clove	Garlic, raw
+169251	2	vegetable	Mushrooms	champignons;button mushrooms;white mushrooms	g	1 cup, pieces or slices	Mushrooms, white, raw
+169986	2	vegetable	Cauliflower		g	1 cup chopped (1/2" pieces)	Cauliflower, raw
+169999	2	vegetable	Sweet corn, cooked	corn;sweetcorn;corn on the cob;maize	g	1 ear medium (6-3/4" to 7-1/2" long)	Corn, sweet, yellow, cooked, boiled, drained, without salt
+169961	2	vegetable	Green beans	string beans;french beans;snap beans	g	1 cup 1/2" pieces	Beans, snap, green, raw
+170419	2	vegetable	Green peas	garden peas;peas	g	1 cup	Peas, green, raw
+169967	2	vegetable	Broccoli, cooked	steamed broccoli	g	2x 0.5 cup, chopped	Broccoli, cooked, boiled, drained, without salt
+170394	2	vegetable	Carrot, cooked	boiled carrots	g	0.5 cup slices	Carrots, cooked, boiled, drained, without salt
+169247	2	vegetable	Lettuce, romaine	cos lettuce;romaine	g	1 cup shredded	Lettuce, cos or romaine, raw
+169228	2	vegetable	Eggplant	aubergine;brinjal	g	1 cup, cubes	Eggplant, raw
+169146	2	vegetable	Beetroot, cooked	beets;boiled beets;beet	g	0.5 cup slices	Beets, cooked, boiled, drained
+170427	3	vegetable	Bell pepper, green	capsicum green;green pepper	g	1 medium (approx 2-3/4" long, 2-1/2" dia)	Peppers, sweet, green, raw
+170005	3	vegetable	Green onion	scallion;spring onion;scallions	g	1 medium (4-1/8" long)	Onions, spring or scallions (includes tops and bulb), raw
+168482	3	vegetable	Sweet potato, raw	kumara;batata	g	1 sweetpotato, 5" long	Sweet potato, raw, unprepared (Includes foods for USDA's Food Distribution Program)
+169988	3	vegetable	Celery	celery stalk	g	1 stalk, medium (7-1/2" - 8" long)	Celery, raw
+168389	3	vegetable	Asparagus		g	1 cup	Asparagus, raw
+168448	3	vegetable	Pumpkin		g	1 cup (1" cubes)	Pumpkin, raw
+169296	3	vegetable	Butternut squash, cooked	butternut pumpkin;winter squash	g	1 cup, cubes	Squash, winter, butternut, cooked, baked, without salt
+169145	3	vegetable	Beetroot, raw	beets raw;beet	g	1 beet (2" dia)	Beets, raw
+169276	3	vegetable	Radish	radishes	g	0.5 cup slices	Radishes, raw
+168421	3	vegetable	Kale		g	1 cup	Kale, raw
+169387	3	vegetable	Arugula	rocket;rucola	g	2x 0.5 cup	Arugula, raw
+169246	3	vegetable	Leek	leeks	g	1 leek	Leeks, (bulb and lower leaf-portion), raw
+169971	3	vegetable	Brussels sprouts, cooked		g	0.5 cup	Brussels sprouts, cooked, boiled, drained, without salt
+170397	3	vegetable	Cauliflower, cooked		g	2x 0.5 cup (1" pieces)	Cauliflower, cooked, boiled, drained, without salt
+168463	3	vegetable	Spinach, cooked		g	0.5x 1 cup	Spinach, cooked, boiled, drained, without salt
+169976	3	vegetable	Cabbage, cooked	boiled cabbage;stewed cabbage	g	2x 0.5 cup, shredded	Cabbage, cooked, boiled, drained, without salt
+169977	3	vegetable	Red cabbage	purple cabbage	g	1 cup, chopped	Cabbage, red, raw
+169979	3	vegetable	Napa cabbage	chinese cabbage;chinese leaves;wombok	g	1 cup, shredded	Cabbage, chinese (pe-tsai), raw
+170390	3	vegetable	Bok choy	pak choi;pak choy	g	1 cup, shredded	Cabbage, chinese (pak-choi), raw
+169279	3	vegetable	Sauerkraut	pickled cabbage	g	0.5x 1 cup	Sauerkraut, canned, solids and liquids
+170392	3	vegetable	Kimchi		g	0.5x 1 cup	Cabbage, kimchi
+169229	3	vegetable	Eggplant, cooked	aubergine cooked;brinjal cooked	g	1 cup (1" cubes)	Eggplant, cooked, boiled, drained, without salt
+169292	3	vegetable	Zucchini, cooked	courgette cooked	g	1 cup, sliced	Squash, summer, zucchini, includes skin, cooked, boiled, drained, without salt
+169141	3	vegetable	Green beans, cooked	string beans cooked;french beans cooked	g	1 cup	Beans, snap, green, cooked, boiled, drained, without salt
+170420	3	vegetable	Green peas, cooked	peas cooked	g	0.5x 1 cup	Peas, green, cooked, boiled, drained, without salt
+169214	3	vegetable	Sweet corn, canned	corn;canned corn;tinned corn;sweetcorn canned	g	0.5x 1 cup	Corn, sweet, yellow, canned, whole kernel, drained solids
+169252	3	vegetable	Mushrooms, cooked	champignons cooked	g	0.5x 1 cup pieces	Mushrooms, white, cooked, boiled, drained, without salt
+168558	3	vegetable	Pickles	pickled cucumber;gherkins;dill pickle	g	1 spear, small	Pickles, cucumber, dill or kosher dill
+169096	3	vegetable	Olives, green	green olives	g	5x 1 olive	Olives, pickled, canned or bottled, green
+169094	3	vegetable	Olives, black	black olives	g	5x 1 large	Olives, ripe, canned (small-extra large)
+170106	3	vegetable	Chili pepper	chilli;hot pepper;red chili;jalapeno	g	1 pepper	Peppers, hot chili, red, raw
+169231	3	vegetable	Ginger	ginger root;fresh ginger	g	1 tsp	Ginger root, raw
+170416	3	vegetable	Parsley		g	1 tbsp	Parsley, fresh
+170051	3	vegetable	Tomatoes, canned	tinned tomatoes;chopped tomatoes	g	0.5x 1 cup	Tomatoes, red, ripe, canned, packed in tomato juice
+170459	3	vegetable	Tomato paste	tomato puree;tomato concentrate	g	1 tbsp	Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+170472	3	vegetable	Mixed vegetables, cooked	frozen vegetables;vegetable mix	g	0.5 cup	Vegetables, mixed, frozen, cooked, boiled, drained, without salt
+168449	4	vegetable	Pumpkin, cooked		g	0.5x 1 cup, mashed	Pumpkin, cooked, boiled, drained, without salt
+168451	4	vegetable	Daikon	mooli;white radish	g	1 cup slices	Radishes, oriental, raw
+169260	4	vegetable	Okra	lady finger;bhindi;gumbo	g	8 pods (3" long)	Okra, raw
+168386	4	vegetable	Artichoke, cooked	artichokes	g	1 artichoke, medium	Artichokes, (globe or french), cooked, boiled, drained, without salt
+172233	4	vegetable	Dill	fresh dill	g	5x 5 sprigs	Dill weed, fresh
+169997	4	vegetable	Cilantro	coriander;coriander leaves;chinese parsley	g	0.25 cup	Coriander (cilantro) leaves, raw
+172232	4	vegetable	Basil	fresh basil	g	2 tbsp, chopped	Basil, fresh
+169242	4	vegetable	Shiitake mushrooms	shiitake	g	4x 1 piece whole	Mushrooms, shiitake, raw
+169957	4	vegetable	Bean sprouts	mung bean sprouts	g	1 cup	Mung beans, mature seeds, sprouted, raw
+169985	4	vegetable	Cassava	yuca;manioc	g	0.5x 1 cup	Cassava, raw
+168458	4	vegetable	Nori	seaweed;laver	g	0.1x 10 sheets	Seaweed, laver, raw
+170036	4	vegetable	Hash browns	hashbrowns;rosti	g	0.5x 1 cup	Potatoes, hash brown, home-prepared
+169757	1	grain	Rice, white, cooked	boiled rice;steamed rice;white rice	g	1 cup	Rice, white, long-grain, regular, unenriched, cooked without salt
+174924	1	grain	Bread, white	white bread;loaf;sandwich bread	g	1 slice	Bread, white, commercially prepared (includes soft bread crumbs)
+173905	1	grain	Oatmeal, cooked	porridge;oats cooked;oat porridge	g	1 cup	Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt
+168928	1	grain	Pasta, cooked	spaghetti;macaroni;penne;noodles	g	1 cup spaghetti not packed	Pasta, cooked, unenriched, without added salt
+172688	1	grain	Bread, whole-wheat	wholemeal bread;brown bread;whole grain bread	g	1 slice	Bread, whole-wheat, commercially prepared
+169756	2	grain	Rice, white, dry	uncooked rice;raw rice;white rice uncooked	g	0.25x 1 cup	Rice, white, long-grain, regular, raw, unenriched
+173904	2	grain	Rolled oats	oats;oat flakes;porridge oats;oatmeal	g	0.5x 1 cup	Cereals, oats, regular and quick, not fortified, dry
+168927	2	grain	Pasta, dry	spaghetti dry;macaroni dry;uncooked pasta	g	2 oz	Pasta, dry, unenriched
+169704	2	grain	Rice, brown, cooked	brown rice	g	1 cup	Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)
+170686	2	grain	Buckwheat, cooked	kasha;buckwheat groats	g	1 cup	Buckwheat groats, roasted, cooked
+172684	2	grain	Bread, rye	rye bread;dark bread	g	1 slice, regular	Bread, rye
+175037	2	grain	Tortilla, flour	wrap;flour tortilla	g	1 tortilla	Tortillas, ready-to-bake or -fry, flour, refrigerated
+168917	2	grain	Quinoa, cooked		g	1 cup	Quinoa, cooked
+174899	2	grain	Bagel	bagels	g	1 bagel	Bagels, plain, enriched, with calcium propionate (includes onion, poppy, sesame)
+174648	2	grain	Cornflakes	corn flakes;cereal;breakfast cereal	g	1 cup (1 NLEA serving)	Cereals ready-to-eat, RALSTON Corn Flakes
+171646	2	grain	Granola	cereal;crunchy muesli	g	0.5x 1 cup	Cereals ready-to-eat, granola, homemade
+169761	2	grain	Wheat flour, white	plain flour;all-purpose flour;white flour	g		Wheat flour, white, all-purpose, unenriched
+172675	2	grain	Baguette	french bread;sourdough bread	g	2x 1 oz	Bread, french or vienna (includes sourdough)
+174915	2	grain	Pita bread	pitta;pita	g	1 pita, large (6-1/2" dia)	Bread, pita, white, enriched
+174987	2	grain	Croissant	croissants	g	1 croissant, medium	Croissants, butter
+175009	2	grain	Pancakes	pancake;hotcakes;crepes	g	1 pancake (6" dia)	Pancakes, plain, prepared from recipe
+169700	2	grain	Couscous, cooked		g	1 cup, cooked	Couscous, cooked
+170287	2	grain	Bulgur, cooked	bulgur wheat;burghul	g	1 cup	Bulgur, cooked
+170685	3	grain	Buckwheat, dry	kasha dry;buckwheat groats dry	g	0.25x 1 cup	Buckwheat groats, roasted, dry
+169703	3	grain	Rice, brown, dry	brown rice uncooked	g	0.25x 1 cup	Rice, brown, long-grain, raw (Includes foods for USDA's Food Distribution Program)
+168910	3	grain	Pasta, whole-wheat, cooked	wholemeal pasta;whole grain pasta	g	1 cup spaghetti not packed	Pasta, whole-wheat, cooked (Includes foods for USDA's Food Distribution Program)
+168926	3	grain	Egg noodles, cooked	noodles	g	1 cup	Noodles, egg, unenriched, cooked, without added salt
+168914	3	grain	Rice noodles, cooked	rice vermicelli;rice sticks	g	1 cup	Rice noodles, cooked
+171177	3	grain	Instant noodles, dry	ramen;instant ramen;cup noodles	g	1 package without flavor packet	Soup, ramen noodle, any flavor, dry
+168874	3	grain	Quinoa, dry	quinoa uncooked	g	0.25x 1 cup	Quinoa, uncooked
+169699	3	grain	Couscous, dry	couscous uncooked	g	0.25x 1 cup	Couscous, dry
+170688	3	grain	Bulgur, dry	bulgur uncooked	g	0.25x 1 cup	Bulgur, dry
+170285	3	grain	Barley, cooked	pearl barley	g	1 cup	Barley, pearled, cooked
+168871	3	grain	Millet, cooked		g	1 cup	Millet, cooked
+168933	3	grain	Semolina	manna;suji;rava	g	0.25x 1 cup	Semolina, unenriched
+169697	3	grain	Cornmeal	polenta;maize meal;corn meal	g	0.25x 1 cup	Cornmeal, whole-grain, yellow
+168893	3	grain	Wheat flour, whole-grain	wholemeal flour;whole wheat flour;atta	g		Wheat flour, whole-grain (Includes foods for USDA's Food Distribution Program)
+175036	3	grain	Tortilla, corn	corn tortilla	g	1 tortilla	Tortillas, ready-to-bake or -fry, corn
+168013	3	grain	Bread, multigrain	multigrain bread;seeded bread;granary bread	g	1 slice regular	Bread, multi-grain (includes whole-grain)
+172796	3	grain	Hamburger bun	burger bun;hot dog bun;bread roll	g	1 roll 1 serving	Rolls, hamburger or hotdog, plain
+171845	3	grain	Naan	naan bread	g	1 piece	Bread, naan, plain, commercially prepared, refrigerated
+171844	3	grain	Chapati	roti;chapatti;phulka	g	1 piece	Bread, chapati or roti, plain, commercially prepared
+174994	3	grain	English muffin		g	1 muffin	Muffins, English, plain, enriched, with ca prop (includes sourdough)
+172746	3	grain	Crackers, saltine	saltines;soda crackers	g	5 crackers	Crackers, saltines (includes oyster, soda, soup)
+172739	3	grain	Crispbread, rye	knackebrod;rye crisp;crisp bread	g	1 crispbread	Crackers, crispbread, rye
+170250	3	grain	Rice cakes	puffed rice cakes	g	1 cake	Snacks, rice cakes, brown rice, plain, unsalted
+169076	3	grain	Muesli	cereal;breakfast cereal	g	0.5x 1 cup	Cereals ready-to-eat, FAMILIA
+175039	3	grain	Waffles	waffle	g	1 waffle, round (7" dia)	Waffles, plain, prepared from recipe
+172793	3	grain	Bread roll	dinner roll;bun	g	1 roll (1 oz)	Rolls, dinner, plain, commercially prepared (includes brown-and-serve)
+169698	3	grain	Cornstarch	cornflour;corn starch;maize starch	g		Cornstarch
+174928	3	grain	Breadcrumbs	bread crumbs	g		Bread, crumbs, dry, grated, plain
+172765	3	grain	Muffin, blueberry	muffins	g	1 medium	Muffins, blueberry, commercially prepared (Includes mini-muffins)
+168907	4	grain	Soba noodles, cooked	buckwheat noodles	g	1 cup	Noodles, japanese, soba, cooked
+169711	4	grain	Sticky rice, cooked	glutinous rice;sweet rice	g	1 cup	Rice, white, glutinous, unenriched, cooked
+171655	4	grain	Grits, cooked	polenta cooked;mamaliga	g	1 cup	Cereals, corn grits, white, regular and quick, enriched, cooked with water, without salt
+169722	4	grain	Wheat bran	bran	g	0.25x 1 cup	Wheat bran, crude
+174076	4	grain	Paratha		g	1 piece	Bread, paratha, whole wheat, commercially prepared, frozen
+174998	4	grain	French toast	eggy bread	g	1 slice	French toast, prepared from recipe, made with low fat (2%) milk
+174925	4	grain	Bread, white, toasted	toast;toasted bread	g	1 slice	Bread, white, commercially prepared, toasted
+171477	1	poultry	Chicken breast, cooked	chicken fillet;grilled chicken;roast chicken breast	g	1 cup, chopped or diced	Chicken, broilers or fryers, breast, meat only, cooked, roasted
+171077	1	poultry	Chicken breast, raw	chicken fillet raw	g	4 oz	Chicken, broiler or fryers, breast, skinless, boneless, meat only, raw
+172388	2	poultry	Chicken thigh, cooked	chicken leg	g	1 thigh without skin	Chicken, broilers or fryers, thigh, meat only, cooked, roasted
+173612	2	poultry	Chicken drumstick, cooked	chicken leg;drumsticks	g	1 drumstick with skin (yield from 1 lb ready-to-cook chicken)	Chicken, broilers or fryers, drumstick, meat and skin, cooked, roasted
+173630	2	poultry	Chicken wings, cooked	wings	g	3 oz	Chicken, broilers or fryers, wing, meat and skin, cooked, roasted
+171450	2	poultry	Roast chicken	whole chicken;rotisserie chicken;roasted chicken	g	1 cup, chopped or diced	Chicken, broilers or fryers, meat and skin, cooked, roasted
+171496	2	poultry	Turkey breast, cooked	roast turkey	g	3 oz	Turkey, whole, breast, meat only, cooked, roasted
+173627	3	poultry	Chicken thigh, raw		g	1 thigh without skin	Chicken, broilers or fryers, dark meat, thigh, meat only, raw
+173625	3	poultry	Chicken thigh with skin, cooked		g	1 thigh with skin	Chicken, broilers or fryers, thigh, meat and skin, cooked, roasted
+171117	3	poultry	Ground chicken, cooked	chicken mince;minced chicken	g	3 oz crumbled	Chicken, ground, crumbles, cooked, pan-browned
+171116	3	poultry	Ground chicken, raw	chicken mince raw	g	4 oz crumbled	Chicken, ground, raw
+171506	3	poultry	Ground turkey, cooked	turkey mince;minced turkey	g	3 oz	Turkey, Ground, cooked
+171098	3	poultry	Turkey breast, raw		g	4 oz	Turkey, whole, breast, meat only, raw
+172941	3	poultry	Turkey breast, deli	turkey ham;sliced turkey;turkey lunch meat	g	3x 1 slice	Turkey breast, sliced, prepackaged
+171061	3	poultry	Chicken liver, cooked		g	3 oz	Chicken, liver, all classes, cooked, simmered
+171475	3	poultry	Fried chicken	battered chicken	g	3 oz	Chicken, broilers or fryers, breast, meat and skin, cooked, fried, batter
+172409	3	poultry	Duck, roasted	roast duck	g	1 cup, chopped or diced	Duck, domesticated, meat and skin, cooked, roasted
+171059	4	poultry	Chicken hearts, cooked		g	0.5x 1 cup, chopped or diced	Chicken, heart, all classes, cooked, simmered
+173424	1	egg	Egg, boiled	eggs;boiled egg;hard-boiled egg	g	1 large	Egg, whole, cooked, hard-boiled
+173423	1	egg	Egg, fried	eggs;fried egg	g	1 large	Egg, whole, cooked, fried
+171287	2	egg	Egg, raw	eggs;whole egg	g	1 large	Egg, whole, raw, fresh
+172187	2	egg	Scrambled eggs	scrambled egg	g	1 large	Egg, whole, cooked, scrambled
+172185	2	egg	Omelet	omelette	g	1 large	Egg, whole, cooked, omelet
+172183	3	egg	Egg white	egg whites;albumen	g	1 large	Egg, white, raw, fresh
+172184	3	egg	Egg yolk	yolk	g	1 large	Egg, yolk, raw, fresh
+172186	3	egg	Egg, poached	poached egg	g	1 large	Egg, whole, cooked, poached
+172217	1	dairy	Milk, whole	full-fat milk;cow milk;3.2% milk	ml@1 cup	1 cup	Milk, whole, 3.25% milkfat, without added vitamin A and vitamin D
+171284	1	dairy	Yogurt, plain	yoghurt;natural yogurt;curd;dahi	g	1 container (6 oz)	Yogurt, plain, whole milk
+173414	1	dairy	Cheddar	cheese;cheddar cheese;hard cheese	g	1 oz	Cheese, cheddar (Includes foods for USDA's Food Distribution Program)
+172179	1	dairy	Cottage cheese	curd cheese;quark;tvorog;farmer cheese	g	4 oz	Cheese, cottage, creamed, large or small curd
+172205	2	dairy	Milk, 2%	semi-skimmed milk;reduced fat milk;2.5% milk	ml@1 cup	1 cup	Milk, reduced fat, fluid, 2% milkfat, without added vitamin A and vitamin D
+173432	2	dairy	Milk, skim	skimmed milk;fat-free milk;nonfat milk	ml@1 cup	1 cup	Milk, nonfat, fluid, without added vitamin A and vitamin D (fat free or skim)
+170894	2	dairy	Greek yogurt, nonfat	greek yoghurt;strained yogurt;skyr	g	1 container	Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)
+171304	2	dairy	Greek yogurt, whole	greek yoghurt;strained yogurt	g		Yogurt, Greek, plain, whole milk
+170845	2	dairy	Mozzarella	cheese	g	1 oz	Cheese, mozzarella, whole milk
+170848	2	dairy	Parmesan	cheese;parmigiano;grana padano	g	1 oz	Cheese, parmesan, hard
+173420	2	dairy	Feta	cheese;white cheese;bryndza	g	1 oz	Cheese, feta
+171257	2	dairy	Sour cream	smetana	g	2x 1 tbsp	Cream, sour, cultured
+173418	2	dairy	Cream cheese	philadelphia;soft cheese	g	2x 1 tbsp	Cheese, cream
+170904	2	dairy	Kefir	fermented milk	ml@1 cup	1 cup	Kefir, lowfat, plain, LIFEWAY
+170886	2	dairy	Yogurt, plain, low-fat	yoghurt low fat	g	1 container (6 oz)	Yogurt, plain, low fat
+170859	2	dairy	Cream, heavy	whipping cream;double cream;heavy cream	ml@1 cup, fluid (yields 2 cups whipped)	1 tbsp	Cream, fluid, heavy whipping
+172182	2	dairy	Cottage cheese, low-fat	curd cheese;quark;tvorog	g	4 oz	Cheese, cottage, lowfat, 2% milkfat
+173441	3	dairy	Milk, 1%	low-fat milk	ml@1 cup	1 cup	Milk, fluid, 1% fat, without added vitamin A and vitamin D
+171285	3	dairy	Yogurt, fruit	fruit yoghurt;flavored yogurt	g	1 container (6 oz)	Yogurt, fruit, low fat, 10 grams protein per 8 ounce
+170887	3	dairy	Yogurt, plain, nonfat	fat-free yogurt	g	1 container (6 oz)	Yogurt, plain, skim milk
+170903	3	dairy	Greek yogurt, low-fat		g	1 container (7 oz)	Yogurt, Greek, plain, lowfat
+172181	3	dairy	Cottage cheese, fat-free	dry curd;quark;tvorog;farmer cheese	g	4 oz	Cheese, cottage, nonfat, uncreamed, dry, large or small curd
+170851	3	dairy	Ricotta	cheese	g	0.5 cup	Cheese, ricotta, whole milk
+171241	3	dairy	Gouda	cheese;dutch cheese	g	1 oz	Cheese, gouda
+171251	3	dairy	Swiss cheese	emmental;emmentaler	g	1 oz	Cheese, swiss
+172177	3	dairy	Brie	cheese	g	1 oz	Cheese, brie
+172175	3	dairy	Blue cheese	gorgonzola;dorblu	g	1 oz	Cheese, blue
+173435	3	dairy	Goat cheese	chevre	g	1 oz	Cheese, goat, soft type
+171290	3	dairy	Processed cheese	american cheese;cheese slices;melted cheese	g	1 slice (3/4 oz)	Cheese, pasteurized process, American, without added vitamin D
+171244	3	dairy	Mozzarella, part-skim	light mozzarella;pizza cheese	g	1 oz	Cheese, mozzarella, low moisture, part-skim
+170857	3	dairy	Cream, light	single cream;coffee cream;10% cream	ml@1 cup	1 tbsp	Cream, fluid, light (coffee cream or table cream)
+171255	3	dairy	Half-and-half	half and half	ml@1 cup	1 tbsp	Cream, fluid, half and half
+170860	3	dairy	Whipped cream		g	0.25x 1 cup	Cream, whipped, cream topping, pressurized
+170874	3	dairy	Buttermilk		ml@1 cup	1 cup	Milk, buttermilk, fluid, cultured, lowfat
+171275	3	dairy	Condensed milk, sweetened	sweetened condensed milk	g	0.5x 1 fl oz	Milk, canned, condensed, sweetened
+171256	3	dairy	Sour cream, light	low-fat sour cream	g	2x 1 tbsp	Cream, sour, reduced fat, cultured
+171276	4	dairy	Evaporated milk		g	1 fl oz	Milk, canned, evaporated, with added vitamin D and without added vitamin A
+173454	4	dairy	Milk powder, whole	powdered milk;dry milk	g	0.25 cup	Milk, dry, whole, without added vitamin D
+171278	4	dairy	Goat milk		ml@1 cup	1 cup	Milk, goat, fluid, with added vitamin D
+172178	4	dairy	Camembert	cheese	g	1 oz	Cheese, camembert
+172223	4	dairy	Queso fresco	cheese;fresh cheese;panela;paneer	g	0.25x 1 cup, crumbled	Cheese, fresh, queso fresco
+170879	4	dairy	Chocolate milk		ml@1 cup	1 cup	Milk, chocolate, fluid, commercial, whole, with added vitamin A and vitamin D
+174033	1	meat	Ground beef, cooked	minced beef;beef mince;hamburger patty	g	3 oz	Beef, ground, 85% lean meat / 15% fat, patty, cooked, pan-broiled
+168292	1	meat	Pork chop, cooked	pork loin;pork cutlet	g	1 chop	Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, cooked, pan-fried
+168727	2	meat	Beef steak, cooked	steak;sirloin;sirloin steak	g	3 oz	Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, broiled
+168322	2	meat	Bacon, cooked	bacon rashers;streaky bacon	g	2x 1 slice	Pork, cured, bacon, pre-sliced, cooked, pan-fried
+173864	2	meat	Ham	sliced ham;deli ham	g	56 grams 1 serving	Ham, sliced, regular (approximately 11% fat)
+171796	2	meat	Ground beef, raw	minced beef raw;beef mince raw	g	4 oz	Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)
+174578	2	meat	Pork sausage, cooked	sausages;breakfast sausage	g	1 serving	Pork sausage, link/patty, cooked, pan-fried
+172968	2	meat	Hot dog sausage	frankfurter;wiener;hotdog	g	1 serving (1 hot dog)	Frankfurter, meat
+174582	2	meat	Salami	dry sausage	g	3 slices 1 serving	Salami, dry or hard, pork, beef
+168667	2	meat	Beef, stewed	braised beef;pot roast;boiled beef;beef stew meat	g	3 oz	Beef, chuck, arm pot roast, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, braised
+168250	2	meat	Pork tenderloin, cooked	pork fillet	g	3 oz	Pork, fresh, loin, tenderloin, separable lean only, cooked, roasted
+171816	3	meat	Beef, lean, raw	beef raw;lean beef	g	4 oz	Beef, round, top round, steak, separable lean only, trimmed to 1/8" fat, all grades, raw
+174753	3	meat	Ground beef, lean, cooked	lean mince;extra lean beef	g	3 oz	Beef, ground, 93% lean meat /7% fat, patty, cooked, pan-broiled
+172164	3	meat	Ribeye steak, cooked	rib eye;entrecote	g	1 steak	Beef, rib eye steak, boneless, lip off, separable lean and fat, trimmed to 0" fat, all grades, cooked, grilled
+169543	3	meat	Beef tenderloin, cooked	filet mignon;fillet steak	g	1 steak, excluding refuse (yield from 1 raw steak, with refuse, weighing 154 g)	Beef, tenderloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, broiled
+168696	3	meat	Roast beef		g	3 oz	Beef, round, bottom round, roast, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, roasted
+168626	3	meat	Beef liver, cooked	ox liver	g	1 slice	Beef, variety meats and by-products, liver, cooked, braised
+168238	3	meat	Pork chop, raw	pork loin raw	g	4 oz	Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, raw
+167850	3	meat	Pork shoulder, cooked	pulled pork;pork neck;pork butt	g	3 oz	Pork, fresh, shoulder, (Boston butt), blade (steaks), separable lean and fat, cooked, braised
+167812	3	meat	Pork belly, raw		g	4 oz	Pork, fresh, belly, raw
+167903	3	meat	Ground pork, cooked	pork mince;minced pork	g	3 oz	Pork, fresh, ground, cooked
+167902	3	meat	Ground pork, raw	pork mince raw	g	4 oz	Pork, fresh, ground, raw
+167854	3	meat	Pork ribs, cooked	spare ribs;spareribs	g	3 oz	Pork, fresh, spareribs, separable lean and fat, cooked, braised
+174312	3	meat	Lamb leg, roasted	roast lamb;mutton	g	3 oz	Lamb, leg, whole (shank and sirloin), separable lean and fat, trimmed to 1/4" fat, choice, cooked, roasted
+172489	3	meat	Lamb chop, cooked	lamb cutlet;mutton chop	g	1 chop, excluding refuse (yield from 1 raw chop, with refuse, weighing 120 g)	Lamb, loin, separable lean and fat, trimmed to 1/4" fat, choice, cooked, broiled
+174575	3	meat	Pepperoni		g	1 oz	Pepperoni, beef and pork, sliced
+173859	3	meat	Chorizo		g	1 link (4" long)	Sausage, pork, chorizo, link or ground, raw
+172013	3	meat	Bologna	baloney;boiled sausage;doctor sausage;lyoner	g		Bologna, beef and pork
+172954	3	meat	Smoked sausage	kielbasa;polish sausage	g	1 serving 2.67 oz	Sausage, Polish, pork and beef, smoked
+171620	3	meat	Bratwurst, cooked	brat	g	1 link cooked	Bratwurst, pork, cooked
+171638	3	meat	Meatballs		g	3 oz	Meatballs, frozen, Italian style
+168665	4	meat	Beef brisket, cooked		g	3 oz	Beef, brisket, whole, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, braised
+170598	4	meat	Beef tongue, cooked	ox tongue	g	3 oz	Beef, variety meats and by-products, tongue, cooked, simmered
+170602	4	meat	Corned beef	bully beef;canned beef	g	3x 1 oz	Beef, cured, corned beef, canned
+167536	4	meat	Beef jerky	dried beef;biltong	g	1 oz	Snacks, beef jerky, chopped and formed
+173816	4	meat	Veal, cooked		g	3 oz	Veal, composite of trimmed retail cuts, separable lean and fat, cooked
+167811	4	meat	Pork fatback	salo;lardo;pork fat	g	0.25x 4 oz	Pork, fresh, backfat, raw
+172544	4	meat	Ground lamb, cooked	lamb mince;minced lamb;kofta	g	3 oz	Lamb, ground, cooked, broiled
+175304	4	meat	Goat, cooked	goat meat;chevon;mutton	g	3 oz	Game meat, goat, cooked, roasted
+172522	4	meat	Rabbit, cooked		g	3 oz	Game meat, rabbit, domesticated, composite of cuts, cooked, roasted
+172930	4	meat	Liver pâté	pate;liver paste;liverwurst	g	2x 1 tbsp	Pate, liver, not specified, canned
+174571	4	meat	Luncheon meat	spam;canned pork	g	2x 1 slice (4-1/4" x 4-1/4" x 1/16")	Luncheon meat, pork, canned
+175168	1	fish	Salmon, cooked	baked salmon;grilled salmon	g	3 oz	Fish, salmon, Atlantic, farmed, cooked, dry heat
+173709	2	fish	Tuna, canned in water	tinned tuna;tuna in brine	g	1 can	Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
+175167	2	fish	Salmon, raw	salmon fillet;sashimi	g	3 oz	Fish, salmon, Atlantic, farmed, raw
+171971	2	fish	Shrimp, cooked	prawns;prawn	g	3 oz	Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)
+171956	2	fish	Cod, cooked	white fish	g	1 fillet	Fish, cod, Atlantic, cooked, dry heat
+173708	2	fish	Tuna, canned in oil	tinned tuna in oil	g	1 can	Fish, tuna, light, canned in oil, drained solids
+173687	3	fish	Smoked salmon	lox;nova	g	2x 1 oz, boneless	Fish, salmon, chinook, smoked
+171955	3	fish	Cod, raw		g	3 oz	Fish, cod, Atlantic, raw
+175177	3	fish	Tilapia, cooked		g	1 fillet	Fish, tilapia, cooked, dry heat
+173718	3	fish	Trout, cooked	rainbow trout	g	1 fillet	Fish, trout, rainbow, farmed, cooked, dry heat
+175120	3	fish	Mackerel, cooked		g	1 fillet	Fish, mackerel, Atlantic, cooked, dry heat
+175118	3	fish	Herring, pickled	salted herring;matjes;rollmops	g	2x 1 oz, boneless	Fish, herring, Atlantic, pickled
+175139	3	fish	Sardines, canned in oil	tinned sardines	g	1 can (3.75 oz)	Fish, sardine, Atlantic, canned in oil, drained solids with bone
+173681	3	fish	Pollock, cooked	alaska pollock;coley;saithe	g	3 oz	Fish, pollock, Alaska, cooked, dry heat (may contain additives to retain moisture)
+175159	3	fish	Tuna, raw	tuna steak;ahi;sashimi tuna	g	3 oz	Fish, tuna, fresh, yellowfin, raw
+174210	3	fish	Shrimp, raw	prawns raw	g	3 oz	Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)
+175175	3	fish	Salmon, canned	tinned salmon;pink salmon	g	3 oz	Fish, salmon, pink, canned, drained solids
+174203	3	fish	Crab sticks	surimi;imitation crab;crab stick	g	3 oz	Crustaceans, crab, alaska king, imitation, made from surimi
+174223	3	fish	Squid, raw	calamari	g	3 oz	Mollusks, squid, mixed species, raw
+174217	3	fish	Mussels, cooked		g	3 oz	Mollusks, mussel, blue, cooked, moist heat
+173694	3	fish	Sea bass, cooked	seabass;branzino	g	1 fillet	Fish, sea bass, mixed species, cooked, dry heat
+174195	3	fish	Fish sticks	fish fingers	g	3x 1 stick (4" x 1" x 1/2")	Fish, fish sticks, frozen, prepared
+175166	4	fish	Catfish, cooked	basa;pangasius	g	1 fillet	Fish, catfish, channel, farmed, cooked, dry heat
+174185	4	fish	Carp, cooked		g	3 oz	Fish, carp, cooked, dry heat
+174197	4	fish	Flounder, cooked	sole;plaice;flatfish	g	1 fillet	Fish, flatfish (flounder and sole species), cooked, dry heat
+174183	4	fish	Anchovies, canned	anchovy	g	5 anchovies	Fish, anchovy, european, canned in oil, drained solids
+175121	4	fish	Mackerel, canned	tinned mackerel	g	3x 1 oz, boneless	Fish, mackerel, jack, canned, drained solids
+174190	4	fish	Salted cod	bacalhau;bacalao;stockfish	g	1 piece (5-1/2" x 1-1/2" x 1/2")	Fish, cod, Atlantic, dried and salted
+174188	4	fish	Caviar	roe;red caviar;ikura	g	1 tbsp	Fish, caviar, black and red, granular
+174205	4	fish	Crab, cooked	crab meat	g	3 oz	Crustaceans, crab, blue, cooked, moist heat
+171982	4	fish	Squid, fried	fried calamari	g	3 oz	Mollusks, squid, mixed species, cooked, fried
+174249	4	fish	Octopus, cooked		g	3 oz	Mollusks, octopus, common, cooked, moist heat
+167742	4	fish	Scallops, cooked		g	3 oz	Mollusks, scallop, (bay and sea), cooked, steamed
+172421	2	legume	Lentils, cooked	dal;daal;lentil	g	0.5x 1 cup	Lentils, mature seeds, cooked, boiled, without salt
+173757	2	legume	Chickpeas, cooked	garbanzo;garbanzo beans;chana;chick peas	g	0.5x 1 cup	Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt
+173735	2	legume	Black beans, cooked	turtle beans;frijoles negros	g	0.5x 1 cup	Beans, black, mature seeds, cooked, boiled, without salt
+175194	2	legume	Kidney beans, cooked	red beans;rajma	g	0.5x 1 cup	Beans, kidney, red, mature seeds, cooked, boiled, without salt
+172475	2	legume	Tofu, firm	bean curd	g	0.25 block	Tofu, raw, firm, prepared with calcium sulfate
+174289	2	legume	Hummus	houmous;hommus	g	2x 1 tbsp	Hummus, commercial
+172420	3	legume	Lentils, dry	dal dry;lentils uncooked	g	0.25x 1 cup	Lentils, raw
+174284	3	legume	Red lentils, dry	masoor dal;pink lentils	g	0.25x 1 cup	Lentils, pink or red, raw
+173756	3	legume	Chickpeas, dry	garbanzo dry;chana dry	g	0.25x 1 cup	Chickpeas (garbanzo beans, bengal gram), mature seeds, raw
+173800	3	legume	Chickpeas, canned	garbanzo canned;tinned chickpeas	g	0.5x 1 can drained	Chickpeas (garbanzo beans, bengal gram), mature seeds, canned, drained solids
+175203	3	legume	White beans, cooked	cannellini;haricot beans;navy beans	g	0.5x 1 cup	Beans, white, mature seeds, cooked, boiled, without salt
+175200	3	legume	Pinto beans, cooked	frijoles	g	0.5x 1 cup	Beans, pinto, mature seeds, cooked, boiled, without salt
+175182	3	legume	Baked beans, canned	beans in tomato sauce	g	0.5x 1 cup	Beans, baked, canned, plain or vegetarian
+174285	3	legume	Kidney beans, canned	red beans canned	g	0.5x 1 can drained solids	Beans, kidney, red, mature seeds, canned, drained solids
+172429	3	legume	Split peas, cooked	pea puree;yellow split peas	g	0.5x 1 cup	Peas, split, mature seeds, cooked, boiled, without salt
+168411	3	legume	Edamame	soybeans green	g	0.5x 1 cup	Edamame, frozen, prepared
+174271	3	legume	Soybeans, cooked	soya beans	g	0.5x 1 cup	Soybeans, mature cooked, boiled, without salt
+174257	3	legume	Mung beans, cooked	moong dal;green gram	g	0.5x 1 cup	Mung beans, mature seeds, cooked, boiled, without salt
+172455	3	legume	Falafel		g	3x 1 patty (approx 2-1/4" dia)	Falafel, home-prepared
+172449	3	legume	Tofu, soft	silken tofu;bean curd soft	g	1 piece (2-1/2" x 2-3/4" x 1")	Tofu, soft, prepared with calcium sulfate and magnesium chloride (nigari)
+173753	4	legume	Fava beans, cooked	broad beans;ful	g	0.5x 1 cup	Broadbeans (fava beans), mature seeds, cooked, boiled, without salt
+172438	4	legume	Refried beans	frijoles refritos	g	0.5x 1 cup	Refried beans, canned, traditional style
+174272	4	legume	Tempeh		g	0.5x 1 cup	Tempeh
+172442	4	legume	Miso	miso paste	g	1 tbsp	Miso
+170567	1	nut	Almonds	almond	g	1 oz (23 whole kernels)	Nuts, almonds
+170187	2	nut	Walnuts	walnut	g	1 oz (14 halves)	Nuts, walnuts, english
+173806	2	nut	Peanuts, roasted	groundnuts;peanut	g	1 oz	Peanuts, all types, dry-roasted, without salt
+174266	2	nut	Peanut butter	peanut paste	g	2 tbsp	Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)
+170162	2	nut	Cashews	cashew	g	1 oz	Nuts, cashew nuts, raw
+170562	2	nut	Sunflower seeds		g	0.2x 1 cup	Seeds, sunflower seed kernels, dried
+170581	3	nut	Hazelnuts	filberts;hazelnut;cobnuts	g	1 oz (21 whole kernels)	Nuts, hazelnuts or filberts
+170184	3	nut	Pistachios	pistachio	g	1 oz (49 kernels)	Nuts, pistachio nuts, raw
+172430	3	nut	Peanuts, raw	groundnuts raw	g	1 oz	Peanuts, all types, raw
+170556	3	nut	Pumpkin seeds	pepitas	g	1 oz	Seeds, pumpkin and squash seed kernels, dried
+170554	3	nut	Chia seeds	chia	g	0.5x 1 oz	Seeds, chia seeds, dried
+169414	3	nut	Flaxseed	linseed;flax seeds	g	1 tbsp, whole	Seeds, flaxseed
+170150	3	nut	Sesame seeds	sesame	g	1 tbsp	Seeds, sesame seeds, whole, dried
+170182	3	nut	Pecans	pecan	g	1 oz (19 halves)	Nuts, pecans
+170189	3	nut	Tahini	sesame paste;tahina	g	1 tbsp	Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)
+170585	3	nut	Mixed nuts		g	1 oz	Nuts, mixed nuts, dry roasted, with peanuts, without salt added
+170173	3	nut	Coconut milk, canned	coconut cream	g	4x 1 tbsp	Nuts, coconut milk, canned (liquid expressed from grated meat and water)
+170569	4	nut	Brazil nuts	brazil nut	g	1 oz (6 kernels)	Nuts, brazilnuts, dried, unblanched
+170178	4	nut	Macadamia nuts	macadamia	g	1 oz (10-12 kernels)	Nuts, macadamia nuts, raw
+170591	4	nut	Pine nuts	pignoli;cedar nuts	g	1 oz (167 kernels)	Nuts, pine nuts, dried
+170190	4	nut	Chestnuts, roasted	chestnut	g	10 kernels	Nuts, chestnuts, european, roasted
+168588	4	nut	Almond butter		g	2x 1 tbsp	Nuts, almond butter, plain, without salt added
+171330	4	nut	Poppy seeds		g	1 tbsp	Spices, poppy seed
+167561	4	nut	Trail mix	nut and fruit mix;student mix	g	1 oz	Snacks, trail mix, regular
+171890	1	drink	Coffee, black	americano;filter coffee;brewed coffee	ml@1 cup (8 fl oz)	1 cup (8 fl oz)	Beverages, coffee, brewed, prepared with tap water
+173227	2	drink	Tea, black	black tea	ml@1 cup (8 fl oz)	1 cup (8 fl oz)	Beverages, tea, black, brewed, prepared with tap water
+169098	2	drink	Orange juice	fresh orange juice;oj	ml@1 cup	1 cup	Orange juice, raw (Includes foods for USDA's Food Distribution Program)
+174852	2	drink	Cola	coke;pepsi;soda;soft drink	ml@1 can or bottle (12 fl oz)	1 can or bottle (12 fl oz)	Beverages, carbonated, cola, regular
+168746	2	drink	Beer	lager;ale	ml@1 fl oz	1 can	Alcoholic beverage, beer, regular, all
+173190	2	drink	Red wine	wine	ml@1 serving (5 fl oz)	1 serving (5 fl oz)	Alcoholic beverage, wine, table, red
+173933	2	drink	Apple juice		ml@1 cup	1 cup	Apple juice, canned or bottled, unsweetened, without added ascorbic acid
+171917	2	drink	Green tea		ml@1 fl oz	1 cup	Beverages, tea, green, brewed, regular
+171891	2	drink	Espresso	coffee shot	ml@1 fl oz	1 fl oz	Beverages, coffee, brewed, espresso, restaurant-prepared
+174837	3	drink	White wine	wine	ml@1 serving (5 fl oz)	1 serving (5 fl oz)	Alcoholic beverage, wine, table, white
+175099	3	drink	Cola, diet	diet coke;coke zero;sugar-free cola	ml@1 can can 12 fl oz	1 can can 12 fl oz	Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine
+173205	3	drink	Lemon-lime soda	sprite;7up;lemonade	ml@1 drink (12 fl oz)	1 drink (12 fl oz)	Beverages, carbonated, lemon-lime soda, no caffeine
+174854	3	drink	Orange soda	fanta	ml@1 can or bottle (12 fl oz)	1 can or bottle (12 fl oz)	Beverages, carbonated, orange
+174108	3	drink	Energy drink	red bull	ml@8 fl oz	8 fl oz	Beverages,  Energy drink, Citrus
+172446	3	drink	Soy milk	soya milk;soy drink	ml@1 cup	1 cup	Soymilk, original and vanilla, unfortified
+174832	3	drink	Almond milk, unsweetened	almond drink	g	=240	Beverages, almond milk, unsweetened, shelf stable
+174130	3	drink	Instant coffee		ml@1 serving 6 fl oz	1 serving 6 fl oz	Beverages, coffee, instant, regular, prepared with water
+170458	3	drink	Tomato juice		ml@1 cup	1 cup	Tomato juice, canned, with salt added
+173042	3	drink	Grape juice		ml@1 cup	1 cup	Grape juice, canned or bottled, unsweetened, without added ascorbic acid
+169947	3	drink	Pineapple juice		ml@1 cup	1 cup	Pineapple juice, canned or bottled, unsweetened, without added ascorbic acid
+167747	3	drink	Lemon juice		ml@1 cup	1 lemon yields	Lemon juice, raw
+168749	3	drink	Beer, light		ml@1 can or bottle (12 fl oz)	1 can or bottle (12 fl oz)	Alcoholic beverage, beer, light
+174818	3	drink	Vodka		ml@1.5 fl oz	1.5 fl oz	Alcoholic beverage, distilled, vodka, 80 proof
+174819	3	drink	Whiskey	whisky;bourbon;scotch	ml@1 jigger (1.5 fl oz)	1 jigger (1.5 fl oz)	Alcoholic beverage, distilled, whiskey, 86 proof
+171277	3	drink	Hot chocolate	cocoa;hot cocoa	ml@1 cup	1 cup	Milk, chocolate beverage, hot cocoa, homemade
+170174	3	drink	Coconut water		ml@1 cup	1 cup	Nuts, coconut water (liquid from coconuts)
+171888	3	drink	Iced tea, sweetened	ice tea;lemon tea	g	=240	Beverages, tea, black, ready-to-drink, lemon, sweetened
+173180	3	drink	Whey protein powder	protein powder;protein shake	g	0.33 cup	Beverages, Protein powder whey based
+171880	3	drink	Coffee with milk, sweetened	latte;iced coffee;cafe au lait;cappuccino	g	=240	Beverages, coffee, ready to drink, milk based, sweetened
+173232	4	drink	Herbal tea	tisane;infusion	ml@1 cup (8 fl oz)	1 cup (8 fl oz)	Beverages, tea, herb, other than chamomile, brewed
+167774	4	drink	Grapefruit juice		ml@1 cup	1 cup	Grapefruit juice, pink, raw
+170491	4	drink	Carrot juice		ml@1 cup	1 cup	Carrot juice, canned
+167787	4	drink	Pomegranate juice		ml@1 cup	1 cup	Pomegranate juice, bottled
+173217	4	drink	Lemonade		ml@1 cup 8 fl oz	1 cup 8 fl oz	Lemonade, frozen concentrate, white, prepared with water
+173176	4	drink	Dessert wine	port;sweet wine;sherry	ml@1 glass (3.5 fl oz)	1 glass (3.5 fl oz)	Alcoholic beverage, wine, dessert, sweet
+174817	4	drink	Rum		ml@1.5 fl oz	1.5 fl oz	Alcoholic beverage, distilled, rum, 80 proof
+171920	4	drink	Gin		ml@1.5 fl oz	1.5 fl oz	Alcoholic beverage, distilled, all (gin, rum, vodka, whiskey) 90 proof
+170884	4	drink	Milkshake, vanilla	milk shake	g	1 container (11 oz)	Milk shakes, thick vanilla
+173647	4	drink	Water	tap water;mineral water;sparkling water	ml@1 serving 8 fl oz	1 serving 8 fl oz	Beverages, water, tap, drinking
+171413	2	fat	Olive oil	extra virgin olive oil;oil	ml@1 cup	1 tablespoon	Oil, olive, salad or cooking
+173410	2	fat	Butter	salted butter	g	1 tbsp	Butter, salted
+171025	2	fat	Sunflower oil	oil;vegetable oil	ml@1 cup	1 tbsp	Oil, sunflower, linoleic, (approx. 65%)
+172336	3	fat	Canola oil	rapeseed oil;vegetable oil	ml@1 cup	1 tbsp	Oil, canola
+171411	3	fat	Vegetable oil	soybean oil;cooking oil	ml@1 cup	1 tbsp	Oil, soybean, salad or cooking
+171412	3	fat	Coconut oil		ml@1 cup	1 tbsp	Oil, coconut
+173430	3	fat	Butter, unsalted		g	1 tbsp	Butter, without salt
+172346	3	fat	Margarine		g	1 tbsp	Margarine, regular, 80% fat, composite, stick, with salt
+173412	3	fat	Ghee	clarified butter	g	1 tbsp	Butter oil, anhydrous
+171029	4	fat	Corn oil	maize oil	ml@1 cup	1 tbsp	Oil, corn, industrial and retail, all purpose salad or cooking
+171016	4	fat	Sesame oil		ml@1 cup	1 tablespoon	Oil, sesame, salad or cooking
+173573	4	fat	Avocado oil		ml@1 cup	1 tbsp	Oil, avocado
+171401	4	fat	Lard	rendered pork fat	g	1 tbsp	Lard
+169655	2	sweet	Sugar	white sugar;table sugar;sucrose	g	1 tsp	Sugars, granulated
+169640	2	sweet	Honey	bee honey	g	1 tbsp	Honey
+170273	2	sweet	Dark chocolate	chocolate;bitter chocolate	g	1 oz	Chocolate, dark, 70-85% cacao solids
+167587	2	sweet	Milk chocolate	chocolate;chocolate bar	g	1 bar (1.55 oz)	Candies, milk chocolate
+167575	2	sweet	Ice cream, vanilla	icecream;gelato	g	1 serving 1/2 cup	Ice creams, vanilla
+172716	2	sweet	Chocolate chip cookies	cookie;biscuits	g	2x 1 cookie	Cookies, chocolate chip, commercially prepared, regular, higher fat, enriched
+169641	2	sweet	Jam	preserves;jelly;confiture;fruit spread	g	1 tbsp	Jams and preserves
+168833	3	sweet	Brown sugar		g	1 tsp packed	Sugars, brown
+169661	3	sweet	Maple syrup		g	1 tbsp	Syrups, maple
+169593	3	sweet	Cocoa powder	cacao	g	1 tbsp	Cocoa, dry powder, unsweetened
+168000	3	sweet	Chocolate hazelnut spread	nutella	g	1 serving 2 TBSP	Chocolate-flavored hazelnut spread
+168809	3	sweet	Ice cream, chocolate	icecream chocolate	g	0.5 cup (4 fl oz)	Ice creams, chocolate
+172758	3	sweet	Doughnut, glazed	donut;donuts	g	1 doughnut medium (approx 3-3/4" dia)	Doughnuts, yeast-leavened, glazed, enriched (includes honey buns)
+172713	3	sweet	Brownie	brownies	g	1 square, large (2-3/4" sq x 7/8")	Cookies, brownies, commercially prepared
+172711	3	sweet	Cheesecake		g	1 piece (1/6 of 17 oz cake)	Cake, cheesecake, commercially prepared
+174934	3	sweet	Chocolate cake		g	1 piece (1/8 of 18 oz cake)	Cake, chocolate, commercially prepared with chocolate frosting, in-store bakery
+172706	3	sweet	Sponge cake		g	1 piece (1/12 of 16 oz cake)	Cake, sponge, commercially prepared
+174950	3	sweet	Butter cookies	biscuits;danish cookies	g	1 oz	Cookies, butter, commercially prepared, enriched
+172725	3	sweet	Oatmeal cookies	oat biscuits	g	1 cookie, big (3-1/2" - 4" dia) (include Archway brand, Grandma brand)	Cookies, oatmeal, commercially prepared, regular
+174967	3	sweet	Shortbread		g	2x 1 cookie	Cookies, shortbread, commercially prepared, plain
+172718	3	sweet	Chocolate sandwich cookies	oreo;cream cookies	g	3 cookie	Cookies, chocolate sandwich, with creme filling, regular
+175011	3	sweet	Apple pie		g	1 piece (1/8 of 9" dia)	Pie, apple, commercially prepared, enriched flour
+167995	3	sweet	Marshmallows	marshmallow	g	4x 1 regular	Candies, marshmallows
+167989	3	sweet	Gummy candies	gummies;gummy bears;jelly sweets	g	10 gummy bears	Candies, gumdrops, starch jelly pieces
+167990	3	sweet	Hard candy	boiled sweets;lollipop;candy	g	1 piece	Candies, hard
+167974	3	sweet	Caramels	toffee;caramel candy	g	1 piece	Candies, caramels
+167571	3	sweet	White chocolate		g	2x 1 tbsp	Candies, white chocolate
+167542	3	sweet	Granola bar	muesli bar;cereal bar	g	1 bar	Snacks, granola bars, hard, plain
+167996	3	sweet	Halva	halvah;halwa;helva	g	1 oz	Candies, halavah, plain
+169608	3	sweet	Vanilla pudding	custard	g	1 container refrigerated 4 oz	Puddings, vanilla, ready-to-eat
+168778	3	sweet	Chocolate pudding		g	1 container refrigerated, 4 oz	Puddings, chocolate, ready-to-eat
+169656	4	sweet	Powdered sugar	icing sugar;confectioners sugar	g	1 tbsp unsifted	Sugars, powdered
+167577	4	sweet	Sorbet	sherbet	g	0.5 cup (4 fl oz)	Sherbet, orange
+168813	4	sweet	Ice pop	popsicle;ice lolly	g	1 serving 1.75 fl oz pop	Frozen novelties, ice type, pop
+175034	4	sweet	Cinnamon roll	cinnamon bun	g	1 roll (2-3/4" square)	Sweet rolls, cinnamon, commercially prepared with raisins
+167534	4	sweet	Eclair		g	4 oz	Cream puff, eclair, custard or cream filled, iced
+172702	4	sweet	Gingerbread	ginger cake	g	1 piece (1/9 of 8" square)	Cake, gingerbread, prepared from recipe
+172736	4	sweet	Wafers, cream-filled	wafer	g	3 cookies	Cookies, sugar wafers with creme filling, regular
+168014	4	sweet	Tea biscuits	maria biscuits;rich tea;animal crackers	g	1 oz	Cookies, animal crackers (includes arrowroot, tea biscuits)
+168782	4	sweet	Rice pudding		g	1 serving 4 oz pudding cup	Puddings, rice, ready-to-eat
+169596	4	sweet	Gelatin dessert	jello;jelly	g	0.5 cup	Gelatin desserts, dry mix, prepared with water
+167574	4	sweet	Flan	creme caramel;caramel custard	g	0.5 cup	Desserts, flan, caramel custard, prepared-from-recipe
+173461	4	sweet	Dulce de leche	cajeta;caramel spread	g	1 tbsp	Dulce de Leche
+171009	2	sauce	Mayonnaise	mayo	g	1 tbsp	Salad dressing, mayonnaise, regular
+168556	2	sauce	Ketchup	catsup;tomato ketchup	g	1 tbsp	Catsup
+174277	2	sauce	Soy sauce	shoyu	g	1 tbsp	Soy sauce made from soy and wheat (shoyu)
+171192	2	sauce	Tomato sauce	marinara;pasta sauce	g	1 serving 1/2 cup	Sauce, pasta, spaghetti/marinara, ready-to-serve
+172234	3	sauce	Mustard	yellow mustard	g	1 tsp or 1 packet	Mustard, prepared, yellow
+173468	3	sauce	Salt	table salt;sea salt	g	0.25x 1 tsp	Salt, table
+174524	3	sauce	Salsa		g	2 tbsp	Sauce, salsa, ready-to-serve
+174523	3	sauce	Barbecue sauce	bbq sauce	g	1 tbsp	Sauce, barbecue
+171579	3	sauce	Pesto		g	0.25x 0.25 cup	Sauce, pesto, ready-to-serve, refrigerated
+173592	3	sauce	Ranch dressing		g	1 serving	Salad dressing, ranch dressing, regular
+169055	3	sauce	Caesar dressing		g	1 serving (2 tbsp)	Salad dressing, caesar dressing, regular
+171019	3	sauce	Italian dressing	salad dressing	g	2x 1 tbsp	Salad dressing, italian dressing, commercial, regular
+173594	3	sauce	Mayonnaise, light	light mayo	g	1 tablespoon	Salad dressing, mayonnaise, light
+174527	3	sauce	Hot sauce	chili sauce;tabasco	g	1 tsp	Sauce, ready-to-serve, pepper or hot
+172237	3	sauce	Vinegar	white vinegar	g	1 tbsp	Vinegar, distilled
+174536	3	sauce	Chicken broth	chicken stock;bouillon	g	1 cup	Soup, chicken broth, ready-to-serve
+170931	3	sauce	Black pepper		g	1 tsp, ground	Spices, pepper, black
+171186	4	sauce	Sriracha		g	1 tsp	Sauce, hot chile, sriracha
+171167	4	sauce	Teriyaki sauce		g	1 tbsp	Sauce, teriyaki, ready-to-serve
+174531	4	sauce	Fish sauce	nam pla;nuoc mam	g	1 tbsp	Sauce, fish, ready-to-serve
+173469	4	sauce	Apple cider vinegar	cider vinegar	g	1 tbsp	Vinegar, cider
+172241	4	sauce	Balsamic vinegar		g	1 tbsp	Vinegar, balsamic
+171417	4	sauce	Vinaigrette	oil and vinegar dressing;salad dressing	g	1 tablespoon	Salad dressing, home recipe, vinegar and oil
+173472	4	sauce	Horseradish, prepared		g	1 tsp	Horseradish, prepared
+171320	4	sauce	Cinnamon		g	1 tsp	Spices, cinnamon, ground
+170924	4	sauce	Curry powder		g	1 tsp	Spices, curry powder
+169677	2	snack	Potato chips	crisps	g	1 oz	Snacks, potato chips, plain, salted
+167959	2	snack	Popcorn, air-popped	pop corn	g	1 oz	Snacks, popcorn, air-popped
+167558	3	snack	Tortilla chips	nachos chips;corn chips	g	1 oz	Snacks, tortilla chips, plain, white corn, salted
+167555	3	snack	Pretzels		g	1 oz	Snacks, pretzels, hard, plain, salted
+167549	3	snack	Popcorn, microwave	buttered popcorn;oil-popped popcorn	g	1 oz	Snacks, popcorn, oil-popped, microwave, regular flavor, no trans fat
+167949	4	snack	Cheese puffs	cheetos;cheese curls	g	1 oz crunchy (about 21 pieces)	Snacks, corn-based, extruded, puffs or twists, cheese-flavor
+173292	2	dish	Pizza, cheese	margherita	g	1 slice	Fast Food, Pizza Chain, 14" pizza, cheese topping, regular crust
+170698	2	dish	French fries	chips;fries	g	1 serving medium	Fast foods, potato, french fried in vegetable oil
+170694	2	dish	Hamburger	burger	g	1 sandwich	Fast foods, hamburger; single, regular patty; with condiments
+170691	3	dish	Cheeseburger	burger with cheese	g	1 item	Fast foods, cheeseburger; single, regular patty, with condiments
+173295	3	dish	Pizza, pepperoni	salami pizza	g	1 slice	Fast Food, Pizza Chain, 14" pizza, pepperoni topping, regular crust
+170718	3	dish	Chicken nuggets	nuggets	g	6 pieces	Fast foods, chicken, breaded and fried, boneless pieces, plain
+167668	3	dish	Fried rice		g	1 cup	Restaurant, Chinese, fried rice, without meat
+173334	3	dish	Lasagna	lasagne	g	1 piece side	Lasagna with meat & sauce, frozen entree
+172089	3	dish	Spaghetti with meat sauce	bolognese;spaghetti bolognese	g	1 serving	Spaghetti with meat sauce, frozen entree
+173325	3	dish	Mac and cheese	macaroni cheese	g	1 serving	Macaroni and Cheese, canned entree
+172039	3	dish	Burrito, bean and cheese		g	1 each burrito	Fast foods, burrito, with beans and cheese
+170689	3	dish	Taco, beef	tacos	g	1 each taco	Fast foods, taco with beef, cheese and lettuce, hard shell
+172909	3	dish	Chicken noodle soup		g	1 serving 1 cup	Soup, chicken noodle, canned, prepared with equal volume water
+171176	3	dish	Tomato soup		g	1 serving 1 cup	Soup, tomato, canned, prepared with equal volume water, commercial
+169269	3	dish	Potato salad		g	0.5x 1 cup	Potato salad, home-prepared
+170300	3	dish	Coleslaw	cabbage salad	g	0.5x 1 cup	Fast foods, coleslaw
+169779	3	dish	Pierogi, potato	dumplings;potato dumplings;vareniki	g	3 pieces pierogies	Dumpling, potato- or cheese-filled, frozen
+173277	4	dish	Burrito, beef and bean		g	1 item	Fast foods, burrito, with beans and beef
+170765	4	dish	Quesadilla, chicken		g	1 each quesadilla	Fast foods, quesadilla, with chicken
+170291	4	dish	Nachos with cheese		g	1 serving	Fast foods, nachos, with cheese
+170318	4	dish	Chicken sandwich	chicken burger	g	1 sandwich	Fast Foods, crispy chicken filet sandwich, with lettuce and mayonnaise
+170697	4	dish	Onion rings		g	1 package (18 onion rings)	Fast foods, onion rings, breaded and fried
+167667	4	dish	Egg roll	spring roll	g	1 piece	Restaurant, Chinese, egg rolls, assorted
+168083	4	dish	Chow mein, chicken	fried noodles	g	0.5x 1 order	Restaurant, Chinese, chicken chow mein
+168082	4	dish	Sweet and sour pork		g	0.5x 1 order	Restaurant, Chinese, sweet and sour pork
+173328	4	dish	Ravioli, cheese		g	1 cup	Ravioli, cheese-filled, canned
+172097	4	dish	Chili con carne	chili	g	1 cup	Chili con carne with beans, canned entree
+173330	4	dish	Beef stew	goulash;stew	g	1 cup (1 serving)	Beef stew, canned entree
+174564	4	dish	Vegetable soup		g	1 cup	Soup, vegetarian vegetable, canned, prepared with equal volume water
+172913	4	dish	Minestrone		g	1 cup (8 fl oz)	Soup, minestrone, canned, prepared with equal volume water
+174540	4	dish	Cream of mushroom soup	mushroom soup	g	1 serving 1 cup	Soup, cream of mushroom, canned, prepared with equal volume low fat (2%) milk
+171549	4	dish	Lentil soup		g	1 cup (8 fl oz)	Soup, lentil with ham, canned, ready-to-serve
+174287	4	dish	Veggie burger	soy burger;vegetarian patty	g	1 pattie	Veggie burgers or soyburgers, unprepared
+167660	4	dish	Empanada, beef	pasty;turnover	g	1 piece	Restaurant, Latino, empanadas, beef, prepared
+168070	4	dish	Arepa		g	1 piece	Restaurant, Latino, arepa (unleavened cornmeal bread)
+170092	4	dish	Potato pancakes	latkes;potato fritters	g	2x 1 medium 3-1/4 in. x 3-5/8 in., 5/8 in. thick.	Potato pancakes
+175160	4	dish	Tuna salad	tuna mayo	g	3 oz	Fish, tuna salad
