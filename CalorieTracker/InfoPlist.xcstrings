@@ -254,6 +254,186 @@
             "state" : "translated",
             "value" : "Your weight and active energy are read to show your progress and adjust your daily calorie budget."
           }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تتم قراءة وزنك والطاقة وقت النشاط لعرض تقدّمك وضبط ميزانية سعراتك اليومية."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "המשקל וצריכת האנרגיה בפעילות נקראים כדי להציג את ההתקדמות שלכם ולהתאים את תקציב הקלוריות היומי."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آپ کی پیش رفت دکھانے اور روزانہ کیلوری بجٹ ایڈجسٹ کرنے کے لیے آپ کا وزن اور فعال توانائی پڑھی جاتی ہے۔"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आपकी प्रगति दिखाने और रोज़ का कैलोरी बजट तय करने के लिए आपका वज़न और सक्रिय ऊर्जा पढ़ी जाती है।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার অগ্রগতি দেখাতে এবং দৈনিক ক্যালরি বাজেট ঠিক করতে আপনার ওজন ও সক্রিয় কার্যক্ষমতা পড়া হয়।"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Gewicht und deine Aktivitätsenergie werden gelesen, um deinen Fortschritt zu zeigen und dein tägliches Kalorienbudget anzupassen."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Je gewicht en actieve energie worden gelezen om je voortgang te tonen en je dagelijkse caloriebudget aan te passen."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din vikt och aktiva energi läses av för att visa dina framsteg och justera din dagliga kaloribudget."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Din vægt og aktive energi læses for at vise dine fremskridt og justere dit daglige kaloriebudget."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vekten og den aktive energien din leses for å vise fremgangen din og justere det daglige kaloribudsjettet."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre poids et votre énergie active sont lus pour afficher vos progrès et ajuster votre budget calorique quotidien."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il peso e l’energia attiva vengono letti per mostrare i tuoi progressi e adattare il tuo obiettivo calorico giornaliero."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se leen tu peso y tu energía activa para mostrar tu progreso y ajustar tu objetivo diario de calorías."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu peso e sua energia ativa são lidos para mostrar seu progresso e ajustar sua meta diária de calorias."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O seu peso e a energia ativa são lidos para mostrar o seu progresso e ajustar o seu objetivo diário de calorias."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaša težina i aktivna energija čitaju se radi prikaza napretka i prilagodbe dnevnog budžeta kalorija."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaša teža in aktivna energija se bereta za prikaz napredka in prilagajanje dnevnega proračuna kalorij."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Greutatea și energia activă sunt citite pentru a-ți arăta progresul și a ajusta bugetul zilnic de calorii."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A testsúlyodat és az aktív energiát a haladásod megjelenítéséhez és a napi kalóriakereted módosításához olvassa be az app."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Το βάρος και η ενεργή ενέργειά σας διαβάζονται για να εμφανίζεται η πρόοδός σας και να προσαρμόζονται οι διαθέσιμες θερμίδες της ημέρας."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "進捗の表示と1日のカロリー予算の調整のため、体重とアクティブエネルギーを読み取ります。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "진행 상황을 보여주고 일일 칼로리 예산을 조정하기 위해 체중과 활동 에너지를 읽습니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "读取你的体重和活动能量，用于显示进度并调整每日热量预算。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "讀取你的體重和動態能量，用於顯示進度並調整每日熱量預算。"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ระบบจะอ่านน้ำหนักและพลังงานจากกิจกรรมของคุณ เพื่อแสดงความคืบหน้าและปรับโควตาแคลอรี่ต่อวัน"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cân nặng và năng lượng hoạt động của bạn được đọc để hiển thị tiến trình và điều chỉnh ngân sách calo hằng ngày."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat badan dan energi aktif Anda dibaca untuk menampilkan kemajuan dan menyesuaikan anggaran kalori harian Anda."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Berat dan tenaga aktif anda dibaca untuk menunjukkan kemajuan dan melaraskan bajet kalori harian anda."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kilonuz ve aktif enerjiniz, ilerlemenizi göstermek ve günlük kalori bütçenizi ayarlamak için okunur."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Painosi ja aktiivinen energiasi luetaan, jotta edistymisesi voidaan näyttää ja päivittäistä kaloribudjettiasi säätää."
+          }
         }
       }
     },
@@ -264,6 +444,186 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "The calories, nutrients and weight you log are saved to Apple Health."
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "تُحفظ السعرات والعناصر الغذائية والوزن التي تسجّلها في تطبيق صحتي."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הקלוריות, הרכיבים התזונתיים והמשקל שאתם מתעדים נשמרים ביישום ״בריאות״."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آپ جو کیلوریز، غذائی اجزاء اور وزن لاگ کرتے ہیں وہ “صحت” ایپ میں محفوظ کیے جاتے ہیں۔"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आप जो कैलोरी, न्यूट्रिएंट और वज़न लॉग करते हैं, वे सेहत ऐप में सेव होते हैं।"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আপনার লগ করা ক্যালরি, পুষ্টি উপাদান ও ওজন স্বাস্থ্য অ্যাপে সংরক্ষণ করা হয়।"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Die Kalorien, Nährstoffe und dein Gewicht, die du erfasst, werden in Health gesichert."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De calorieën, voedingsstoffen en het gewicht die je logt, worden in Gezondheid bewaard."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorier, näringsämnen och vikt som du loggar sparas i Hälsa."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De kalorier, næringsstoffer og den vægt, du logger, gemmes i Sundhed."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaloriene, næringsstoffene og vekten du logger, lagres i Helse."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Les calories, les nutriments et le poids que vous enregistrez sont sauvegardés dans Santé."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le calorie, i nutrienti e il peso che registri vengono salvati in Salute."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Las calorías, los nutrientes y el peso que registras se guardan en Salud."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As calorias, os nutrientes e o peso que você registra são salvos no app Saúde."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "As calorias, os nutrientes e o peso que regista são guardados na app Saúde."
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorije, nutrijenti i težina koje zabilježite spremaju se u aplikaciju Zdravlje."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorije, hranila in teža, ki jih zabeležite, se shranijo v aplikacijo Zdravje."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Caloriile, nutrienții și greutatea pe care le înregistrezi sunt salvate în aplicația Sănătate."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A rögzített kalóriák, tápanyagok és testsúly az Egészség appba kerülnek."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Οι θερμίδες, τα θρεπτικά συστατικά και το βάρος που καταγράφετε αποθηκεύονται στην εφαρμογή Υγεία."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "記録したカロリー、栄養素、体重は「ヘルスケア」に保存されます。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "기록한 칼로리, 영양소, 체중은 건강 앱에 저장됩니다."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你记录的热量、营养素和体重会存储到“健康”App。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "你記錄的熱量、營養素和體重會儲存到「健康」App。"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "แคลอรี่ สารอาหาร และน้ำหนักที่คุณบันทึกจะถูกบันทึกลงในแอปสุขภาพ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Calo, chất dinh dưỡng và cân nặng bạn ghi lại được lưu vào Sức khỏe."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori, nutrisi, dan berat badan yang Anda catat disimpan ke Kesehatan."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalori, nutrien dan berat yang anda log disimpan ke Kesihatan."
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kaydettiğiniz kalori, besin ögeleri ve kilo Sağlık uygulamasına kaydedilir."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kirjaamasi kalorit, ravintoaineet ja paino tallennetaan Terveys-appiin."
           }
         }
       }
