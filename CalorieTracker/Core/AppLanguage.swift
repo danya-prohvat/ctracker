@@ -38,7 +38,20 @@ enum AppLanguage {
     /// restart (fix 2026-09-29). Same value `appLanguage(_:)` pushes into the
     /// environment, so baked strings and `Text` never disagree.
     static var locale: Locale {
-        effectiveOverride(for: pickedCode).map(Locale.init(identifier:)) ?? .current
+        westernDigits(effectiveOverride(for: pickedCode).map(Locale.init(identifier:)) ?? .current)
+    }
+
+    /// The same locale with Western digits (0–9). Arabic and Bengali locales
+    /// format numbers with their own digits by default — always for a device
+    /// set to ar-SA / ar-EG / bn-BD, and for a bare "ar" on iOS 17 — while
+    /// the app's translations write 0–9, so one line mixed two digit sets.
+    /// A locale that already uses Western digits is returned untouched.
+    static func westernDigits(_ locale: Locale) -> Locale {
+        let western = Locale.NumberingSystem("latn")
+        guard locale.numberingSystem != western else { return locale }
+        var components = Locale.Components(locale: locale)
+        components.numberingSystem = western
+        return Locale(components: components)
     }
 
     /// The app-domain `AppleLanguages` override, matched to one of the app's
@@ -119,7 +132,8 @@ private struct AppLanguageModifier: ViewModifier {
     func body(content: Content) -> some View {
         let override = AppLanguage.effectiveOverride(for: code)
         content
-            .environment(\.locale, override.map(Locale.init(identifier:)) ?? inheritedLocale)
+            .environment(\.locale, AppLanguage.westernDigits(
+                override.map(Locale.init(identifier:)) ?? inheritedLocale))
             .environment(\.layoutDirection, override.map(direction) ?? inheritedDirection)
     }
 
