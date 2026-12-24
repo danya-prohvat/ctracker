@@ -36,7 +36,7 @@ struct WeeklyNutrientsCard: View {
             NutrientGlyphCircle(def: shortfall.def)
             VStack(alignment: .leading, spacing: 6) {
                 NutrientProgressRow(def: shortfall.def, consumed: shortfall.average, goal: shortfall.goal)
-                Text("Low on \(shortfall.daysBelow) of \(shortfall.daysCounted) days")
+                Text("Low \(shortfall.daysBelow) days out of \(String(shortfall.daysCounted))")
                     .font(.caption2)
                     .foregroundStyle(Theme.textTertiary)
             }

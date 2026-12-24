@@ -40,7 +40,7 @@ struct WeeklyHighlightRow: View {
         case .proteinGoalMet(let days):
             Text("Protein goal met on \(days) days")
         case .low(let shortfall):
-            Text("\(Text(shortfall.def.nameKey).fontWeight(.semibold)) low on \(shortfall.daysBelow) of \(shortfall.daysCounted) days")
+            Text("\(Text(shortfall.def.nameKey).fontWeight(.semibold)) low \(shortfall.daysBelow) days out of \(String(shortfall.daysCounted))")
         }
     }
 }

@@ -22,7 +22,7 @@ struct WeeklyLockedTeaser: View {
                         .font(.subheadline.weight(.semibold))
                         .foregroundStyle(Theme.accentDeep)
                         .lineLimit(1)
-                    Text("Low on \(shortfall.daysBelow) of \(shortfall.daysCounted) days")
+                    Text("Low \(shortfall.daysBelow) days out of \(String(shortfall.daysCounted))")
                         .font(.caption)
                         .foregroundStyle(Theme.accentLabel)
                         .lineLimit(1)

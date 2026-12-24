@@ -115,7 +115,7 @@ struct TrendsShortfallRow: View {
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.textStrong)
                             .lineLimit(1)
-                        Text("Below goal \(shortfall.daysBelow) of \(shortfall.daysCounted) days")
+                        Text("Below goal \(shortfall.daysBelow) days out of \(String(shortfall.daysCounted))")
                             .font(.caption)
                             .foregroundStyle(Theme.textSecondary)
                     }
