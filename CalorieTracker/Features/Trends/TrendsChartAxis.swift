@@ -15,16 +15,24 @@ enum TrendsChartAxis {
         return bar.start.addingTimeInterval(gap)...bar.end.addingTimeInterval(-gap)
     }
 
-    /// Head-room above the tallest bar, the baseline and one to three round
-    /// grid lines under the top (1 000 / 2 000 for a typical day).
+    /// Head-room above the tallest bar, the baseline and one to four round
+    /// grid lines under the top (1 000 / 2 000 for a typical day). The step
+    /// grows with the peak, so a mistyped quantity can't flood the chart.
     static func yScale(peak: Double) -> (top: Double, ticks: [Double]) {
+        let headroom = peak * 1.07
         let step: Double = switch peak {
         case ..<1300: 500
         case ..<4400: 1000
-        default: 2000
+        default: max(2000, niceStep(top: headroom))
         }
-        let top = max(step, peak * 1.07)
+        let top = max(step, headroom)
         return (top, Array(stride(from: 0, through: top, by: step)))
+    }
+
+    /// The smallest 1, 2 or 5 × 10ⁿ that puts at most four lines under `top`.
+    private static func niceStep(top: Double) -> Double {
+        let magnitude = pow(10, floor(log10(top / 5)))
+        return [1, 2, 5].map { $0 * magnitude }.first { top / $0 < 5 } ?? 10 * magnitude
     }
 
     /// Noon of every day in the period — where a weekday letter sits.

@@ -48,11 +48,12 @@ extension TrendsPeriod {
         return max(0, averageBudget - goal)
     }
 
+    /// Today is left out while it is still under: the day isn't over.
     var stateCounts: TrendsStateCounts {
         var counts = TrendsStateCounts()
         for day in days {
             switch CalendarRingState(consumed: day.calories, target: day.budget) {
-            case .under: counts.under += 1
+            case .under: if day.dayKey != todayKey { counts.under += 1 }
             case .onTarget: counts.onTarget += 1
             case .over: counts.over += 1
             }

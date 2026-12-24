@@ -6,7 +6,7 @@ import Foundation
 ///
 /// - `-trendsNutrients focus` — picks three focuses, so a free user gets the
 ///   locked teaser rows; with Premium every nutrient is tracked (long list).
-/// - `-trendsNutrients ok` / `none` — the "All on track" reward / the
+/// - `-trendsNutrients ok` / `none` — the "Nothing running low" reward / the
 ///   "Nothing to show yet" hint, whatever the data says.
 /// - `-trendsWeighIns N` — keeps only the latest N weigh-ins (0 or 1 show
 ///   the weight card's invitations).

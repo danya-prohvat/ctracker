@@ -45,6 +45,7 @@ struct KeyNutrientsSection: View {
         .adaptiveSheet(isPresented: $showPicker) {
             FocusPickerSheet(settings: settings)
         }
+        .preference(key: CardModalOpenKey.self, value: showPaywall || showPicker)
     }
 
     private var header: some View {

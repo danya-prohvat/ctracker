@@ -13,10 +13,11 @@ struct TrendDay: Identifiable {
 /// A "reach the goal" nutrient that stayed low on some of the period's days.
 struct NutrientShortfall: Identifiable {
     let def: NutrientDef
-    /// Days under `TrendsMath.lowShare` of the goal / days that had data.
+    /// Days under `TrendsMath.lowShare` of the goal / days that had data —
+    /// both without today while today is still low.
     let daysBelow: Int
     let daysCounted: Int
-    /// Mean daily intake over the counted days.
+    /// Mean daily intake over the days that had data, today included.
     let average: Double
     let goal: Double
     /// A key nutrient the free tier only teases: show it locked → paywall.
@@ -39,6 +40,10 @@ struct TrendsPeriod {
     var averageBudget: Double?
     /// Worst first.
     var shortfalls: [NutrientShortfall] = []
+    /// Some nutrient the user may read had a day to judge.
+    var judgedNutrients = false
+    /// "Today" when the period was computed: that day may still be unfinished.
+    var todayKey: String?
 }
 
 @MainActor
@@ -76,11 +81,13 @@ enum TrendsMath {
             return day
         }
         let budgets = logged.compactMap(\.budget)
+        let todayKey = DayKey.today
+        let nutrients = shortfalls(of: entries, todayKey: todayKey, settings: settings)
         return TrendsPeriod(
             startKey: startKey, endKey: endKey, dayCount: days, days: logged,
             averages: CalendarPeriodData.macroAverages(of: entries),
             averageBudget: budgets.isEmpty ? nil : budgets.reduce(0, +) / Double(budgets.count),
-            shortfalls: shortfalls(of: entries, settings: settings)
+            shortfalls: nutrients.rows, judgedNutrients: nutrients.judged, todayKey: todayKey
         )
     }
 
@@ -97,36 +104,67 @@ enum TrendsMath {
         return (DayKey.string(from: start), DayKey.string(from: end))
     }
 
-    /// Same counting rules as the calendar's nutrient averages: a day feeds a
-    /// nutrient only when it was tracked that day (or is a teaser) and some
-    /// entry carries data for it — "no data" is never read as zero.
-    private static func shortfalls(of entries: [DiaryEntry], settings: UserSettings) -> [NutrientShortfall] {
-        let teasers = NutrientAccessPolicy.teaserNutrientIDs(settings: settings)
-        var acc: [String: (sum: Double, days: Int, below: Int)] = [:]
-        var trackedSomeDay = Set<String>()
+    /// One nutrient's running totals over a set of days.
+    private struct Tally {
+        /// Every day with data, an unfinished today included — the average.
+        var sum = 0.0, days = 0
+        /// Days that can be judged, and how many of them were low.
+        var judged = 0, below = 0
+
+        /// A low today is still open (dinner may fix it): it feeds the
+        /// average but is neither a low day nor a counted one.
+        mutating func add(_ total: Double, low: Bool, isToday: Bool) {
+            sum += total
+            days += 1
+            if low && isToday { return }
+            judged += 1
+            if low { below += 1 }
+        }
+    }
+
+    /// A day feeds a nutrient only when some entry carries data for it — "no
+    /// data" is never read as zero. Which days count, and whether the row is
+    /// open, is decided by what the user may read *now*:
+    /// - unlocked key nutrient → every day, tracked then or not, so buying
+    ///   Premium opens the locked row with the very same numbers;
+    /// - any other unlocked nutrient → the days it was tracked;
+    /// - not unlocked, but tracked on some day (Premium that ended) → open,
+    ///   from those days only: nothing newer leaks;
+    /// - not unlocked key nutrient, never tracked → locked teaser, every day.
+    ///
+    /// `judged`: some readable nutrient had a day to judge — tells "nothing
+    /// ran low" from "nothing to go by".
+    private static func shortfalls(of entries: [DiaryEntry], todayKey: String,
+                                   settings: UserSettings) -> (rows: [NutrientShortfall], judged: Bool) {
+        let keyIDs = Set(settings.keyNutrientIDs)
+        var everyDay: [String: Tally] = [:]
+        var trackedDays: [String: Tally] = [:]
         for (dayKey, dayEntries) in Dictionary(grouping: entries, by: \.dayKey) {
-            let enabled = settings.enabledNutrientIDs(on: dayKey)
-            for id in enabled + teasers.filter({ !enabled.contains($0) }) {
+            let tracked = Set(settings.enabledNutrientIDs(on: dayKey))
+            for id in tracked.union(keyIDs) {
                 guard let goal = settings.goal(for: id), goal > 0 else { continue }
                 let values = dayEntries.compactMap { $0.microValue(id) }
                 guard !values.isEmpty else { continue }
                 let total = values.reduce(0, +)
-                var bucket = acc[id] ?? (sum: 0, days: 0, below: 0)
-                bucket.sum += total
-                bucket.days += 1
-                if total < goal * lowShare { bucket.below += 1 }
-                acc[id] = bucket
-                if enabled.contains(id) { trackedSomeDay.insert(id) }
+                let low = total < goal * lowShare
+                everyDay[id, default: Tally()].add(total, low: low, isToday: dayKey == todayKey)
+                if tracked.contains(id) {
+                    trackedDays[id, default: Tally()].add(total, low: low, isToday: dayKey == todayKey)
+                }
             }
         }
+        var judged = false
         let rows = NutrientCatalog.all.compactMap { def -> NutrientShortfall? in
-            guard def.kind == .goal, let bucket = acc[def.id], bucket.below > 0,
-                  let goal = settings.goal(for: def.id) else { return nil }
+            guard def.kind == .goal, let goal = settings.goal(for: def.id) else { return nil }
+            let unlocked = PremiumGate.isNutrientUnlocked(def.id, settings: settings)
+            let own = unlocked && keyIDs.contains(def.id) ? everyDay[def.id] : trackedDays[def.id]
+            let locked = !unlocked && own == nil
+            guard let tally = locked ? everyDay[def.id] : own else { return nil }
+            if !locked, tally.judged > 0 { judged = true }
+            guard tally.below > 0 else { return nil }
             return NutrientShortfall(
-                def: def, daysBelow: bucket.below, daysCounted: bucket.days,
-                average: bucket.sum / Double(bucket.days), goal: goal,
-                locked: !trackedSomeDay.contains(def.id)
-                    && !NutrientAccessPolicy.isUnlocked(def.id, settings: settings)
+                def: def, daysBelow: tally.below, daysCounted: tally.judged,
+                average: tally.sum / Double(tally.days), goal: goal, locked: locked
             )
         }
         // Share of low days, discounted while the nutrient was seen on fewer
@@ -135,9 +173,10 @@ enum TrendsMath {
             let share = Double(row.daysBelow) / Double(row.daysCounted)
             return share * min(1, Double(row.daysCounted) / 3)
         }
-        return rows.sorted {
+        let sorted = rows.sorted {
             let (a, b) = (weight($0), weight($1))
             return a != b ? a > b : $0.average / $0.goal < $1.average / $1.goal
         }
+        return (sorted, judged)
     }
 }
