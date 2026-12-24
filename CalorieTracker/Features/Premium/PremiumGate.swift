@@ -58,14 +58,18 @@ enum PremiumGate {
         settings.isPremium || days <= freeTrendsDays
     }
 
+    /// Days of history the free plan shows, today included — the diary, the
+    /// weight chart and the weigh-in list share this window.
+    static let freeHistoryDays = 30
+
     /// True when a diary day is viewable: premium, or the day falls within the
-    /// last 30 days including today. Future days are never locked — deep history
+    /// last `freeHistoryDays` days including today. Future days are never locked — deep history
     /// only gates the past. Comparison is lexicographic on "yyyy-MM-dd" keys,
     /// which matches chronological order.
     static func isDayUnlocked(dayKey: String, settings: UserSettings) -> Bool {
         if settings.isPremium { return true }
         guard let today = DayKey.date(from: DayKey.today),
-              let cutoff = Calendar.current.date(byAdding: .day, value: -29, to: today)
+              let cutoff = Calendar.current.date(byAdding: .day, value: -(freeHistoryDays - 1), to: today)
         else { return false }
         return dayKey >= DayKey.string(from: cutoff)
     }

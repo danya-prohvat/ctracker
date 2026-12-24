@@ -23,8 +23,11 @@ enum MealDraftSource {
     ///   - minimum: foods a day needs to count. Two for the first-meal hint
     ///     (one food is not a meal worth advertising), one once the user
     ///     asked for a new meal.
+    ///   - isUnlocked: `PremiumGate.isDayUnlocked` — a day behind the free
+    ///     plan's history lock is never offered (its entries stay unseen).
     static func pick(dayKey: String, dayEntries: [DiaryEntry], recent: [DiaryEntry],
-                     minimum: Int) -> (dayKey: String, entries: [DiaryEntry])? {
+                     minimum: Int, isUnlocked: (String) -> Bool)
+        -> (dayKey: String, entries: [DiaryEntry])? {
         if dayEntries.count >= minimum { return (dayKey, dayEntries) }
         // `recent` is grouped by day already (sorted by day key).
         var currentKey: String?
@@ -32,8 +35,10 @@ enum MealDraftSource {
         for entry in recent {
             if entry.dayKey != currentKey {
                 if let currentKey, group.count >= minimum { return (currentKey, ordered(group)) }
-                currentKey = entry.dayKey
                 group = []
+                // Newest first: everything after the first locked day is locked too.
+                guard isUnlocked(entry.dayKey) else { currentKey = nil; break }
+                currentKey = entry.dayKey
             }
             group.append(entry)
         }

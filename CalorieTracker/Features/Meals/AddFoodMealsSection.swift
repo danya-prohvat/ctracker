@@ -14,10 +14,14 @@ import SwiftData
 ///
 /// The meal's page and the new-meal form are PUSHED onto the add flow's
 /// navigation stack (the section must stay inside it, outside lazy
-/// containers) — not sheets: see `MealDetailPage` for why.
+/// containers) — not sheets: see `MealDetailPage` for why. The paywall of
+/// the free limit is hosted by `AddFoodSheet` for the same reason.
 struct AddFoodMealsSection: View {
     let dayKey: String
     let unitSystem: UnitSystem
+    /// Bumped by the host each time its meals paywall has closed.
+    let paywallClosed: Int
+    let onPaywall: () -> Void
     /// Called after a meal was logged; closes the add flow.
     let onLogged: () -> Void
 
@@ -33,14 +37,16 @@ struct AddFoodMealsSection: View {
     @State private var mealToDelete: SavedMeal?
     /// Delete confirmed on the meal's page — carried out once it has closed.
     @State private var deleteAfterClose: SavedMeal?
-    @State private var showingPaywall = false
     /// One tap = one log: taps landing while the flow is closing are dropped.
     @State private var didLog = false
     @State private var todayKey = DayKey.today
 
-    init(dayKey: String, unitSystem: UnitSystem, onLogged: @escaping () -> Void) {
+    init(dayKey: String, unitSystem: UnitSystem, paywallClosed: Int,
+         onPaywall: @escaping () -> Void, onLogged: @escaping () -> Void) {
         self.dayKey = dayKey
         self.unitSystem = unitSystem
+        self.paywallClosed = paywallClosed
+        self.onPaywall = onPaywall
         self.onLogged = onLogged
         let key = dayKey
         _dayEntries = Query(filter: #Predicate<DiaryEntry> { $0.dayKey == key },
@@ -52,8 +58,11 @@ struct AddFoodMealsSection: View {
     }
 
     private func source(minimum: Int) -> (dayKey: String, entries: [DiaryEntry])? {
-        MealDraftSource.pick(dayKey: dayKey, dayEntries: dayEntries,
-                             recent: recentEntries, minimum: minimum)
+        let settings = settingsList.first
+        return MealDraftSource.pick(dayKey: dayKey, dayEntries: dayEntries,
+                                    recent: recentEntries, minimum: minimum) { key in
+            settings.map { PremiumGate.isDayUnlocked(dayKey: key, settings: $0) } ?? false
+        }
     }
 
     var body: some View {
@@ -61,12 +70,13 @@ struct AddFoodMealsSection: View {
         VStack(alignment: .leading, spacing: 0) {
             if !ordered.isEmpty {
                 MealsSectionHeader(allowance: allowance, canBuild: source(minimum: 1) != nil,
-                                   onAdd: startNewMeal)
+                                   onAdd: { startNewMeal() })
                     .padding(.bottom, 10)
                 tiles(ordered)
                     .padding(.bottom, 12)
             } else if source(minimum: 2) != nil {
-                MealsHintCard(action: startNewMeal)
+                // The hint is shown for a day with two foods — open that day.
+                MealsHintCard(action: { startNewMeal(minimum: 2) })
                     .padding(.bottom, 16)
             }
         }
@@ -82,9 +92,7 @@ struct AddFoodMealsSection: View {
         .onChange(of: opened) { _, now in
             if now == nil { deletePending() }
         }
-        .adaptiveSheet(isPresented: $showingPaywall, onDismiss: presentDraftIfAllowed) {
-            PaywallView()
-        }
+        .onChange(of: paywallClosed) { presentDraftIfAllowed() }
         .confirmDeleteMeal($mealToDelete) { MealStore.delete($0, in: context) }
         .onPossibleDayChange { todayKey = DayKey.today }
         .task { await applyDebugRoute() }
@@ -103,7 +111,7 @@ struct AddFoodMealsSection: View {
                              onOpen: { opened = meal },
                              onDelete: { mealToDelete = meal })
                         .containerRelativeFrame(.horizontal) { width, _ in
-                            Self.tileWidth(container: width, count: ordered.count,
+                            MealTile.width(container: width, count: ordered.count,
                                            large: typeSize.isAccessibilitySize)
                         }
                         .transition(.scale(scale: 0.9).combined(with: .opacity))
@@ -113,19 +121,6 @@ struct AddFoodMealsSection: View {
             .padding(.bottom, 4)
         }
         .padding(.horizontal, -20)
-    }
-
-    /// One meal takes the row, two split it, three or more leave room for
-    /// the next tile to show that the row scrolls.
-    private static func tileWidth(container: CGFloat, count: Int, large: Bool) -> CGFloat {
-        let row = container - 40
-        // Accessibility text sizes: one tile per screen, the next peeking in.
-        if large, count > 1 { return row - 28 }
-        switch count {
-        case 1: return row
-        case 2: return (row - 10) / 2
-        default: return (row - 10) / 2 - 18
-        }
     }
 
     // MARK: - Actions
@@ -139,12 +134,12 @@ struct AddFoodMealsSection: View {
 
     /// The free limit is checked before the form: a user at three meals
     /// sees the paywall, not a form that cannot be saved.
-    private func startNewMeal() {
-        if allowance.canCreate { presentDraft() } else { showingPaywall = true }
+    private func startNewMeal(minimum: Int = 1) {
+        if allowance.canCreate { presentDraft(minimum: minimum) } else { onPaywall() }
     }
 
-    private func presentDraft() {
-        guard let source = source(minimum: 1) else { return }
+    private func presentDraft(minimum: Int = 1) {
+        guard let source = source(minimum: minimum) else { return }
         draft = MealDraft(dayKey: source.dayKey, entries: source.entries)
     }
 
@@ -186,7 +181,8 @@ struct AddFoodMealsSection: View {
 #Preview {
     NavigationStack {
         ScrollView {
-            AddFoodMealsSection(dayKey: DayKey.today, unitSystem: .metric, onLogged: {})
+            AddFoodMealsSection(dayKey: DayKey.today, unitSystem: .metric,
+                                paywallClosed: 0, onPaywall: {}, onLogged: {})
                 .padding(20)
         }
         .background(AppBackground())

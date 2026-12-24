@@ -13,7 +13,7 @@ enum WeightRange: String, CaseIterable, Identifiable {
     /// Days shown, today included; nil = everything.
     var days: Int? {
         switch self {
-        case .month: return 30
+        case .month: return PremiumGate.freeHistoryDays
         case .quarter: return 90
         case .all: return nil
         }
@@ -21,7 +21,7 @@ enum WeightRange: String, CaseIterable, Identifiable {
 
     var label: LocalizedStringKey {
         switch self {
-        case .month: return "\(30) days"
+        case .month: return "\(PremiumGate.freeHistoryDays) days"
         case .quarter: return "\(90) days"
         case .all: return "All"
         }
@@ -51,15 +51,4 @@ struct WeightLogRequest: Identifiable {
     /// The progress screen lets the user pick a past day; the Today card
     /// and a tapped row are fixed to their day.
     var allowsDatePick = false
-}
-
-/// True while the Today card's log sheet is up. The card publishes it so
-/// `DayView` can count the sheet in its `hasModalFlow`: the Today root is
-/// rebuilt on a day change (`.id(dayKey)`), and a sheet it does not know
-/// about would be dropped with the number being typed.
-struct WeightLogOpenKey: PreferenceKey {
-    static let defaultValue = false
-    static func reduce(value: inout Bool, nextValue: () -> Bool) {
-        value = value || nextValue()
-    }
 }

@@ -91,3 +91,19 @@ struct MealTile: View {
         .accessibilityLabel("Edit meal")
     }
 }
+extension MealTile {
+    /// Width of a tile in the "My meals" row (the row has 20 pt gutters and
+    /// 10 pt gaps): one meal takes the row, two split it, three or more
+    /// leave room for the next tile to show that the row scrolls.
+    static func width(container: CGFloat, count: Int, large: Bool) -> CGFloat {
+        let row = container - 40
+        // Accessibility text sizes: one tile per screen, the next peeking in.
+        if large, count > 1 { return row - 28 }
+        switch count {
+        case 1: return row
+        case 2: return (row - 10) / 2
+        default: return (row - 10) / 2 - 18
+        }
+    }
+}
+

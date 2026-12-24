@@ -128,7 +128,10 @@ struct MealDetailPage: View {
             title: "Edit quantity",
             ctaTitle: "Save changes",
             onBack: { editing = nil },
-            onDelete: { askToRemove(item) },
+            // The confirmation belongs to the meal's page: an alert of a
+            // covered page waits until it is back on top, so the keypad
+            // steps aside first (its bin would look dead otherwise).
+            onDelete: { editing = nil; askToRemove(item) },
             onCommit: { quantity in
                 MealStore.setQuantity(quantity, ofItem: item.id, in: meal, context: context)
                 editing = nil

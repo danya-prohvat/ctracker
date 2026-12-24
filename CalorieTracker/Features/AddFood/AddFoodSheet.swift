@@ -38,6 +38,11 @@ struct AddFoodSheet: View {
     @State var addSheet: AddSheet?
     /// Lead step shown instead of the list until it completes.
     @State var lead: AddFoodLead
+    /// The saved-meals limit paywall. Hosted here, not in the meals block: a
+    /// sheet presented from this page's scroll content is rebuilt on every
+    /// re-render of the page (see `MealDetailPage`).
+    @State var showingMealsPaywall = false
+    @State var mealsPaywallClosed = 0
 
     init(dayKey: String, start: AddFoodStart = .list) {
         self.dayKey = dayKey
@@ -70,6 +75,10 @@ struct AddFoodSheet: View {
             .adaptiveSheet(isPresented: $creatingProduct) {
                 NavigationStack { NewProductForm(mode: .saving) }
                     .presentationDragIndicator(.visible)
+            }
+            .adaptiveSheet(isPresented: $showingMealsPaywall,
+                           onDismiss: { mealsPaywallClosed += 1 }) {
+                PaywallView()
             }
             .fullScreenCover(isPresented: $showScanner, onDismiss: presentPendingScan) {
                 scanFlow.presentationLanguage()

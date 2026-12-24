@@ -73,6 +73,8 @@ extension AddFoodSheet {
             actionCards
                 .padding(.bottom, 16)
             AddFoodMealsSection(dayKey: dayKey, unitSystem: unitSystem,
+                                paywallClosed: mealsPaywallClosed,
+                                onPaywall: { showingMealsPaywall = true },
                                 onLogged: logFinished)
             // A newcomer has no products: "Popular foods" stands in for the
             // empty "My products" card, which stays only as the fallback for

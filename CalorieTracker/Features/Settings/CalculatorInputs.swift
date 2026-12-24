@@ -38,6 +38,11 @@ struct CalculatorInputs {
                 direction = GoalCalculator.direction(currentKg: kg, targetKg: target)
             }
         }
+        // The profile weight follows the newest weigh-in, so the pair flips
+        // once a goal is passed. A stated goal the pair no longer agrees with
+        // (reached, or "maintain" all along) opens as maintain — never as the
+        // opposite goal.
+        if let goal = settings.profileGoal, goal != direction { direction = .maintain }
     }
 
     var heightCm: Double? {
@@ -72,5 +77,6 @@ struct CalculatorInputs {
     func save(to settings: UserSettings, heightCm: Double, weightKg: Double, targetWeightKg: Double) {
         settings.updateBodyProfile(sex: sex, age: age, heightCm: heightCm, weightKg: weightKg,
                                    activity: activity, targetWeightKg: targetWeightKg)
+        settings.updateGoalDirection(direction)
     }
 }

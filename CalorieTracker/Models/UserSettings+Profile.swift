@@ -31,6 +31,13 @@ extension UserSettings {
         profileFocuses = focuses.map(\.rawValue)
     }
 
+    /// The goals calculator's Apply: the direction picked there is the stated
+    /// goal from then on (the weight card reads it — the weight/target pair
+    /// cannot say it once the weight has passed the target).
+    func updateGoalDirection(_ goal: CalcGoalDirection) {
+        profileGoal = goal
+    }
+
     /// Stored obstacles as the enum set (unknown raw values are dropped).
     var quizObstacles: Set<OnboardingObstacle> {
         Set(profileObstacles.compactMap(OnboardingObstacle.init(rawValue:)))
