@@ -82,6 +82,13 @@ extension OnboardingFlow {
         settings.fatGoal = planFat
         settings.carbGoal = planCarbs
         saveProfile()
+        // Release 1.1: the weight from the quiz becomes the first weigh-in,
+        // so the weight card and chart have a start on day one. Only here —
+        // never on Skip — and never when weigh-ins already exist (a re-run
+        // onboarding must not overwrite today's real weigh-in).
+        if weightKg > 0, WeightStore.latest(in: context) == nil {
+            WeightStore.log(kg: weightKg, in: context)
+        }
         // Focuses → key nutrients, and the tier's share of them switched on
         // through the tracking log (Stage 2, `NutrientAccessPolicy`).
         NutrientAccessPolicy.saveFocuses(focuses, settings: settings)
