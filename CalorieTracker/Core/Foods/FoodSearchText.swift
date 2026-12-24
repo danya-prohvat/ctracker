@@ -17,10 +17,33 @@ enum FoodSearchText {
     }
 
     private static func fold(_ text: String) -> String {
-        let folded = text.folding(options: [.caseInsensitive, .diacriticInsensitive, .widthInsensitive],
-                                  locale: nil)
-        return replacingLooseLetters(in: droppingSemiticMarks(from: folded))
+        var options: String.CompareOptions = [.caseInsensitive, .widthInsensitive]
+        if !text.unicodeScalars.contains(where: { indicOrThai.contains($0.value) }) {
+            options.insert(.diacriticInsensitive)
+        }
+        let folded = text.folding(options: options, locale: nil)
+        return replacingLooseLetters(in: katakana(from: droppingSemiticMarks(from: folded)))
     }
+
+    /// Devanagari, Bengali … Thai. Their marks are vowels and tones, not accents,
+    /// and the diacritic folding moves the Bengali and Hindi nukta behind the
+    /// vowel sign, so "বিয়ার" (beer) typed with the one-piece "য়" was not found.
+    private static let indicOrThai: ClosedRange<UInt32> = 0x0900...0x0E7F
+
+    /// Japanese food names are mostly katakana, but people often type hiragana
+    /// ("ばなな" for "バナナ"). The two blocks run in parallel, 0x60 apart.
+    private static func katakana(from text: String) -> String {
+        guard text.unicodeScalars.contains(where: { hiragana.contains($0.value) }) else { return text }
+        var scalars = String.UnicodeScalarView()
+        for scalar in text.unicodeScalars {
+            let twin = hiragana.contains(scalar.value) ? Unicode.Scalar(scalar.value + 0x60) : nil
+            scalars.append(twin ?? scalar)
+        }
+        return String(scalars)
+    }
+
+    /// The hiragana letters, ぁ to ゖ.
+    private static let hiragana: ClosedRange<UInt32> = 0x3041...0x3096
 
     /// Foundation folds Latin, Cyrillic and Greek marks but leaves Arabic
     /// and Hebrew ones, so "أرز" would not find "ارز" and vowel points

@@ -12,7 +12,6 @@ the food is listed in energy-exceptions.tsv (alcohol, vinegar, cocoa).
 import json
 import os
 import pathlib
-import re
 import sys
 import unicodedata
 
@@ -35,11 +34,28 @@ def error(text):
     print("ERROR  " + text)
 
 
+# Letters the app's search treats as another one (FoodSearchText.looseLetters).
+LOOSE = str.maketrans({"đ": "d", "ı": "i", "ł": "l", "ø": "o", "æ": "ae", "œ": "oe", "ß": "ss",
+                       "ة": "ه", "ى": "ي", "ی": "ي", "ک": "ك"})
+FULL_WIDTH = {code: code - 0xFEE0 for code in range(0xFF01, 0xFF5F)}
+HIRAGANA_TO_KATAKANA = {code: code + 0x60 for code in range(0x3041, 0x3097)}
+
+
+def is_dropped_mark(ch):
+    """Accents (Latin, Greek, Cyrillic) and Arabic / Hebrew marks. The vowel
+    signs of Hindi, Bengali and Thai and the Japanese voicing marks stay."""
+    return ("\u0300" <= ch <= "\u036f" or ch == "\u0640"
+            or "\u0590" <= ch <= "\u06ff" and unicodedata.category(ch) == "Mn")
+
+
 def folded(text):
-    """Case- and diacritic-insensitive key, like the app's search."""
-    plain = unicodedata.normalize("NFKD", text.casefold())
-    plain = "".join(ch for ch in plain if not unicodedata.combining(ch))
-    return " ".join(re.findall(r"\w+", plain))
+    """The key the app's search compares: keep in step with FoodSearchText.swift."""
+    plain = unicodedata.normalize("NFD", text.translate(FULL_WIDTH).casefold())
+    plain = "".join(ch for ch in plain if not is_dropped_mark(ch))
+    plain = unicodedata.normalize("NFC", plain).translate(HIRAGANA_TO_KATAKANA).translate(LOOSE)
+    # Letters, digits, their marks and joiners stay; anything else separates words.
+    return " ".join("".join(ch if unicodedata.category(ch)[0] in "LNM" or ch in "\u200c\u200d" else " "
+                            for ch in plain).split())
 
 
 def labels(value):

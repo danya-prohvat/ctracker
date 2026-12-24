@@ -107,7 +107,7 @@
 169231	3	vegetable	Ginger	ginger root;fresh ginger	g	1 tsp	Ginger root, raw
 170416	3	vegetable	Parsley		g	1 tbsp	Parsley, fresh
 170051	3	vegetable	Tomatoes, canned	tinned tomatoes;chopped tomatoes	g	0.5x 1 cup	Tomatoes, red, ripe, canned, packed in tomato juice
-170459	3	vegetable	Tomato paste	tomato puree;tomato concentrate	g	1 tbsp	Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
+170459	3	vegetable	Tomato paste	tomato concentrate	g	1 tbsp	Tomato products, canned, paste, without salt added (Includes foods for USDA's Food Distribution Program)
 170472	3	vegetable	Mixed vegetables, cooked	frozen vegetables;vegetable mix	g	0.5 cup	Vegetables, mixed, frozen, cooked, boiled, drained, without salt
 168449	4	vegetable	Pumpkin, cooked		g	0.5x 1 cup, mashed	Pumpkin, cooked, boiled, drained, without salt
 168451	4	vegetable	Daikon	mooli;white radish	g	1 cup slices	Radishes, oriental, raw
@@ -246,13 +246,13 @@
 173454	4	dairy	Milk powder, whole	powdered milk;dry milk	g	0.25 cup	Milk, dry, whole, without added vitamin D
 171278	4	dairy	Goat milk		ml@1 cup	1 cup	Milk, goat, fluid, with added vitamin D
 172178	4	dairy	Camembert	cheese	g	1 oz	Cheese, camembert
-172223	4	dairy	Queso fresco	cheese;fresh cheese;panela;paneer	g	0.25x 1 cup, crumbled	Cheese, fresh, queso fresco
+172223	4	dairy	Queso fresco	cheese;fresh cheese;panela	g	0.25x 1 cup, crumbled	Cheese, fresh, queso fresco
 170879	4	dairy	Chocolate milk		ml@1 cup	1 cup	Milk, chocolate, fluid, commercial, whole, with added vitamin A and vitamin D
 174033	1	meat	Ground beef, cooked	minced beef;beef mince;hamburger patty	g	3 oz	Beef, ground, 85% lean meat / 15% fat, patty, cooked, pan-broiled
 168292	1	meat	Pork chop, cooked	pork loin;pork cutlet	g	1 chop	Pork, fresh, loin, center loin (chops), bone-in, separable lean and fat, cooked, pan-fried
 168727	2	meat	Beef steak, cooked	steak;sirloin;sirloin steak	g	3 oz	Beef, top sirloin, steak, separable lean and fat, trimmed to 1/8" fat, all grades, cooked, broiled
 168322	2	meat	Bacon, cooked	bacon rashers;streaky bacon	g	2x 1 slice	Pork, cured, bacon, pre-sliced, cooked, pan-fried
-173864	2	meat	Ham	sliced ham;deli ham	g	56 grams 1 serving	Ham, sliced, regular (approximately 11% fat)
+168295	2	meat	Ham	sliced ham;deli ham	g	2x 1 slice (6-1/4" x 4" x 1/16") (1 oz)	Pork, cured, ham, boneless, extra lean and regular, unheated
 171796	2	meat	Ground beef, raw	minced beef raw;beef mince raw	g	4 oz	Beef, ground, 85% lean meat / 15% fat, raw (Includes foods for USDA's Food Distribution Program)
 174578	2	meat	Pork sausage, cooked	sausages;breakfast sausage	g	1 serving	Pork sausage, link/patty, cooked, pan-fried
 172968	2	meat	Hot dog sausage	frankfurter;wiener;hotdog	g	1 serving (1 hot dog)	Frankfurter, meat
@@ -290,34 +290,34 @@
 172522	4	meat	Rabbit, cooked		g	3 oz	Game meat, rabbit, domesticated, composite of cuts, cooked, roasted
 172930	4	meat	Liver pâté	pate;liver paste;liverwurst	g	2x 1 tbsp	Pate, liver, not specified, canned
 174571	4	meat	Luncheon meat	spam;canned pork	g	2x 1 slice (4-1/4" x 4-1/4" x 1/16")	Luncheon meat, pork, canned
-175168	1	fish	Salmon, cooked	baked salmon;grilled salmon	g	3 oz	Fish, salmon, Atlantic, farmed, cooked, dry heat
-173709	2	fish	Tuna, canned in water	tinned tuna;tuna in brine	g	1 can	Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
-175167	2	fish	Salmon, raw	salmon fillet;sashimi	g	3 oz	Fish, salmon, Atlantic, farmed, raw
+175168	1	fish	Salmon, cooked	baked salmon;grilled salmon;fish	g	3 oz	Fish, salmon, Atlantic, farmed, cooked, dry heat
+173709	2	fish	Tuna, canned in water	tinned tuna;tuna in brine;fish	g	1 can	Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)
+175167	2	fish	Salmon, raw	salmon fillet;sashimi;fish	g	3 oz	Fish, salmon, Atlantic, farmed, raw
 171971	2	fish	Shrimp, cooked	prawns;prawn	g	3 oz	Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)
-171956	2	fish	Cod, cooked	white fish	g	1 fillet	Fish, cod, Atlantic, cooked, dry heat
-173708	2	fish	Tuna, canned in oil	tinned tuna in oil	g	1 can	Fish, tuna, light, canned in oil, drained solids
-173687	3	fish	Smoked salmon	lox;nova	g	2x 1 oz, boneless	Fish, salmon, chinook, smoked
-171955	3	fish	Cod, raw		g	3 oz	Fish, cod, Atlantic, raw
-175177	3	fish	Tilapia, cooked		g	1 fillet	Fish, tilapia, cooked, dry heat
-173718	3	fish	Trout, cooked	rainbow trout	g	1 fillet	Fish, trout, rainbow, farmed, cooked, dry heat
-175120	3	fish	Mackerel, cooked		g	1 fillet	Fish, mackerel, Atlantic, cooked, dry heat
-175118	3	fish	Herring, pickled	salted herring;matjes;rollmops	g	2x 1 oz, boneless	Fish, herring, Atlantic, pickled
-175139	3	fish	Sardines, canned in oil	tinned sardines	g	1 can (3.75 oz)	Fish, sardine, Atlantic, canned in oil, drained solids with bone
-173681	3	fish	Pollock, cooked	alaska pollock;coley;saithe	g	3 oz	Fish, pollock, Alaska, cooked, dry heat (may contain additives to retain moisture)
-175159	3	fish	Tuna, raw	tuna steak;ahi;sashimi tuna	g	3 oz	Fish, tuna, fresh, yellowfin, raw
+171956	2	fish	Cod, cooked	white fish;fish	g	1 fillet	Fish, cod, Atlantic, cooked, dry heat
+173708	2	fish	Tuna, canned in oil	tinned tuna in oil;fish	g	1 can	Fish, tuna, light, canned in oil, drained solids
+173687	3	fish	Smoked salmon	lox;nova;fish	g	2x 1 oz, boneless	Fish, salmon, chinook, smoked
+171955	3	fish	Cod, raw	fish	g	3 oz	Fish, cod, Atlantic, raw
+175177	3	fish	Tilapia, cooked	fish	g	1 fillet	Fish, tilapia, cooked, dry heat
+173718	3	fish	Trout, cooked	rainbow trout;fish	g	1 fillet	Fish, trout, rainbow, farmed, cooked, dry heat
+175120	3	fish	Mackerel, cooked	fish	g	1 fillet	Fish, mackerel, Atlantic, cooked, dry heat
+175118	3	fish	Herring, pickled	salted herring;matjes;rollmops;fish	g	2x 1 oz, boneless	Fish, herring, Atlantic, pickled
+175139	3	fish	Sardines, canned in oil	tinned sardines;fish	g	1 can (3.75 oz)	Fish, sardine, Atlantic, canned in oil, drained solids with bone
+173681	3	fish	Pollock, cooked	alaska pollock;coley;saithe;fish	g	3 oz	Fish, pollock, Alaska, cooked, dry heat (may contain additives to retain moisture)
+175159	3	fish	Tuna, raw	tuna steak;ahi;sashimi tuna;fish	g	3 oz	Fish, tuna, fresh, yellowfin, raw
 174210	3	fish	Shrimp, raw	prawns raw	g	3 oz	Crustaceans, shrimp, mixed species, raw (may contain additives to retain moisture)
-175175	3	fish	Salmon, canned	tinned salmon;pink salmon	g	3 oz	Fish, salmon, pink, canned, drained solids
+175175	3	fish	Salmon, canned	tinned salmon;pink salmon;fish	g	3 oz	Fish, salmon, pink, canned, drained solids
 174203	3	fish	Crab sticks	surimi;imitation crab;crab stick	g	3 oz	Crustaceans, crab, alaska king, imitation, made from surimi
 174223	3	fish	Squid, raw	calamari	g	3 oz	Mollusks, squid, mixed species, raw
 174217	3	fish	Mussels, cooked		g	3 oz	Mollusks, mussel, blue, cooked, moist heat
-173694	3	fish	Sea bass, cooked	seabass;branzino	g	1 fillet	Fish, sea bass, mixed species, cooked, dry heat
+173694	3	fish	Sea bass, cooked	seabass;branzino;fish	g	1 fillet	Fish, sea bass, mixed species, cooked, dry heat
 174195	3	fish	Fish sticks	fish fingers	g	3x 1 stick (4" x 1" x 1/2")	Fish, fish sticks, frozen, prepared
-175166	4	fish	Catfish, cooked	basa;pangasius	g	1 fillet	Fish, catfish, channel, farmed, cooked, dry heat
-174185	4	fish	Carp, cooked		g	3 oz	Fish, carp, cooked, dry heat
-174197	4	fish	Flounder, cooked	sole;plaice;flatfish	g	1 fillet	Fish, flatfish (flounder and sole species), cooked, dry heat
-174183	4	fish	Anchovies, canned	anchovy	g	5 anchovies	Fish, anchovy, european, canned in oil, drained solids
-175121	4	fish	Mackerel, canned	tinned mackerel	g	3x 1 oz, boneless	Fish, mackerel, jack, canned, drained solids
-174190	4	fish	Salted cod	bacalhau;bacalao;stockfish	g	1 piece (5-1/2" x 1-1/2" x 1/2")	Fish, cod, Atlantic, dried and salted
+175166	4	fish	Catfish, cooked	basa;pangasius;fish	g	1 fillet	Fish, catfish, channel, farmed, cooked, dry heat
+174185	4	fish	Carp, cooked	fish	g	3 oz	Fish, carp, cooked, dry heat
+174197	4	fish	Flounder, cooked	sole;plaice;flatfish;fish	g	1 fillet	Fish, flatfish (flounder and sole species), cooked, dry heat
+174183	4	fish	Anchovies, canned	anchovy;fish	g	5 anchovies	Fish, anchovy, european, canned in oil, drained solids
+175121	4	fish	Mackerel, canned	tinned mackerel;fish	g	3x 1 oz, boneless	Fish, mackerel, jack, canned, drained solids
+174190	4	fish	Salted cod	bacalhau;bacalao;stockfish;fish	g	1 piece (5-1/2" x 1-1/2" x 1/2")	Fish, cod, Atlantic, dried and salted
 174188	4	fish	Caviar	roe;red caviar;ikura	g	1 tbsp	Fish, caviar, black and red, granular
 174205	4	fish	Crab, cooked	crab meat	g	3 oz	Crustaceans, crab, blue, cooked, moist heat
 171982	4	fish	Squid, fried	fried calamari	g	3 oz	Mollusks, squid, mixed species, cooked, fried
@@ -363,7 +363,7 @@
 170182	3	nut	Pecans	pecan	g	1 oz (19 halves)	Nuts, pecans
 170189	3	nut	Tahini	sesame paste;tahina	g	1 tbsp	Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)
 170585	3	nut	Mixed nuts		g	1 oz	Nuts, mixed nuts, dry roasted, with peanuts, without salt added
-170173	3	nut	Coconut milk, canned	coconut cream	g	4x 1 tbsp	Nuts, coconut milk, canned (liquid expressed from grated meat and water)
+170173	3	nut	Coconut milk, canned		g	4x 1 tbsp	Nuts, coconut milk, canned (liquid expressed from grated meat and water)
 170569	4	nut	Brazil nuts	brazil nut	g	1 oz (6 kernels)	Nuts, brazilnuts, dried, unblanched
 170178	4	nut	Macadamia nuts	macadamia	g	1 oz (10-12 kernels)	Nuts, macadamia nuts, raw
 170591	4	nut	Pine nuts	pignoli;cedar nuts	g	1 oz (167 kernels)	Nuts, pine nuts, dried
@@ -384,7 +384,7 @@
 175099	3	drink	Cola, diet	diet coke;coke zero;sugar-free cola	ml@1 can can 12 fl oz	1 can can 12 fl oz	Beverages, carbonated, low calorie, cola or pepper-type, with aspartame, contains caffeine
 173205	3	drink	Lemon-lime soda	sprite;7up;lemonade	ml@1 drink (12 fl oz)	1 drink (12 fl oz)	Beverages, carbonated, lemon-lime soda, no caffeine
 174854	3	drink	Orange soda	fanta	ml@1 can or bottle (12 fl oz)	1 can or bottle (12 fl oz)	Beverages, carbonated, orange
-174108	3	drink	Energy drink	red bull	ml@8 fl oz	8 fl oz	Beverages,  Energy drink, Citrus
+173210	3	drink	Energy drink	red bull	ml@1 can 8.4 fl oz	1 can 8.4 fl oz	Beverages, Energy drink, RED BULL
 172446	3	drink	Soy milk	soya milk;soy drink	ml@1 cup	1 cup	Soymilk, original and vanilla, unfortified
 174832	3	drink	Almond milk, unsweetened	almond drink	g	=240	Beverages, almond milk, unsweetened, shelf stable
 174130	3	drink	Instant coffee		ml@1 serving 6 fl oz	1 serving 6 fl oz	Beverages, coffee, instant, regular, prepared with water
@@ -399,7 +399,7 @@
 170174	3	drink	Coconut water		ml@1 cup	1 cup	Nuts, coconut water (liquid from coconuts)
 171888	3	drink	Iced tea, sweetened	ice tea;lemon tea	g	=240	Beverages, tea, black, ready-to-drink, lemon, sweetened
 173180	3	drink	Whey protein powder	protein powder;protein shake	g	0.33 cup	Beverages, Protein powder whey based
-171880	3	drink	Coffee with milk, sweetened	latte;iced coffee;cafe au lait;cappuccino	g	=240	Beverages, coffee, ready to drink, milk based, sweetened
+171880	3	drink	Coffee with milk, sweetened	iced coffee;cafe au lait	g	=240	Beverages, coffee, ready to drink, milk based, sweetened
 173232	4	drink	Herbal tea	tisane;infusion	ml@1 cup (8 fl oz)	1 cup (8 fl oz)	Beverages, tea, herb, other than chamomile, brewed
 167774	4	drink	Grapefruit juice		ml@1 cup	1 cup	Grapefruit juice, pink, raw
 170491	4	drink	Carrot juice		ml@1 cup	1 cup	Carrot juice, canned
@@ -417,7 +417,7 @@
 171411	3	fat	Vegetable oil	soybean oil;cooking oil	ml@1 cup	1 tbsp	Oil, soybean, salad or cooking
 171412	3	fat	Coconut oil		ml@1 cup	1 tbsp	Oil, coconut
 173430	3	fat	Butter, unsalted		g	1 tbsp	Butter, without salt
-172346	3	fat	Margarine		g	1 tbsp	Margarine, regular, 80% fat, composite, stick, with salt
+171432	3	fat	Margarine		g	1 tablespoon (1 NLEA serving)	Margarine, 80% fat, tub, CANOLA HARVEST Soft Spread (canola, palm and palm kernel oils)
 173412	3	fat	Ghee	clarified butter	g	1 tbsp	Butter oil, anhydrous
 171029	4	fat	Corn oil	maize oil	ml@1 cup	1 tbsp	Oil, corn, industrial and retail, all purpose salad or cooking
 171016	4	fat	Sesame oil		ml@1 cup	1 tablespoon	Oil, sesame, salad or cooking
@@ -455,7 +455,7 @@
 169608	3	sweet	Vanilla pudding	custard	g	1 container refrigerated 4 oz	Puddings, vanilla, ready-to-eat
 168778	3	sweet	Chocolate pudding		g	1 container refrigerated, 4 oz	Puddings, chocolate, ready-to-eat
 169656	4	sweet	Powdered sugar	icing sugar;confectioners sugar	g	1 tbsp unsifted	Sugars, powdered
-167577	4	sweet	Sorbet	sherbet	g	0.5 cup (4 fl oz)	Sherbet, orange
+169638	4	sweet	Sorbet	sherbet	g	0.5 cup (4 fl oz)	Frozen novelties, ice type, lime
 168813	4	sweet	Ice pop	popsicle;ice lolly	g	1 serving 1.75 fl oz pop	Frozen novelties, ice type, pop
 175034	4	sweet	Cinnamon roll	cinnamon bun	g	1 roll (2-3/4" square)	Sweet rolls, cinnamon, commercially prepared with raisins
 167534	4	sweet	Eclair		g	4 oz	Cream puff, eclair, custard or cream filled, iced
@@ -506,7 +506,7 @@
 170718	3	dish	Chicken nuggets	nuggets	g	6 pieces	Fast foods, chicken, breaded and fried, boneless pieces, plain
 167668	3	dish	Fried rice		g	1 cup	Restaurant, Chinese, fried rice, without meat
 173334	3	dish	Lasagna	lasagne	g	1 piece side	Lasagna with meat & sauce, frozen entree
-172089	3	dish	Spaghetti with meat sauce	bolognese;spaghetti bolognese	g	1 serving	Spaghetti with meat sauce, frozen entree
+167680	3	dish	Spaghetti with meat sauce	bolognese;spaghetti bolognese	g	0.5x 1 serving	Restaurant, Italian, spaghetti with meat sauce
 173325	3	dish	Mac and cheese	macaroni cheese	g	1 serving	Macaroni and Cheese, canned entree
 172039	3	dish	Burrito, bean and cheese		g	1 each burrito	Fast foods, burrito, with beans and cheese
 170689	3	dish	Taco, beef	tacos	g	1 each taco	Fast foods, taco with beef, cheese and lettuce, hard shell
