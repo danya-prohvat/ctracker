@@ -103,11 +103,13 @@ struct FoodSearchIndex: Sendable {
     }
 
     /// How many trailing letters `token` loses before it starts one of `words`
-    /// (at least three letters are kept), or nil when that never happens.
+    /// (at least four letters and two thirds of it are kept, or "panda" would
+    /// find pancakes), or nil when that never happens.
     private static func droppedLetters(_ token: String, toFitIn words: [String]) -> Int? {
         let letters = Array(token)
-        guard letters.count >= 4 else { return nil }
-        for count in 1...min(3, letters.count - 3) {
+        let shortestStem = max(4, (letters.count * 2 + 2) / 3)
+        guard letters.count > shortestStem else { return nil }
+        for count in 1...min(3, letters.count - shortestStem) {
             let stem = String(letters.dropLast(count))
             if words.contains(where: { $0.hasPrefix(stem) }) { return count }
         }

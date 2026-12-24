@@ -74,7 +74,8 @@ are rounded to a usual size (240, 355, 150, 45, 15 ml …).
 
 `mapping.py` maps USDA nutrient ids to the app's ids
 (`CalorieTracker/Core/NutrientCatalog.swift`) and checks the units. A nutrient
-USDA has no value for is **left out, never written as 0**.
+USDA has no value for is **left out, never written as 0**. Where USDA itself
+prints a 0 that cannot be true, list the food in `NOT_REALLY_ZERO` in `build.py`.
 
 | App nutrient | USDA nutrient (id) | Note |
 | --- | --- | --- |
@@ -172,8 +173,12 @@ automatically — no project change is needed.
   commercial kind (enriched flour, so more B vitamins and iron than in most
   countries); milk, rice, pasta and flour were picked **without** added
   vitamins because the app is used worldwide.
-- SR Legacy has no generic entry for three foods, so a branded record stands in
-  under a generic name: Kefir (fdc 170904), Cornflakes (174648), Muesli (169076).
+- SR Legacy has no sound generic entry for five foods, so a branded record stands
+  in under a generic name: Kefir (fdc 170904), Cornflakes (174648), Muesli
+  (169076), Energy drink (173210; the generic one has half the usual caffeine) and
+  Margarine (171432; the generic ones are old recipes with 6–15 % trans fat, or
+  give none. This one has no vitamins, minerals, sugar or fibre except sodium
+  and vitamin E).
 - Adding a food: find it with `find.py`, add a line to `selection.tsv`, rebuild,
   validate, and add its name to every `food-names-<lang>.json` (until then it
   shows in English there). Removing a released food breaks nothing in the diary

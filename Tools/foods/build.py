@@ -33,6 +33,11 @@ CATEGORIES = ["fruit", "vegetable", "grain", "poultry", "egg", "dairy", "meat", 
 VOLUME_ML = {"cup": 236.588, "fl oz": 29.5735, "tbsp": 14.7868, "tablespoon": 14.7868, "tsp": 4.92892}
 USUAL_ML = [5, 15, 30, 45, 60, 100, 120, 150, 180, 200, 240, 250, 330, 355, 500]
 DENSITY_RANGE = (0.90, 1.08)   # oils .. sweet juices; outside = USDA weight not trusted
+# USDA prints 0 for these although the food has the nutrient, so the 0 means "no
+# data" and the value is left out: fdc id -> app nutrients.
+NOT_REALLY_ZERO = {
+    171880: {"saturatedFat"},   # milk coffee: 1.38 g fat, only 0.33 g of it accounted for
+}
 PART_OF = {"fiber": "c", "sugar": "c", "saturatedFat": "f", "transFat": "f", "omega3": "f", "omega6": "f"}
 
 
@@ -137,7 +142,8 @@ def build_food(row, usda, portions):
         food[name] = tidy(round(usda[key] * density, 1 if name == "kcal" else 2))
     if serving is not None:
         food["s"] = serving
-    micros = {k: tidy(v * density) for k, v in mapping.micros(usda).items()}
+    micros = {k: tidy(v * density) for k, v in mapping.micros(usda).items()
+              if k not in NOT_REALLY_ZERO.get(row["fid"], ())}
     for part, whole in PART_OF.items():
         # USDA measures sugar but derives carbohydrate "by difference", so a part
         # can come out slightly above its whole (milk). The whole wins.
