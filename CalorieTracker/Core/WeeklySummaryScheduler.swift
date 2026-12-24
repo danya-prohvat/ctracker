@@ -96,7 +96,7 @@ enum WeeklySummaryScheduler {
         // The app's language, not the process one — and its plural rules.
         let bundle = AppLanguage.bundle(for: languageCode)
         let locale = AppLanguage.westernDigits(
-            AppLanguage.effectiveOverride(for: languageCode).map(Locale.init(identifier:)) ?? .current)
+            AppLanguage.effectiveOverride(for: languageCode).map(AppLanguage.overrideLocale) ?? .current)
         let kcal = Format.kcal(average.rounded())
         let content = UNMutableNotificationContent()
         // Title stays empty on purpose — iOS shows the app name instead.

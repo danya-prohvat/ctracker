@@ -80,9 +80,9 @@ struct QuantityEditor: View {
     /// that tighter one in a scroll view only when even it does not fit.
     var body: some View {
         ViewThatFits(in: .vertical) {
-            VStack(spacing: 0) { content(compact: false); Spacer(minLength: 0) }
-            VStack(spacing: 0) { content(compact: true); Spacer(minLength: 0) }
-            ScrollView { content(compact: true) }
+            fitted(compact: false)
+            fitted(compact: true)
+            ScrollView { content(compact: true, text: text, amount: canonical) }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             QuantityActionBar(
@@ -95,7 +95,31 @@ struct QuantityEditor: View {
         .detailNavBar(title: Text(title), onBack: onBack)
     }
 
-    private func content(compact: Bool) -> some View {
+    /// One layout, sized by the amount the screen opened with (the hidden
+    /// copy), so the choice above never changes while typing: a total that
+    /// wraps ("1,517.5") makes the card a line taller, and re-picking the
+    /// layout then would resize the keys under the finger. The live copy on
+    /// top scrolls instead — and only once it outgrows the screen: keys
+    /// inside a scroll view answer a short tap late.
+    private func fitted(compact: Bool) -> some View {
+        VStack(spacing: 0) {
+            content(compact: compact, text: initialText, amount: initialCanonical)
+            Spacer(minLength: 0)
+        }
+        .hidden()
+        .accessibilityHidden(true)
+        .overlay {
+            ViewThatFits(in: .vertical) {
+                VStack(spacing: 0) {
+                    content(compact: compact, text: text, amount: canonical)
+                    Spacer(minLength: 0)
+                }
+                ScrollView { content(compact: compact, text: text, amount: canonical) }
+            }
+        }
+    }
+
+    private func content(compact: Bool, text: String, amount: Double) -> some View {
         VStack(spacing: 0) {
             HStack(spacing: 8) {
                 Text(name)
@@ -113,10 +137,10 @@ struct QuantityEditor: View {
             QuantityLiveCard(
                 quantityText: text,
                 unitLabel: unit.label,
-                calories: NutritionMath.scaled(per100: per100Calories, quantity: canonical),
-                protein: NutritionMath.scaled(per100: per100Protein, quantity: canonical),
-                fat: NutritionMath.scaled(per100: per100Fat, quantity: canonical),
-                carbs: NutritionMath.scaled(per100: per100Carbs, quantity: canonical),
+                calories: NutritionMath.scaled(per100: per100Calories, quantity: amount),
+                protein: NutritionMath.scaled(per100: per100Protein, quantity: amount),
+                fat: NutritionMath.scaled(per100: per100Fat, quantity: amount),
+                carbs: NutritionMath.scaled(per100: per100Carbs, quantity: amount),
                 compact: compact
             )
 
@@ -124,7 +148,7 @@ struct QuantityEditor: View {
             // an iPad form sheet; equals the widest iPhone width, so no-op
             // there. The header and live card stay at content width.
             QuantityQuickChips(unit: unit) { picked in
-                text = picked
+                self.text = Self.keypadDigits(picked)
                 isSuggestion = true
             }
             .contentColumn(400)

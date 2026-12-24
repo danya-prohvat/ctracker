@@ -104,7 +104,7 @@ struct RemindersSettingsView: View {
                 // The hidden times size the column to the widest one, so the
                 // texts line up in 12-hour locales ("9:00 AM" / "12:30 PM").
                 ZStack(alignment: .leading) {
-                    ForEach(scheduleTimes, id: \.self) { Text($0).hidden() }
+                    ForEach(Array(scheduleTimes.enumerated()), id: \.offset) { Text($0.element).hidden() }
                     Text(RemindersSchedule.time(minutes: minutes, locale: locale))
                 }
                 .font(.callout.weight(.semibold).monospacedDigit())

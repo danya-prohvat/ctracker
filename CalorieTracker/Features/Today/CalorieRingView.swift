@@ -37,10 +37,13 @@ struct CalorieRingView: View {
                     // side of the number in a right-to-left layout.
                     HStack(spacing: 3) {
                         Text(verbatim: "/")
+                            .accessibilityHidden(true)
                         Text(verbatim: Format.kcal(goal))
                             // Rolls when activity raises the budget mid-day.
                             .contentTransition(.numericText(value: goal))
                             .animation(.snappy, value: goal)
+                            // Read "of 2 000", not "slash 2 000".
+                            .accessibilityLabel(Text("of \(Format.kcal(goal))"))
                     }
                     .font(.caption2.weight(.semibold))
                     .foregroundStyle(Theme.textSecondary)

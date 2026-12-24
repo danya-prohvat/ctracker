@@ -38,7 +38,37 @@ enum AppLanguage {
     /// restart (fix 2026-09-29). Same value `appLanguage(_:)` pushes into the
     /// environment, so baked strings and `Text` never disagree.
     static var locale: Locale {
-        westernDigits(effectiveOverride(for: pickedCode).map(Locale.init(identifier:)) ?? .current)
+        westernDigits(effectiveOverride(for: pickedCode).map(overrideLocale) ?? .current)
+    }
+
+    /// Locale for a language override. A language chosen in the app's own
+    /// picker keeps the bare locale ("en" = that language's own formats, not
+    /// the device's — the standing rule). A per-app language set in iOS
+    /// Settings (or a launch argument) has no `languageCode`, so the root
+    /// screens run on the inherited `Locale.current` — that language with the
+    /// device's region and clock — while sheets and baked strings got a bare
+    /// `Locale("en")`: "2:00 PM" and "Dec 14–20" next to "14:00" and
+    /// "14–20 Dec" on a British iPhone (fix 2026-12-24). There the override
+    /// is `Locale.current` too, once the process runs in that language.
+    static func overrideLocale(_ code: String) -> Locale {
+        let current = Locale.current
+        guard !pickedInApp(code),
+              code == Bundle.main.preferredLocalizations.first,
+              current.language.languageCode == Locale.Language(identifier: code).languageCode
+        else { return Locale(identifier: code) }
+        return current
+    }
+
+    /// The in-app picker stores exactly `[code]` in the app's own domain;
+    /// iOS stores a region-qualified list (`["en-GB", "uk-GB"]`), and a launch
+    /// argument lives in the argument domain.
+    private static func pickedInApp(_ code: String) -> Bool {
+        let defaults = UserDefaults.standard
+        guard defaults.volatileDomain(forName: UserDefaults.argumentDomain)["AppleLanguages"] == nil else { return false }
+        let stored = Bundle.main.bundleIdentifier
+            .flatMap { defaults.persistentDomain(forName: $0) }
+            .flatMap { $0["AppleLanguages"] as? [String] }
+        return stored == [code]
     }
 
     /// The same locale with Western digits (0–9). Arabic and Bengali locales
@@ -133,7 +163,7 @@ private struct AppLanguageModifier: ViewModifier {
         let override = AppLanguage.effectiveOverride(for: code)
         content
             .environment(\.locale, AppLanguage.westernDigits(
-                override.map(Locale.init(identifier:)) ?? inheritedLocale))
+                override.map(AppLanguage.overrideLocale) ?? inheritedLocale))
             .environment(\.layoutDirection, override.map(direction) ?? inheritedDirection)
     }
 

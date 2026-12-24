@@ -23,8 +23,11 @@ extension QuantityEditor {
                 s += "\(digit)"
             }
         }
+        // A key that changed nothing (a separator on "3.5") leaves the
+        // suggestion in place, so the next digit still replaces it — it used
+        // to be swallowed: one decimal place is already there.
+        if case .digit = key { isSuggestion = false } else if s != text { isSuggestion = false }
         text = s
-        isSuggestion = false
     }
 
     /// Same global sanity cap as `numericInputLimit`: 4 integer digits
@@ -34,6 +37,16 @@ extension QuantityEditor {
     /// Keypad string for a canonical amount, clamped to the cap.
     static func inputString(fromCanonical canonical: Double, unit: FoodUnit) -> String {
         let s = NumericInput.limited(Format.editable(canonical / unit.toCanonical), maxDigits: maxDigits)
-        return s.isEmpty ? "0" : s
+        return s.isEmpty ? "0" : keypadDigits(s)
+    }
+
+    /// The same number in the digits printed on the keys (0–9). On a device
+    /// with an Arabic region the suggested amount came out as "١٨٢" above a
+    /// 1 2 3 pad, and the keys then typed Western digits into it.
+    static func keypadDigits(_ text: String) -> String {
+        String(text.map { char in
+            guard !char.isASCII, let value = char.wholeNumberValue, (0...9).contains(value) else { return char }
+            return Character(String(value))
+        })
     }
 }

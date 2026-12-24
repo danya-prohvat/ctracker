@@ -69,6 +69,9 @@ struct QuantityKeypad: View {
             Image(systemName: "delete.backward")
                 .font(.stat(.title2, .regular))
                 .foregroundStyle(Theme.textPrimary)
+                // The symbol's own name is not translated everywhere:
+                // Arabic VoiceOver read the key as "⌦".
+                .accessibilityLabel(Text("Delete"))
         }
     }
 }
