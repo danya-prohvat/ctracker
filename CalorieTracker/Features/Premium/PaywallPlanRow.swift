@@ -8,36 +8,25 @@ struct PaywallPlanRow: View {
     let quote: PaywallPlanQuote?
     let isLoadingQuotes: Bool
     let isSelected: Bool
+    /// From `PaywallMetrics` — tighter on short screens.
+    var verticalPadding: CGFloat = 13
     let action: () -> Void
 
     @Environment(\.locale) private var locale
 
     var body: some View {
         Button(action: action) {
-            HStack(spacing: 12) {
+            // Explicit gaps instead of stack spacing: the spacer between the
+            // two columns must not add a gap on each side, or the lifetime
+            // captions wrap on an iPhone SE.
+            HStack(spacing: 0) {
                 Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
                     .font(.title2)
                     .foregroundStyle(isSelected ? Theme.accent : Theme.textTertiary)
+                    .padding(.trailing, 12)
 
                 VStack(alignment: .leading, spacing: 3) {
-                    if plan == .yearly {
-                        // SE-width screens: title + pill + price don't fit on
-                        // one line, and the fixed pill would squeeze the title
-                        // into letter-per-line wrapping — drop the pill under
-                        // the title instead.
-                        ViewThatFits(in: .horizontal) {
-                            HStack(spacing: 8) {
-                                titleLabel
-                                bestValueBadge
-                            }
-                            VStack(alignment: .leading, spacing: 4) {
-                                titleLabel
-                                bestValueBadge
-                            }
-                        }
-                    } else {
-                        titleLabel
-                    }
+                    titleLabel
                     if plan == .lifetime {
                         Text("One-time purchase")
                             .font(.caption)
@@ -49,7 +38,7 @@ struct PaywallPlanRow: View {
                     }
                 }
 
-                Spacer(minLength: 8)
+                Spacer(minLength: 10)
 
                 VStack(alignment: .trailing, spacing: 3) {
                     price
@@ -62,7 +51,7 @@ struct PaywallPlanRow: View {
                 }
             }
             .padding(.horizontal, 14)
-            .padding(.vertical, 13)
+            .padding(.vertical, verticalPadding)
             .background(
                 RoundedRectangle(cornerRadius: Theme.cornerRadius)
                     .fill(Theme.card)
@@ -72,6 +61,17 @@ struct PaywallPlanRow: View {
                     .stroke(isSelected ? Theme.accent : Theme.separator,
                             lineWidth: isSelected ? 2 : 1)
             )
+            // The pill rides the top border instead of taking a line of its
+            // own inside the row (release 1.1): beside the title it never
+            // fit together with the price, and under it the row grew to
+            // three lines. Lifted by a fixed 7 pt — enough to clear the
+            // title and the price below it in long languages ("BESTES
+            // ANGEBOT" spans both), not enough to touch the row above.
+            .overlay(alignment: .top) {
+                if plan == .yearly {
+                    bestValueBadge.offset(y: -7)
+                }
+            }
         }
         .buttonStyle(.plain)
     }
@@ -96,9 +96,12 @@ struct PaywallPlanRow: View {
             .font(.caption2.weight(.bold))
             .foregroundStyle(.white)
             .badgeFit()
-            .padding(.horizontal, 7)
-            .padding(.vertical, 3)
+            .padding(.horizontal, 8)
+            .padding(.vertical, 2)
             .background(Capsule().fill(Theme.accent))
+            // The pill hangs over the row by a fixed offset, so it stops
+            // growing where it would cover the title and the price.
+            .dynamicTypeSize(...DynamicTypeSize.xLarge)
     }
 
     @ViewBuilder private var price: some View {

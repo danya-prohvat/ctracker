@@ -2,31 +2,42 @@ import SwiftUI
 
 /// Paywall hero: app icon badge, headline and subline. With an onboarding
 /// `PaywallContext` the headline names the goal ("Reach 65 kg by March 10").
+/// When space runs out the icon badge steps aside (`PaywallMetrics.showsHero`)
+/// so the plans and the main button stay on the first screen.
 struct PaywallHeader: View {
     var context: PaywallContext? = nil
+    var metrics: PaywallMetrics = .airy
 
     @Environment(\.locale) private var locale
 
     var body: some View {
-        VStack(spacing: 12) {
-            Image(systemName: "chart.pie.fill")
-                .font(.largeTitle)
-                .foregroundStyle(
-                    LinearGradient(
-                        colors: [Theme.fabTop, Theme.fabBottom],
-                        startPoint: .top, endPoint: .bottom
+        VStack(spacing: 6) {
+            if metrics.showsHero {
+                Image(systemName: "chart.pie.fill")
+                    .resizable()
+                    .scaledToFit()
+                    .frame(width: metrics.heroSize * 0.46, height: metrics.heroSize * 0.46)
+                    .foregroundStyle(
+                        LinearGradient(
+                            colors: [Theme.fabTop, Theme.fabBottom],
+                            startPoint: .top, endPoint: .bottom
+                        )
                     )
-                )
-                .frame(width: 74, height: 74)
-                .background(Circle().fill(Theme.accentSoft))
+                    .frame(width: metrics.heroSize, height: metrics.heroSize)
+                    .background(Circle().fill(Theme.accentSoft))
+                    .padding(.bottom, 6)
+                    .accessibilityHidden(true)
+            }
             title
                 .font(.title2.weight(.bold))
                 .foregroundStyle(Theme.textPrimary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
             subtitle
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)
                 .multilineTextAlignment(.center)
+                .fixedSize(horizontal: false, vertical: true)
         }
     }
 

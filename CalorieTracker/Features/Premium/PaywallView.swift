@@ -37,20 +37,34 @@ struct PaywallView: View {
     }
 
     var body: some View {
-        ScrollView {
-            VStack(spacing: 28) {
-                PaywallHeader(context: context)
-                PaywallFeatureList(context: context)
-                planList
-                if let days = selectedTrialDays {
-                    PaywallTrialTimeline(trialDays: days)
+        // The first screen — headline, value list, plans, main button — is
+        // laid out in the airiest density that fits the visible height, so
+        // nothing above the button needs a scroll from an iPhone SE up. The
+        // trial timeline and the legal links follow below it.
+        GeometryReader { proxy in
+            ScrollView {
+                VStack(spacing: 16) {
+                    PaywallFirstScreenLayout(height: proxy.size.height - 8) {
+                        ViewThatFits(in: .vertical) {
+                            firstScreen(.airy)
+                            firstScreen(.snug)
+                            firstScreen(.compact)
+                            firstScreen(.dense)
+                            // Nothing fits (very large text): the page
+                            // scrolls anyway, so it may as well breathe.
+                            firstScreen(.compact)
+                        }
+                    }
+                    if let days = selectedTrialDays {
+                        PaywallTrialTimeline(trialDays: days)
+                    }
+                    legalLinks
                 }
-                footer
+                .padding(.horizontal, 20)
+                .padding(.bottom, 20)
+                .contentColumn()
             }
-            .padding(.horizontal, 20)
-            .padding(.top, 56)
-            .padding(.bottom, 24)
-            .contentColumn()
+            .paywallDebugScrollAnchor()
         }
         .background(AppBackground())
         // Presented as a sheet from several places — the grabber lives here
@@ -73,6 +87,7 @@ struct PaywallView: View {
                 .presentationDragIndicator(.visible)
         }
         .purchaseFlowAlert($alert)
+        .paywallDebugHooks(isCover: showsCloseButton, selected: $selected)
         // Premium that lands later — an approved Ask to Buy, a transfer that
         // completes after "Nothing to restore" — closes the paywall too.
         .onChange(of: currentSettings.isPremium) { _, premium in
@@ -83,13 +98,27 @@ struct PaywallView: View {
 
     // MARK: - Sections
 
-    private var planList: some View {
-        VStack(spacing: 10) {
+    private func firstScreen(_ metrics: PaywallMetrics) -> some View {
+        VStack(spacing: metrics.sectionSpacing) {
+            PaywallHeader(context: shownContext, metrics: metrics)
+            PaywallFeatureList(context: shownContext, metrics: metrics)
+            planList(metrics)
+            ctaButton(height: metrics.ctaHeight)
+        }
+        .padding(.top, metrics.topPadding(isCover: showsCloseButton))
+        // Always its own height: the fallback page must overflow and scroll,
+        // not squeeze its texts into the height on offer.
+        .fixedSize(horizontal: false, vertical: true)
+    }
+
+    private func planList(_ metrics: PaywallMetrics) -> some View {
+        VStack(spacing: metrics.planSpacing) {
             ForEach(PaywallPlan.allCases) { plan in
                 PaywallPlanRow(plan: plan,
                                quote: quotes?[plan],
                                isLoadingQuotes: quotes == nil,
-                               isSelected: selected == plan) {
+                               isSelected: selected == plan,
+                               verticalPadding: metrics.planRowPadding) {
                     selected = plan
                 }
             }

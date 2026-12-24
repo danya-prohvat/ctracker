@@ -105,10 +105,12 @@ struct SettingsPremiumCard: View {
                     upgradeTitle
                         .font(.headline)
                         .foregroundStyle(Theme.textPrimary)
-                    // iCloud sync (2026-07-28) and the scanner (no limits,
-                    // no ads since 2026-12-20) are free for everyone — the
-                    // upsell sells nutrients and history only.
-                    Text("All nutrients & full history")
+                    // The three biggest Premium benefits (release 1.1);
+                    // unlimited saved meals are left to the paywall to keep
+                    // the line short. The scanner, the food database, Apple
+                    // Health, weight tracking and iCloud sync are free for
+                    // everyone and are never sold here.
+                    Text("All nutrients, trends & full history")
                         .font(.footnote)
                         .foregroundStyle(Theme.textSecondary)
                         .multilineTextAlignment(.leading)
