@@ -33,8 +33,11 @@ struct RootView: View {
 
     var body: some View {
         // A language that arrived through iCloud becomes this device's own
-        // before any child renders (see `AppLanguage.adoptSynced`).
-        let language = AppLanguage.adoptSynced(settingsList.first?.languageCode)
+        // before any child renders (see `AppLanguage.adoptSynced`). No row
+        // yet = no choice to adopt; with several rows after a merge, the one
+        // that will be kept decides.
+        let language = UserSettings.preferred(among: settingsList)
+            .flatMap { AppLanguage.adoptSynced($0.languageCode) }
         ZStack(alignment: .bottom) {
             AppBackground()
 

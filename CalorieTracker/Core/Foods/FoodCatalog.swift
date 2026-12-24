@@ -45,8 +45,6 @@ enum FoodCatalog {
     /// user can switch the app language without restarting (`AppLanguage`).
     /// One of the app's localizations: "en", "uk", "pt-BR", "zh-Hans", …
     static var languageCode: String {
-        AppLanguage.effectiveOverride(for: AppLanguage.pickedCode)
-            ?? Bundle.main.preferredLocalizations.first
-            ?? "en"
+        AppLanguage.servedCode
     }
 }

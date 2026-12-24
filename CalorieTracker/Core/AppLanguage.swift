@@ -133,12 +133,15 @@ enum AppLanguage {
     /// from the GLOBAL preferences domain — unlike `Locale.current`, this is
     /// not masked by the app's own `AppleLanguages` override and not frozen
     /// at process launch. `Bundle.preferredLocalizations` handles fallback
-    /// matching ("en-UA" → "en").
+    /// matching ("en-UA" → "en"). On iOS 26 the direct read of the global
+    /// domain comes back empty for the app, and System then did nothing until
+    /// a restart; the any-application search list still answers (fix
+    /// 2026-12-24). It is only asked while the app has no key of its own.
     private static var systemLanguageCode: String? {
-        guard let global = CFPreferencesCopyValue("AppleLanguages" as CFString,
-                                                  kCFPreferencesAnyApplication,
-                                                  kCFPreferencesCurrentUser,
-                                                  kCFPreferencesAnyHost) as? [String],
+        let key = "AppleLanguages" as CFString
+        let direct = CFPreferencesCopyValue(key, kCFPreferencesAnyApplication,
+                                            kCFPreferencesCurrentUser, kCFPreferencesAnyHost)
+        guard let global = (direct ?? CFPreferencesCopyAppValue(key, kCFPreferencesAnyApplication)) as? [String],
               !global.isEmpty else { return nil }
         return Bundle.preferredLocalizations(from: Bundle.main.localizations,
                                              forPreferences: global).first

@@ -23,7 +23,7 @@ extension UserSettings {
     /// `mergePriority`) and deletes the rest, so they converge.
     static func current(in context: ModelContext) -> UserSettings {
         let all = (try? context.fetch(FetchDescriptor<UserSettings>())) ?? []
-        if let winner = all.min(by: mergePriority) {
+        if let winner = preferred(among: all) {
             if all.count > 1 {
                 for extra in all where extra !== winner { context.delete(extra) }
                 try? context.save()
@@ -41,6 +41,13 @@ extension UserSettings {
     /// in g/ml. Also the reset target for "Delete all data".
     static var defaultUnitSystem: UnitSystem {
         Locale.current.measurementSystem == .us ? .us : .metric
+    }
+
+    /// The row `current(in:)` keeps when an iCloud merge left several — for a
+    /// view that holds the `@Query` list and must not follow a row that is
+    /// about to be deleted (a second device's fresh defaults).
+    static func preferred(among all: [UserSettings]) -> UserSettings? {
+        all.min(by: mergePriority)
     }
 
     /// Deterministic post-merge winner: prefer the instance with real

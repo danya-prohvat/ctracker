@@ -20,6 +20,12 @@ extension AppLanguage {
     /// content on it, so strings baked before the switch are baked again.
     @MainActor private(set) static var adoptions = 0
 
+    /// The language everything outside the SwiftUI environment is served in
+    /// right now — one of the app's localizations ("en", "uk", "pt-BR", …).
+    static var servedCode: String {
+        effectiveOverride(for: pickedCode) ?? Bundle.main.preferredLocalizations.first ?? "en"
+    }
+
     /// The key as stored for this app alone — not the launch-argument domain
     /// and not the device-wide language list.
     static var storedLanguages: [String]? {
@@ -38,24 +44,43 @@ extension AppLanguage {
         }
     }
 
-    /// Makes an explicit synced choice this device's own, and returns it for
+    /// Makes the synced choice this device's own, and returns it for
     /// `appLanguage(_:)`. Called from `RootView.body` on purpose: the key is
     /// written before any child view renders, so a string baked in the same
     /// pass in which the environment language changes already reads the new
     /// language — at launch and when an iCloud import lands mid-session.
+    /// Call it only with the code of an existing settings row: "no row yet"
+    /// is not a choice.
     ///
-    /// Only an explicit code is adopted. System (`nil`) is also what a fresh
-    /// or not yet synced settings row says, and the key on the device may be
-    /// a per-app language from iOS Settings, which must not be wiped — so a
-    /// device keeps its key until System is picked on it. A code this build
-    /// has no translation for (picked in a newer version elsewhere) is not
-    /// written either: the process could not start in it.
+    /// - An explicit code replaces whatever the device holds, a per-app
+    ///   language from iOS Settings included. A code this build has no
+    ///   translation for (picked in a newer version elsewhere) is not
+    ///   written: the process could not start in it.
+    /// - System (`nil`) removes the key only when this app wrote it (the
+    ///   picker here, or an earlier adoption): the language was returned to
+    ///   System on another device. A per-app language from iOS Settings is
+    ///   iOS's own and stays.
+    /// - A run pinned by the `-AppleLanguages` launch argument writes nothing.
     @MainActor static func adoptSynced(_ code: String?) -> String? {
-        guard let code, storedLanguages != [code],
-              Bundle.main.localizations.contains(code) else { return code }
-        let before = pickedCode
-        store(code)
-        if pickedCode != before { adoptions += 1 }
+        let arguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        guard arguments[deviceKey] == nil else { return code }
+        let before = servedCode
+        if let code {
+            guard storedLanguages != [code], Bundle.main.localizations.contains(code) else { return code }
+            store(code)
+        } else {
+            guard writtenByApp else { return nil }
+            store(nil)
+        }
+        if servedCode != before { adoptions += 1 }
         return code
+    }
+
+    /// The picker and `adoptSynced` store exactly one bare code (`["uk"]`);
+    /// iOS stores a region-qualified list for a per-app language
+    /// (`["ar-UA", "en-UA"]`).
+    private static var writtenByApp: Bool {
+        guard let stored = storedLanguages, stored.count == 1 else { return false }
+        return Bundle.main.localizations.contains(stored[0])
     }
 }
