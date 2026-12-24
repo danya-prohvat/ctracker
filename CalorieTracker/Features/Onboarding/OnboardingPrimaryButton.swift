@@ -11,15 +11,21 @@ struct OnboardingPrimaryButton: View {
         Button(action: action) {
             Text(title)
                 .font(.headline)
-                .foregroundStyle(.white)
+                .foregroundStyle(.white.opacity(isEnabled ? 1 : 0.7))
                 .ctaFit(minimumScale: 0.85, lines: 2)
                 .frame(maxWidth: .infinity)
                 .padding(.vertical, 16)
-                .background(RoundedRectangle(cornerRadius: 14).fill(Theme.accent))
+                .background {
+                    // Disabled fades the fill over an opaque base, not the
+                    // whole button: the footer floats over the step, and a
+                    // see-through button showed the text scrolling under it.
+                    let shape = RoundedRectangle(cornerRadius: 14)
+                    shape.fill(Theme.background)
+                    shape.fill(Theme.accent.opacity(isEnabled ? 1 : 0.45))
+                }
         }
         .buttonStyle(.pressableCard)
         .disabled(!isEnabled)
-        .opacity(isEnabled ? 1 : 0.45)
         .animation(.easeInOut(duration: 0.15), value: isEnabled)
     }
 }

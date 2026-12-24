@@ -114,7 +114,12 @@ extension AddFoodSheet {
 
     private var actionCards: some View {
         AddFoodActionCards(
-            onNewProduct: { addSheet = AddSheet(kind: .newProduct(NewProductRoute())) },
+            onNewProduct: {
+                // The form starts with what was searched for: "No foods match
+                // quinoa" → New product → the name is already "quinoa".
+                let typed = search.trimmingCharacters(in: .whitespaces)
+                addSheet = AddSheet(kind: .newProduct(NewProductRoute(name: typed.isEmpty ? nil : typed)))
+            },
             onScan: startScan
         )
     }

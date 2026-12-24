@@ -5,9 +5,11 @@ import SwiftUI
 /// The arc springs in from zero on first appearance (Fitness-style fill-in);
 /// `fillDelay` postpones that first fill so it can start after a surrounding
 /// transition finishes (the calendar grid slide) instead of during it.
-/// Deliberately NOT mirrored under RTL: the fill stays clockwise everywhere,
-/// matching Apple's Fitness/Activity rings (`rotationEffect` doesn't flip,
-/// which is exactly the behavior we want — don't "fix" for layoutDirection).
+/// Deliberately NOT mirrored under RTL: the fill starts at 12 o'clock and
+/// runs clockwise everywhere, like Apple's Fitness/Activity rings. The ring
+/// pins its own layout direction for that: under RTL the −90° turn was
+/// applied the other way and the arc started at 6 o'clock (seen in Arabic,
+/// iOS 26, 2026-12-24) — same pin as `MacroSplitRing`, don't remove it.
 struct ProgressRing: View {
     var progress: Double
     var lineWidth: CGFloat
@@ -32,6 +34,7 @@ struct ProgressRing: View {
                 .rotationEffect(.degrees(-90))
         }
         .padding(lineWidth / 2)
+        .environment(\.layoutDirection, .leftToRight)
         .animation(.snappy(duration: 0.5), value: shown)
         .task {
             if fillDelay > 0 {

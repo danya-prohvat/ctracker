@@ -22,6 +22,14 @@ enum NutrientAccessPolicy {
         keyNutrientIDs.first { !PremiumGate.freeNutrientIDs.contains($0) }
     }
 
+    /// Key nutrients only Premium tracks — the ones a paywall may promise.
+    /// The staples and the free key nutrient are left out: selling "Track
+    /// Iron" right after the plan marked Iron "Free" is a false promise.
+    static func premiumKeyNutrientIDs(keyNutrientIDs: [String]) -> [String] {
+        let freeKey = freeKeyNutrientID(keyNutrientIDs: keyNutrientIDs)
+        return keyNutrientIDs.filter { !PremiumGate.freeNutrientIDs.contains($0) && $0 != freeKey }
+    }
+
     /// Nutrients a free user may enable: staples + the free key nutrient.
     static func freeSet(settings: UserSettings) -> Set<String> {
         var set = PremiumGate.freeNutrientIDs

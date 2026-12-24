@@ -7,6 +7,7 @@ import Foundation
 ///     -onboardingStep target -onboardingGoal lose -onboardingWeightKg 83
 ///     -onboardingHeightCm 178 -onboardingImperial 1 -onboardingAge 30
 ///     -onboardingTargetKg 75      (a target as if saved in the profile)
+///     -onboardingFocuses energy,sleep   (focuses as if picked on the step)
 ///
 /// `-onboardingStep` takes an `OnboardingStep` case name and switches the
 /// rest on; the flow must be showing anyway (fresh install or
@@ -20,6 +21,7 @@ struct OnboardingDebugLaunch {
     var imperial: Bool?
     var age: Int?
     var targetKg: Double?
+    var focuses: [NutrientFocus]?
 
     static var current: OnboardingDebugLaunch? {
         let defaults = UserDefaults.standard
@@ -36,7 +38,9 @@ struct OnboardingDebugLaunch {
             heightCm: number("onboardingHeightCm"),
             imperial: defaults.string(forKey: "onboardingImperial").map { $0 == "1" },
             age: number("onboardingAge").map { Int($0) },
-            targetKg: number("onboardingTargetKg")
+            targetKg: number("onboardingTargetKg"),
+            focuses: defaults.string(forKey: "onboardingFocuses")?
+                .split(separator: ",").compactMap { NutrientFocus(rawValue: String($0)) }
         )
     }
 }

@@ -23,7 +23,7 @@ struct PaywallContext: Equatable {
             goal: .lose,
             goalDate: Calendar.current.date(byAdding: .day, value: 84, to: Date()),
             targetWeightText: "65 kg",
-            keyNutrientIDs: ["iron", "vitaminB12", "magnesium"]
+            keyNutrientIDs: ["vitaminB12", "magnesium", "potassium"]
         )
     }
     #endif

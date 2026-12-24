@@ -25,6 +25,7 @@ struct WeightLogField: View {
                     .keyboardType(.decimalPad)
                     .numericInputLimit($text, maxDigits: Self.maxDigits)
                     .focused(focused)
+                    .selectsNumberOnFocus()
                     .font(.stat(.largeTitle))
                     .foregroundStyle(Theme.textPrimary)
                     .multilineTextAlignment(.center)

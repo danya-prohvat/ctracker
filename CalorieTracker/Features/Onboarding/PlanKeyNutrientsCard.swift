@@ -47,10 +47,20 @@ struct PlanKeyNutrientsCard: View {
     @ViewBuilder
     private func row(_ def: NutrientDef) -> some View {
         let unlocked = isPremium || isFree(def.id)
-        Button {
-            if !unlocked { onLockedTap() }
-        } label: {
-            HStack(spacing: 12) {
+        if unlocked {
+            // Not a disabled button: that dimmed the one row the free plan
+            // really has, next to vivid locked ones.
+            rowLabel(def, unlocked: true)
+                .accessibilityElement(children: .combine)
+        } else {
+            Button(action: onLockedTap) { rowLabel(def, unlocked: false) }
+                .buttonStyle(.plain)
+                .accessibilityValue(Text("Locked, available with Premium"))
+        }
+    }
+
+    private func rowLabel(_ def: NutrientDef, unlocked: Bool) -> some View {
+        HStack(spacing: 12) {
                 NutrientGlyphCircle(def: def, locked: !unlocked)
                 HStack(spacing: 6) {
                     Text(def.nameKey)
@@ -78,12 +88,8 @@ struct PlanKeyNutrientsCard: View {
                         .foregroundStyle(Theme.textTertiary)
                 }
             }
-            .settingsIconRowPadding()
-            .contentShape(Rectangle())
-        }
-        .buttonStyle(.plain)
-        .disabled(unlocked)
-        .accessibilityValue(unlocked ? Text(verbatim: "") : Text("Locked, available with Premium"))
+        .settingsIconRowPadding()
+        .contentShape(Rectangle())
     }
 
     private func goalText(_ def: NutrientDef) -> Text {

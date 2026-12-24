@@ -6,6 +6,8 @@ import SwiftData
 struct NewProductRoute {
     var prefill: LoggableFood? = nil
     var barcode: String? = nil
+    /// What the user had typed into the search — the new product's name.
+    var name: String? = nil
 }
 
 /// A modal step of the add-food flow. The list is a page (spec §5); quantity and
@@ -34,6 +36,7 @@ struct NewProductLogSheet: View {
             NewProductForm(mode: .logging,
                            prefill: route.prefill,
                            prefillBarcode: route.barcode,
+                           prefillName: route.name,
                            dayKey: dayKey,
                            onContinue: { food in
                                Self.logOnce(food, dayKey: dayKey, in: context)

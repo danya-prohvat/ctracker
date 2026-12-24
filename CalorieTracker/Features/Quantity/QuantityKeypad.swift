@@ -10,6 +10,8 @@ enum QuantityKey: Hashable {
 /// Prototype-style 3-column glass keypad that replaces the system keyboard.
 /// The bottom row is separator · 0 · backspace — one decimal place allowed
 /// (user decision 2026-07-16, replaces the whole-numbers-only rule).
+/// The pad is never mirrored: like the system number pad, it reads 1 2 3
+/// in Arabic and Hebrew too (it showed 3 2 1 until 2026-12-24).
 struct QuantityKeypad: View {
     let onKey: (QuantityKey) -> Void
 
@@ -31,6 +33,7 @@ struct QuantityKeypad: View {
                 keyButton(.backspace)
             }
         }
+        .environment(\.layoutDirection, .leftToRight)
         .sensoryFeedback(.impact(flexibility: .soft), trigger: tapCount)
     }
 

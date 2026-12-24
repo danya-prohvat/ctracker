@@ -22,6 +22,10 @@ struct QuantityEditor: View {
     let onCommit: (Double) -> Void   // receives canonical quantity (g / ml)
 
     @State private var text: String
+    /// The amount on screen is a suggestion (prefill or a quick chip) until
+    /// a key edits it: the first digit replaces it, calculator-style.
+    /// Typing 200 over a suggested "182" used to give "1822".
+    @State private var isSuggestion = true
     // Untouched-keypad detection (see commit()): exact amount + its prefill string.
     private let initialCanonical: Double
     private let initialText: String
@@ -62,7 +66,12 @@ struct QuantityEditor: View {
     }
 
     /// Quantity in canonical units (g / ml).
-    private var canonical: Double { (Format.parse(text) ?? 0) * unit.toCanonical }
+    /// An untouched prefill is the exact initial amount: re-parsing its
+    /// 1-decimal text drifts it (100 g → "3.5 oz" → 99.2 g), and the card
+    /// showed 396.9 kcal for what was then logged as 400.
+    private var canonical: Double {
+        text == initialText ? initialCanonical : (Format.parse(text) ?? 0) * unit.toCanonical
+    }
 
     var body: some View {
         ScrollView {
@@ -94,6 +103,7 @@ struct QuantityEditor: View {
                 // there. The header and live card stay at content width.
                 QuantityQuickChips(unit: unit) { picked in
                     text = picked
+                    isSuggestion = true
                 }
                 .contentColumn(400)
                 .padding(.top, 16)
@@ -119,12 +129,10 @@ struct QuantityEditor: View {
 
     // MARK: - Commit
 
-    /// Writes the canonical quantity, with a success haptic on confirm. An
-    /// untouched keypad commits the exact initial amount — re-parsing the
-    /// 1-decimal prefill drifts it (100 g → "3.5 oz" → 99.2 g).
+    /// Writes the canonical quantity, with a success haptic on confirm.
     private func commit() {
         Haptics.success()
-        onCommit(text == initialText ? initialCanonical : canonical)
+        onCommit(canonical)
     }
 
     // MARK: - Editing model (prototype key handling)
@@ -139,7 +147,9 @@ struct QuantityEditor: View {
         case .separator:
             if !s.contains(separator) { s += separator }
         case .digit(let digit):
-            if let sepRange = s.range(of: separator) {
+            if isSuggestion {
+                s = "\(digit)"
+            } else if let sepRange = s.range(of: separator) {
                 // One decimal place only (user decision 2026-07-16).
                 if s[sepRange.upperBound...].isEmpty { s += "\(digit)" }
             } else if s == "0" {
@@ -149,6 +159,7 @@ struct QuantityEditor: View {
             }
         }
         text = s
+        isSuggestion = false
     }
 
     /// Same global sanity cap as `numericInputLimit`: 4 integer digits

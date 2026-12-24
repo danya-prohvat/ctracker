@@ -14,6 +14,7 @@ struct NewProductForm: View {
     let mode: ProductFormMode
     var prefill: LoggableFood? = nil          // e.g. from a barcode scan result
     var prefillBarcode: String? = nil         // barcode to attach (scan flow)
+    var prefillName: String? = nil            // the search text the form was opened from
     var dayKey: String? = nil                 // logging target day; nil = today
     var onContinue: (LoggableFood) -> Void = { _ in }
     /// Logging mode only: called after Save instead of dismissing, when the
@@ -110,6 +111,8 @@ struct NewProductForm: View {
             barcode = product.barcode
         } else if let prefill {
             fields.load(prefill: prefill)
+        } else if let prefillName {
+            fields.name = prefillName
         }
         if let prefillBarcode { barcode = prefillBarcode }
         loadedFields = fields

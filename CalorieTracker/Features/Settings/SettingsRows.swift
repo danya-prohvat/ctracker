@@ -95,8 +95,9 @@ struct SettingsRowLabel: View {
                     subtitle
                         .font(.caption)
                         .foregroundStyle(Theme.textTertiary)
-                        .lineLimit(1)
+                        .lineLimit(2)
                         .minimumScaleFactor(0.85)
+                        .fixedSize(horizontal: false, vertical: true)
                 }
             }
             Spacer(minLength: 12)

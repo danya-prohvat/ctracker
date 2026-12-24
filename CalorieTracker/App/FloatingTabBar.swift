@@ -49,8 +49,10 @@ struct FloatingTabBar: View {
     }
 }
 
-private extension View {
+extension View {
     /// Liquid Glass capsule on iOS 26+, `.ultraThinMaterial` fallback below.
+    /// The look of what floats over content: the tab bar and the text
+    /// button under the onboarding plan's CTA.
     @ViewBuilder
     func glassCapsuleBackground() -> some View {
         if #available(iOS 26.0, *) {

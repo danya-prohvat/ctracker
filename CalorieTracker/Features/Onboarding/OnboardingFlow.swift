@@ -101,6 +101,7 @@ struct OnboardingFlow: View {
             _heightCm = State(initialValue: debug.heightCm ?? settings.profileHeightCm ?? 170)
             _weightKg = State(initialValue: debug.weightKg ?? weight)
             _useImperial = State(initialValue: debug.imperial ?? (settings.unitSystem == .us))
+            if let picked = debug.focuses { _focuses = State(initialValue: picked) }
             if let target = debug.targetKg {
                 _targetWeightKg = State(initialValue: target)
                 _targetInitialized = State(initialValue: true)

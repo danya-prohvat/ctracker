@@ -101,9 +101,18 @@ extension OnboardingFlow {
                 finishPlan()
             }
             if !isPremiumUser {
-                Button("Continue with free plan") { finishPlan() }
-                    .font(.subheadline.weight(.medium))
-                    .foregroundStyle(Theme.textSecondary)
+                // A pill of its own, like the tab bar: the footer floats over
+                // the plan, and bare text printed straight over the card below.
+                Button { finishPlan() } label: {
+                    Text("Continue with free plan")
+                        .font(.subheadline.weight(.medium))
+                        .foregroundStyle(Theme.textSecondary)
+                        .ctaFit()
+                        .padding(.horizontal, 18)
+                        .padding(.vertical, 9)
+                        .glassCapsuleBackground()
+                }
+                .buttonStyle(.pressableCard)
             }
         }
     }
