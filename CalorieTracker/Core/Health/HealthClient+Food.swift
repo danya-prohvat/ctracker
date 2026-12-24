@@ -10,11 +10,22 @@ extension HealthClient {
     static func saveFood(_ snapshots: [HealthFoodSnapshot]) async {
         let allowed = writableDietaryTypes
         guard !snapshots.isEmpty, allowed.contains(energyType) else { return }
-        let samples = snapshots.flatMap {
+        await save(snapshots.map {
             $0.samples(version: HealthSyncPrefs.nextVersion(), allowed: allowed)
-        }
-        await save(samples)
-        log.info("Food saved: \(snapshots.count) entries, \(samples.count) samples")
+        })
+        log.info("Food saved: \(snapshots.count) entries")
+    }
+
+    /// The reconcile pass: only the types that are missing or wrong.
+    static func repairFood(_ repairs: [HealthFoodRepair]) async {
+        guard !repairs.isEmpty else { return }
+        await save(repairs.map { repair in
+            repair.snapshot.samples(
+                version: HealthSyncPrefs.nextVersion(),
+                allowed: Set(repair.types.map { HKQuantityType($0) })
+            )
+        })
+        log.info("Food repaired: \(repairs.count) entries")
     }
 
     /// An entry whose quantity changed: the samples are replaced through the
@@ -27,7 +38,7 @@ extension HealthClient {
         let stale = allowed.subtracting(samples.map(\.quantityType))
         let entryID = snapshot.entryID
         await deleteOwn(Array(stale)) { HealthFoodSnapshot.predicate(entryID: entryID) }
-        await save(samples)
+        await save([samples])
         log.info("Food replaced: \(samples.count) samples")
     }
 

@@ -15,7 +15,10 @@ struct HealthActivityCard: View {
     init(settings: UserSettings, syncOn: Bool, dayKey: String) {
         self.settings = settings
         self.syncOn = syncOn
-        _records = Query(filter: #Predicate<DayActivity> { $0.dayKey == dayKey })
+        // Newest first: among twins of one day (two devices) the newest wins,
+        // the same record `ActivityStore` hands to the budget.
+        _records = Query(filter: #Predicate<DayActivity> { $0.dayKey == dayKey },
+                         sort: \.updatedAt, order: .reverse)
     }
 
     var body: some View {
@@ -45,7 +48,7 @@ struct HealthActivityCard: View {
         .glassCard(cornerRadius: Theme.cornerRadius)
     }
 
-    private var activeKcal: Double { records.map(\.activeKcal).max() ?? 0 }
+    private var activeKcal: Double { records.first?.activeKcal ?? 0 }
 
     /// The budget counts whatever activity is stored for the day — also
     /// activity another device read and iCloud brought here. So the switch

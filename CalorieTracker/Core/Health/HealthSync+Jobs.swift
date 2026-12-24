@@ -33,7 +33,8 @@ extension HealthSync {
 
     // MARK: - Health → weight
 
-    /// Weigh-ins other sources added since the last import, one per day.
+    /// Weigh-ins other sources added since the last import, one per day. A
+    /// day the person weighed in by hand is left alone (`HealthImportRule`).
     static func importWeight() async {
         guard isOn, let context else { return }
         guard let result = await HealthClient.newWeightReadings(since: HealthSyncPrefs.weightAnchor)
@@ -50,12 +51,14 @@ extension HealthSync {
     }
 
     private static func apply(_ reading: HealthWeightReading, in context: ModelContext) {
-        if let existing = WeightStore.entry(on: reading.dayKey, in: context) {
-            // Already imported — or the app holds something newer for that
-            // day (a later manual weigh-in always wins over an older reading).
-            guard existing.healthSampleID != reading.sampleID,
-                  reading.date > existing.loggedAt else { return }
-        }
+        let dayKey = reading.dayKey
+        let descriptor = FetchDescriptor<WeightEntry>(predicate: #Predicate { $0.dayKey == dayKey })
+        // Unknown is not empty: a failed fetch must not overwrite the day.
+        guard let stored = try? context.fetch(descriptor) else { return }
+        guard HealthImportRule.takesWeight(
+            sampleID: reading.sampleID, date: reading.date,
+            stored: stored.map { .init(healthSampleID: $0.healthSampleID, loggedAt: $0.loggedAt) }
+        ) else { return }
         WeightStore.log(kg: reading.kg, dayKey: reading.dayKey, date: reading.date,
                         healthSampleID: reading.sampleID, in: context)
     }
@@ -64,6 +67,7 @@ extension HealthSync {
 
     /// Stores what Health holds for the recent days. A day Health returns
     /// nothing for is left as it is: "no data" may just mean "may not read".
+    /// A lower reading is ignored — another device may have seen more.
     static func refreshActivity() async {
         guard isOn, let context else { return }
         guard let byDay = await HealthClient.activeEnergy(lastDays: recentDays) else { return }
@@ -71,7 +75,10 @@ extension HealthSync {
         let before = ActivityStore.activeKcal(on: todayKey, in: context)
         // `ActivityStore` is the only place activity lives: Today, the
         // calendar and the reminders all read the budget from it.
-        for (dayKey, kcal) in byDay {
+        for (dayKey, kcal) in byDay
+        where HealthImportRule.takesActivity(
+            kcal: kcal, stored: ActivityStore.activeKcal(on: dayKey, in: context)
+        ) {
             ActivityStore.set(activeKcal: kcal, dayKey: dayKey, in: context)
         }
         // The evening reminder is planned against today's budget (goal +
@@ -80,6 +87,6 @@ extension HealthSync {
         if ActivityStore.activeKcal(on: todayKey, in: context) != before {
             MealReminderScheduler.reschedule(in: context)
         }
-        HealthClient.log.info("Activity stored for \(byDay.count) days")
+        HealthClient.log.info("Activity read for \(byDay.count) days")
     }
 }

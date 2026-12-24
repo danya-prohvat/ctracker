@@ -32,7 +32,7 @@ extension HealthClient {
                 ]
             )
         }
-        await save(samples)
+        await save(samples.map { [$0] })
         log.info("Weight saved: \(samples.count)")
     }
 

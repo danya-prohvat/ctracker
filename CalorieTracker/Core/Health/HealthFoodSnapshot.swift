@@ -52,14 +52,21 @@ struct HealthFoodSnapshot: Sendable {
     }
 
     /// The entry's samples for the types the user allowed. Energy is always
-    /// there, even at 0 kcal: it is the sample the reconcile pass looks for
-    /// to tell whether an entry has reached Health.
+    /// there, even at 0 kcal: every entry leaves at least one sample.
     func samples(version: Int64, allowed: Set<HKQuantityType>) -> [HKQuantitySample] {
         let energy = sample(HealthNutrientMap.energy, value: kcal, unit: .kilocalorie(), version: version)
         let rest = amounts.map {
             sample($0.type, value: $0.value, unit: $0.unit.healthUnit, version: version)
         }
         return ([energy] + rest).filter { allowed.contains($0.quantityType) }
+    }
+
+    /// What `samples` would hold, as plain amounts in the units of
+    /// `HealthNutrientMap.unit(of:)` — the app side of a reconcile pass.
+    func values(allowed: Set<HKQuantityType>) -> [HKQuantityTypeIdentifier: Double] {
+        var values = [HealthNutrientMap.energy: kcal]
+        for amount in amounts { values[amount.type] = amount.value }
+        return values.filter { allowed.contains(HKQuantityType($0.key)) }
     }
 
     private func sample(_ type: HKQuantityTypeIdentifier, value: Double, unit: HKUnit,
@@ -79,6 +86,12 @@ struct HealthFoodSnapshot: Sendable {
             ]
         )
     }
+}
+
+/// An entry with the types the reconcile pass found missing or wrong.
+struct HealthFoodRepair: Sendable {
+    let snapshot: HealthFoodSnapshot
+    let types: Set<HKQuantityTypeIdentifier>
 }
 
 /// A manual weigh-in headed for Apple Health.

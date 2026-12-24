@@ -6,12 +6,6 @@ import os
 /// main actor; failures are logged and swallowed — Health sync is a mirror,
 /// it must never get in the way of logging food. Food lives in
 /// `HealthClient+Food`, weight and activity in `HealthClient+Body`.
-/// One of the app's own samples as Health holds it (`HealthClient.written`).
-struct HealthWritten: Sendable {
-    let value: Double
-    let isFromThisInstall: Bool
-}
-
 enum HealthClient {
     static let store = HKHealthStore()
     static let log = Logger(subsystem: "com.prxfitness.calorietracker", category: "health")
@@ -64,29 +58,34 @@ enum HealthClient {
 
     // MARK: - Shared plumbing
 
-    /// What this app already holds in Health for one type between two dates,
-    /// by the id of the entry each sample was written for — the Health side
-    /// of a reconcile pass. An app can always read back its own samples, so
-    /// this needs no read permission. Nil = the query failed; the caller
-    /// must then change nothing.
-    static func written(_ type: HKQuantityType, unit: HKUnit,
-                        from start: Date, to end: Date) async -> [UUID: HealthWritten]? {
+    /// What this app already holds in Health for the given types between two
+    /// dates: by the id of the entry each sample was written for, then by
+    /// type, in the unit the app writes that type in — the Health side of a
+    /// reconcile pass, read with one query. An app can always read back its
+    /// own samples, so this needs no read permission. Nil = the query failed;
+    /// the caller must then change nothing.
+    static func written(
+        _ types: [HKQuantityType], from start: Date, to end: Date
+    ) async -> [UUID: [HKQuantityTypeIdentifier: HealthWritten]]? {
         let predicate = NSCompoundPredicate(andPredicateWithSubpredicates: [
             HKQuery.predicateForSamples(withStart: start, end: end, options: []),
             HKQuery.predicateForObjects(from: .default()),
         ])
         let query = HKSampleQueryDescriptor(
-            predicates: [.quantitySample(type: type, predicate: predicate)],
+            predicates: types.map { .quantitySample(type: $0, predicate: predicate) },
             sortDescriptors: []
         )
+        let installID = HealthSyncPrefs.installID
         do {
-            var result: [UUID: HealthWritten] = [:]
+            var result: [UUID: [HKQuantityTypeIdentifier: HealthWritten]] = [:]
             for sample in try await query.result(for: store) {
+                let type = HKQuantityTypeIdentifier(rawValue: sample.quantityType.identifier)
                 guard let raw = sample.metadata?[HKMetadataKeyExternalUUID] as? String,
-                      let id = UUID(uuidString: raw) else { continue }
-                result[id] = HealthWritten(
+                      let id = UUID(uuidString: raw),
+                      let unit = HealthNutrientMap.unit(of: type) else { continue }
+                result[id, default: [:]][type] = HealthWritten(
                     value: sample.quantity.doubleValue(for: unit),
-                    isFromThisInstall: sample.metadata?[writerKey] as? String == HealthSyncPrefs.installID
+                    isFromThisInstall: sample.metadata?[writerKey] as? String == installID
                 )
             }
             return result
@@ -96,19 +95,16 @@ enum HealthClient {
         }
     }
 
-    /// HealthKit takes arrays of any size, but smaller transactions keep a
-    /// 30-day backfill from holding the database in one long write.
-    static func save(_ objects: [HKObject]) async {
-        guard !objects.isEmpty else { return }
-        var start = 0
-        while start < objects.count {
-            let chunk = Array(objects[start..<min(start + 400, objects.count)])
+    /// Saves in transactions of about 400 objects — HealthKit takes any size,
+    /// but a 30-day backfill would hold the database in one long write. A
+    /// group (one entry's samples) always goes in a single transaction.
+    static func save(_ groups: [[HKObject]]) async {
+        for chunk in HealthMirror.chunks(of: groups, limit: 400) {
             do {
                 try await store.save(chunk)
             } catch {
                 log.error("Save failed: \(error.localizedDescription, privacy: .public)")
             }
-            start += 400
         }
     }
 
@@ -127,6 +123,24 @@ enum HealthClient {
                     }
                 }
             }
+        }
+    }
+
+    /// The reconcile pass's delete: samples of the given entries, only those
+    /// this install wrote — checked again here, because another device's
+    /// sample may have arrived since the pass read them.
+    static func removeOwn(_ entryIDs: [HKQuantityTypeIdentifier: [UUID]]) async {
+        let installID = HealthSyncPrefs.installID
+        for (type, ids) in entryIDs where !ids.isEmpty {
+            await deleteOwn([HKQuantityType(type)]) {
+                NSCompoundPredicate(andPredicateWithSubpredicates: [
+                    HKQuery.predicateForObjects(
+                        withMetadataKey: HKMetadataKeyExternalUUID, allowedValues: ids.map(\.uuidString)
+                    ),
+                    HKQuery.predicateForObjects(withMetadataKey: writerKey, allowedValues: [installID]),
+                ])
+            }
+            log.info("Removed \(ids.count) of \(type.rawValue, privacy: .public)")
         }
     }
 }
