@@ -236,8 +236,8 @@
 173435	3	dairy	Goat cheese	chevre	g	1 oz	Cheese, goat, soft type
 171290	3	dairy	Processed cheese	american cheese;cheese slices;melted cheese	g	1 slice (3/4 oz)	Cheese, pasteurized process, American, without added vitamin D
 171244	3	dairy	Mozzarella, part-skim	light mozzarella;pizza cheese	g	1 oz	Cheese, mozzarella, low moisture, part-skim
-170857	3	dairy	Cream, light	single cream;coffee cream;10% cream	ml@1 cup	1 tbsp	Cream, fluid, light (coffee cream or table cream)
-171255	3	dairy	Half-and-half	half and half	ml@1 cup	1 tbsp	Cream, fluid, half and half
+170857	3	dairy	Cream, light	single cream;coffee cream;table cream;20% cream	ml@1 cup	1 tbsp	Cream, fluid, light (coffee cream or table cream)
+171255	3	dairy	Half-and-half	half and half;10% cream	ml@1 cup	1 tbsp	Cream, fluid, half and half
 170860	3	dairy	Whipped cream		g	0.25x 1 cup	Cream, whipped, cream topping, pressurized
 170874	3	dairy	Buttermilk		ml@1 cup	1 cup	Milk, buttermilk, fluid, cultured, lowfat
 171275	3	dairy	Condensed milk, sweetened	sweetened condensed milk	g	0.5x 1 fl oz	Milk, canned, condensed, sweetened
