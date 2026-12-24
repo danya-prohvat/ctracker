@@ -3,9 +3,10 @@ import SwiftData
 import UIKit
 
 /// Pushed from Settings → General → Reminders (user decision 2026-11-12:
-/// no switches on the Settings root). One switch for both notification
-/// series plus a plain description of the smart schedule — until now the
-/// user had no way to learn that reminders are conditional.
+/// no switches on the Settings root). One switch for every notification
+/// series plus a plain description of the schedule — the two smart meal
+/// reminders and the weekly summary (release 1.1) — until now the user had
+/// no way to learn that reminders are conditional.
 struct RemindersSettingsView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -75,16 +76,38 @@ struct RemindersSettingsView: View {
             SettingsRowDivider()
             scheduleRow(minutes: settings.dinnerReminderMinutes,
                         text: "If you're still well under your calorie goal")
+            SettingsRowDivider()
+            // The "3" is `WeeklyReport.minLoggedDays` — a literal, so the
+            // sentence needs no plural forms; change both together.
+            scheduleRow(minutes: WeeklySummaryScheduler.fireMinutes, weekday: weeklyWeekday,
+                        text: "Your weekly summary, after a week with 3 or more logged days")
         }
         .glassCard(cornerRadius: Theme.cornerRadius)
     }
 
-    private func scheduleRow(minutes: Int, text: LocalizedStringKey) -> some View {
+    /// First day of the user's week ("Mon"), in the app's language — the
+    /// day the weekly summary arrives.
+    private var weeklyWeekday: String? {
+        WeeklySummaryScheduler.nextFireDate()?
+            .formatted(.dateTime.weekday(.abbreviated).locale(locale))
+    }
+
+    /// `weekday` adds a small day caption under the time (weekly rows).
+    private func scheduleRow(minutes: Int, weekday: String? = nil, text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
-            Text(RemindersSchedule.time(minutes: minutes, locale: locale))
-                .font(.callout.weight(.semibold).monospacedDigit())
-                .foregroundStyle(Theme.textPrimary)
-                .frame(minWidth: 56, alignment: .leading)
+            VStack(alignment: .leading, spacing: 1) {
+                Text(RemindersSchedule.time(minutes: minutes, locale: locale))
+                    .font(.callout.weight(.semibold).monospacedDigit())
+                    .foregroundStyle(Theme.textPrimary)
+                if let weekday {
+                    Text(verbatim: weekday)
+                        .font(.caption)
+                        .foregroundStyle(Theme.textTertiary)
+                        .lineLimit(1)
+                        .minimumScaleFactor(0.75)
+                }
+            }
+            .frame(minWidth: 56, alignment: .leading)
             Text(text)
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)
