@@ -10,10 +10,19 @@ extension ReviewPromptService {
         counter.count += 1
     }
 
-    /// Clean slate: counters, used thresholds, the pause and a pending
-    /// post-purchase request. The diary history is not imported again.
+    /// Marks the next weight milestone as reached, as a typed weigh-in would.
+    /// The request still comes only from a real trigger.
+    static func debugAddWeightMilestone() {
+        ReviewWeightProgress.record(level: min(ReviewWeightProgress.reached + 1,
+                                               ReviewWeightProgress.goalReached))
+    }
+
+    /// Clean slate: counters, weight milestones, used thresholds, the pause
+    /// and a pending post-purchase request. The diary history is not
+    /// imported again.
     static func debugResetAll() {
         ReviewCounter.allCases.forEach { $0.reset() }
+        ReviewWeightProgress.reset()
         UserDefaults.standard.removeObject(forKey: lastRequestKey)
         UserDefaults.standard.removeObject(forKey: pendingPurchaseKey)
     }

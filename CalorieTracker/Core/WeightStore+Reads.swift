@@ -16,6 +16,16 @@ extension WeightStore {
         newest(typed: nil, imported: HealthDeviceData.shared.importedWeighIns, in: context)
     }
 
+    /// The oldest weigh-in — the start of the change the card shows.
+    static func first(in context: ModelContext) -> WeighIn? {
+        var descriptor = FetchDescriptor<WeightEntry>(
+            sortBy: [SortDescriptor(\.dayKey, order: .forward), SortDescriptor(\.loggedAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        return WeighIn.merged(typed: (try? context.fetch(descriptor)) ?? [],
+                              imported: HealthDeviceData.shared.importedWeighIns).first
+    }
+
     /// The newest weigh-in before `dayKey` (exclusive).
     static func weighIn(before dayKey: String, in context: ModelContext) -> WeighIn? {
         newest(typed: #Predicate { $0.dayKey < dayKey },

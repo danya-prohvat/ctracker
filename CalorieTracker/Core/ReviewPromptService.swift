@@ -10,12 +10,16 @@ import UIKit
 ///   each with its own thresholds (`ReviewMilestones`). A green day is
 ///   75–105 % of that day's calorie budget — the goal plus the day's stored
 ///   activity (`CalorieBudget`, release 1.1), like the rings.
+/// - A fourth reason, weight progress (`ReviewWeightProgress`, owner's request
+///   2026-12-24): the first kilogram toward the goal, a quarter and a half of
+///   the way, the goal reached.
 /// - Open-day trigger: ~1.5 s after the scene becomes active, only once the
 ///   user has a product or a diary entry. Logged/green triggers: ~1 s after a
-///   log or an entry edit, once the sheet is gone.
+///   log or an entry edit, once the sheet is gone. Weight trigger: ~1 s after
+///   a typed weigh-in that moved the progress up a milestone.
 /// - A threshold counts once the counter is equal or greater. A request that
 ///   can't be made right now doesn't burn: the threshold waits for the next
-///   trigger. One request closes every threshold reached so far.
+///   trigger. One request closes every threshold and milestone reached so far.
 /// - At least 3 days between two requests, shared by all counters.
 /// - After a Pro purchase: a request ~1.75 s after the paywall closes,
 ///   regardless of the pause — and it starts the pause.
@@ -55,6 +59,27 @@ enum ReviewPromptService {
         schedule(after: .seconds(1), in: context, requiresData: false)
     }
 
+    /// The person typed a weigh-in for `dayKey`; `levelBefore` is the weight
+    /// milestone the card showed before the save. Only a weigh-in that is
+    /// now the current weight and moved the level up is a moment to ask:
+    /// the request check follows ~1 s later, once the log sheet has closed.
+    /// A weigh-in that went the other way, a day filled in behind the newest
+    /// weigh-in and an edit that changed nothing ask for nothing — not even
+    /// for a threshold of the day counters that is waiting. Neither does the
+    /// quiz weight onboarding saves on its way out: the flow is not finished
+    /// at that moment, and its paywall follows.
+    static func weightLogged(dayKey: String, levelBefore: Int, in context: ModelContext) {
+        let settings = UserSettings.current(in: context)
+        guard settings.onboardingCompleted else { return }
+        ReviewWeightProgress.startOver(ifNewTarget: settings.profileTargetWeightKg)
+        guard WeightStore.latest(in: context)?.dayKey == dayKey else { return }
+        let level = ReviewWeightProgress.level(in: context)
+        guard level > levelBefore else { return }
+        ReviewPromptMigration.runIfNeeded(in: context)
+        ReviewWeightProgress.record(level: level)
+        schedule(after: .seconds(1), in: context, requiresData: false)
+    }
+
     /// A Pro purchase (subscription or lifetime) succeeded on the paywall.
     /// The request waits for the paywall to close (`paywallClosed`); until it
     /// is made, it stays pending across triggers and launches.
@@ -85,12 +110,13 @@ enum ReviewPromptService {
         let defaults = UserDefaults.standard
         // The post-purchase request skips the pause and the other conditions.
         if !defaults.bool(forKey: pendingPurchaseKey) {
-            guard !isPaused, ReviewCounter.allCases.contains(where: \.hasPending) else { return }
+            guard !isPaused, hasPendingReason(in: context) else { return }
             if requiresData && !hasAnyData(in: context) { return }
         }
         defaults.set(false, forKey: pendingPurchaseKey)
         defaults.set(Date().timeIntervalSince1970, forKey: lastRequestKey)
         ReviewCounter.allCases.forEach { $0.consumeReached() }
+        ReviewWeightProgress.consumeReached()
         AppStore.requestReview(in: scene)
     }
 
@@ -106,6 +132,11 @@ enum ReviewPromptService {
         guard let scene, let root = scene.keyWindow?.rootViewController else { return nil }
         if let modal = root.presentedViewController, !modal.isBeingDismissed { return nil }
         return scene
+    }
+
+    /// A counter threshold or a weight milestone waits for a request.
+    private static func hasPendingReason(in context: ModelContext) -> Bool {
+        ReviewCounter.allCases.contains(where: \.hasPending) || ReviewWeightProgress.hasPending(in: context)
     }
 
     private static var isPaused: Bool {

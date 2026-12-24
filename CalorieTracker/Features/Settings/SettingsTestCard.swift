@@ -65,6 +65,11 @@ struct SettingsTestCard: View {
             SettingsRowDivider()
             reviewRow("Review: add green day", counter: .greenDays)
             SettingsRowDivider()
+            actionRow("Review: add weight milestone", note: reviewWeightNote) {
+                ReviewPromptService.debugAddWeightMilestone()
+                reviewRefresh += 1
+            }
+            SettingsRowDivider()
             actionRow("Review: reset all", note: reviewPauseNote) {
                 ReviewPromptService.debugResetAll()
                 reviewRefresh += 1
@@ -104,6 +109,16 @@ struct SettingsTestCard: View {
             ReviewPromptService.debugAddDay(counter)
             reviewRefresh += 1
         }
+    }
+
+    /// "2 of 4" — or "2 of 4 · due" while a milestone waits for a request
+    /// and the current weight still holds it.
+    private var reviewWeightNote: LocalizedStringKey {
+        _ = reviewRefresh
+        let reached = ReviewWeightProgress.reached
+        let total = ReviewWeightProgress.goalReached
+        return ReviewWeightProgress.hasPending(in: context)
+            ? "\(reached) of \(total) · due" : "\(reached) of \(total)"
     }
 
     private var reviewPauseNote: LocalizedStringKey {

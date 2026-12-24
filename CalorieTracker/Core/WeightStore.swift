@@ -21,6 +21,7 @@ enum WeightStore {
     @discardableResult
     static func log(kg: Double, dayKey: String = DayKey.today, date: Date = Date(),
                     in context: ModelContext) -> WeightEntry {
+        let reviewLevelBefore = ReviewWeightProgress.level(in: context)
         let saved: WeightEntry
         if let existing = typedEntries(on: dayKey, in: context).first {
             existing.weightKg = kg
@@ -34,6 +35,8 @@ enum WeightStore {
         syncProfileWeight(in: context)
         try? context.save()
         DataEvents.post(.weightLogged(saved))
+        // Weight-progress milestone + rating request check.
+        ReviewPromptService.weightLogged(dayKey: dayKey, levelBefore: reviewLevelBefore, in: context)
         return saved
     }
 
