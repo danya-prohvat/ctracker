@@ -35,6 +35,12 @@ protocol PurchaseService {
     /// once when there is no backend to observe.
     func observeEntitlement() async
 
+    /// What the backend says about Pro, for the Settings row when no
+    /// transaction on this device backs it. A plain read: it changes nothing
+    /// and never touches the App Store. Nil = no answer (offline, billing not
+    /// wired) — the caller keeps what it knew.
+    func proBackendAnswer() async -> ProBackendAnswer?
+
     /// Localized store display data (product name, price) per plan. Empty when
     /// the store is unreachable or billing isn't wired — the paywall then shows
     /// "—" instead of a price (prices are never hardcoded).
@@ -85,5 +91,21 @@ final class StubPurchaseService: PurchaseService {
 
     func observeEntitlement() async {}
 
+    // The flag is all there is: off = free for certain; on = Pro with no
+    // plan or date behind it, which the Settings row treats as unknown.
+    func proBackendAnswer() async -> ProBackendAnswer? {
+        settings.isPremium ? nil : .notEntitled
+    }
+
     func quotes() async -> [PaywallPlan: PaywallPlanQuote] { [:] }
+}
+
+extension PurchaseService {
+    /// Restore as the person sees it, shared by the paywall and the Settings
+    /// link: a restore that went through but left the account without Pro
+    /// throws `PurchaseFlowError.nothingToRestore` instead of passing silently.
+    func restoreOrReportNothing(settings: UserSettings) async throws {
+        try await restore()
+        guard settings.isPremium else { throw PurchaseFlowError.nothingToRestore }
+    }
 }

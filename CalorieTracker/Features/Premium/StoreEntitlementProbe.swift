@@ -24,23 +24,50 @@ enum StoreEntitlementProbe {
         return false
     }
 
-    /// True when this Apple Account owns the Lifetime non-consumable and no
-    /// auto-renewable subscription is current — nothing for the system
-    /// "Manage subscription" sheet to show (user decision 2026-10-19). Any
-    /// doubt (empty cache right after a reinstall, signed out) reads as
-    /// false, so the row stays visible rather than vanish by mistake.
-    static func ownsLifetimeOnly() async -> Bool {
-        var ownsLifetime = false
+    /// What this Apple Account holds right now, for the Settings Pro row
+    /// (2026-12-24): Lifetime wins; otherwise the subscription that runs
+    /// longest, with its renewal state — a cancel made in the manage sheet
+    /// shows here at once. Nil when the device knows of nothing, which is
+    /// also the answer right after a reinstall or while signed out, so nil
+    /// alone never means "free". Local, never prompts.
+    static func proStatus() async -> ProStatus? {
+        var subscription: Transaction?
         for await result in Transaction.currentEntitlements {
             guard case .verified(let transaction) = result,
                   transaction.revocationDate == nil
             else { continue }
             switch transaction.productType {
-            case .nonConsumable: ownsLifetime = true
-            case .autoRenewable: return false
-            default: continue
+            case .nonConsumable:
+                return .lifetime
+            case .autoRenewable:
+                let known = subscription?.expirationDate ?? .distantPast
+                if (transaction.expirationDate ?? .distantPast) >= known {
+                    subscription = transaction
+                }
+            default:
+                continue
             }
         }
-        return ownsLifetime
+        guard let subscription, let expires = subscription.expirationDate else { return nil }
+        if isFreeTrial(subscription) { return .trial(endsAt: expires) }
+        let plan = PaywallPlan(productID: subscription.productID)
+        // An unreadable renewal state counts as "renews": the default for a
+        // subscription, and the row never claims a cancellation by guesswork.
+        guard let status = await subscription.subscriptionStatus,
+              case .verified(let renewal) = status.renewalInfo
+        else { return .subscribed(plan: plan, renewsAt: expires) }
+        return renewal.willAutoRenew
+            ? .subscribed(plan: plan, renewsAt: renewal.renewalDate ?? renewal.gracePeriodExpirationDate ?? expires)
+            : .cancelled(plan: plan, until: expires)
+    }
+
+    /// The transaction is the free-trial period of an introductory offer.
+    private static func isFreeTrial(_ transaction: Transaction) -> Bool {
+        if #available(iOS 17.2, *) {
+            return transaction.offer?.type == .introductory
+                && transaction.offer?.paymentMode == .freeTrial
+        }
+        return transaction.offerType == .introductory
+            && transaction.offerPaymentModeStringRepresentation == "FREE_TRIAL"
     }
 }

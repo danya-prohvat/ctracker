@@ -477,17 +477,30 @@
 
 ## 10. Settings
 
-**Порядок секцій:** Premium-картка → MY GOALS → GENERAL (Units / Language / Appearance / Reminders / iCloud sync / Apple Health) → ABOUT → «Data from Open Food Facts» → DATA (Delete all data) → TEST (DEBUG) → футер «Calorie Tracker <версія> (<білд>)». На корені Settings тумблерів немає: Reminders, iCloud sync та Apple Health (§17) — рядки «On/Off ›», що відкривають свої екрани.
+**Порядок секцій:** рядок Pro (немає, поки статус покупки невідомий) → MY GOALS → GENERAL (Units / Language / Appearance / Reminders / iCloud sync / Apple Health) → ABOUT → «Data from Open Food Facts» → DATA (Delete all data) → TEST (DEBUG) → футер «Calorie Tracker <версія> (<білд>)». На корені Settings тумблерів немає: Reminders, iCloud sync та Apple Health (§17) — рядки «On/Off ›», що відкривають свої екрани.
 
-### 10.1 Premium-картка
+### 10.1 Рядок Pro
 
-- [ ] Преміум OFF → «Try Premium» + Upgrade → пейвол
-- [ ] Преміум OFF і тріал на річній ще доступний → заголовок «Try Premium free for 3 days» (кількість днів зі стора); тріал використано → звичайний «Try Premium»
-- [ ] Преміум ON → «Premium active», підзаголовок «All features unlocked» (в uk/de/ar влазить в один рядок), рядок «Manage subscription» є для weekly/monthly/yearly
-- [ ] Преміум ON через Lifetime без активної підписки → рядка «Manage subscription» НЕМАЄ (DEBUG-тумблер без транзакції — рядок є)
-- [ ] «Manage subscription» (справжня sandbox-покупка) → системний шит підписок ПОВЕРХ застосунку, у App Store не викидає; закрити → ти на Settings
-- [ ] У шиті видно тестову підписку; скасувати → преміум лишається до кінця оплаченого періоду (§13.6)
-- [ ] Lifetime-покупець або DEBUG-тумблер → шит відкривається без крешу (підписок у ньому може не бути — очікувано)
+Одна картка з одним рядком (плитка-іконка, заголовок, підзаголовок, справа бейдж / chevron / галочка) і під нею дрібне посилання по центру. Без стора стани дивитись через `-debugProStatus tryFree|unlock|trial|trialTomorrow|trialToday|weekly|monthly|yearly|cancelled|lifetime|unknown` (разом із `-skipOnboarding 1 -skipNotificationPrompt 1 -initialTab settings`); справжні стани — sandbox-покупка на пристрої.
+
+- [ ] Безкоштовний, тріал на річній ще доступний → «Calorie Tracker Pro», «All nutrients, trends & full history», бейдж «Try free»; тап по рядку → звичайний пейвол; посилання «Restore purchases»
+- [ ] Безкоштовний, тріал уже використано (або стор його не підтвердив) → те саме, але бейдж «Unlock»
+- [ ] Бейдж не перемикається з «Unlock» на «Try free» за мить після появи рядка (холодний запуск → одразу Settings)
+- [ ] Тріал → «Pro · Trial», «Ends in 2 days» / «Ends tomorrow» / «Ends today» (плитка з годинником); тап по рядку і посилання «Manage subscription» → системний шит підписок
+- [ ] Підписка → «Pro · Weekly / Monthly / Yearly», «Renews <дата>»; тап і посилання → системний шит підписок
+- [ ] Скасувати підписку в цьому шиті → закрити → рядок САМ стає «Active until <дата>» (назва плану та сама), преміум лишається до кінця періоду (§13.6)
+- [ ] Lifetime → «Pro · Lifetime», «Forever. Thank you!», зелена галочка без chevron; тап нічого не робить; посилання немає; Lifetime + активна підписка → показано Lifetime
+- [ ] Системний шит підписок відкривається ПОВЕРХ застосунку, у App Store не викидає; закрити → ти на Settings
+- [ ] Статус невідомий → рядка й посилання немає, «MY GOALS» стоїть одразу під заголовком: офлайн на першому запуску після інсталяції; `-debugPremium 1` або Test → Premium override без `-debugProStatus`; `-debugProStatus unknown`
+- [ ] Платний користувач після реінсталу (iCloud і стор ще не відповіли) НЕ бачить «Try free» / «Unlock» — рядок з'являється вже зі своїм станом
+- [ ] Купити з пейвола, відкритого з рядка → пейвол закрився → рядок сам показує тріал або план, без перезапуску
+- [ ] «Restore purchases», покупка є → алерт «Purchases restored», рядок сам показує план; покупки немає → алерт «Nothing to restore»; Cancel у вікні входу в App Store → без алерту; офлайн → «Restore failed»
+- [ ] Поки Restore триває, на місці посилання — індикатор, повторний тап нічого не запускає
+- [ ] Дати й «in 2 days» — мовою застосунку (uk «Закінчиться через 2 дні», de «Verlängert sich am 24. Dez. 2027»); змінити мову в Settings → рядок перемкнувся одразу
+- [ ] ar / he / ur: «Pro» стоїть праворуч («Pro · سنوي» читається справа наліво), цифри 0–9, chevron дивиться ліворуч
+- [ ] Темна тема: плитка, бейдж і посилання — приглушений зелений, без неону
+- [ ] iPhone SE, de / uk / ru: бейдж в один рядок, підзаголовок переноситься щонайбільше на другий рядок, нічого не обрізано
+- [ ] Знижок, таймерів і оферів у блоці немає в жодному стані
 
 ### 10.2 Goals
 
@@ -618,14 +631,14 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 
 ### 13.1 Точки входу і вигляд
 
-- [ ] Пейвол відкривається: 1) після онбордингу (на весь екран, персональний); 2) «Your plan» → замок у картці ключових нутрієнтів; 3) Settings → Upgrade; 4) Goals → картка «Track all 37 nutrients» або ON на заблокованому нутрієнті; 5) Today / день-детейл → заблокований рядок у «Key nutrients»; 6) Calendar → замкнений день або «Unlock history»; 7) Today → картка минулого дня, якщо він глибше 30 днів; 8) Trends → «30 days» / «90 days», «See 30 and 90 days», замкнений рядок у «Nutrients to watch» (§19); 9) тижневий підсумок → зелена смужка або замкнений рядок у звіті (§20.3); 10) Weight → «Unlock history» на графіку, «Unlock full history» під History (§18.4)
+- [ ] Пейвол відкривається: 1) після онбордингу (на весь екран, персональний); 2) «Your plan» → замок у картці ключових нутрієнтів; 3) Settings → рядок Pro («Try free» / «Unlock»); 4) Goals → картка «Track all 37 nutrients» або ON на заблокованому нутрієнті; 5) Today / день-детейл → заблокований рядок у «Key nutrients»; 6) Calendar → замкнений день або «Unlock history»; 7) Today → картка минулого дня, якщо він глибше 30 днів; 8) Trends → «30 days» / «90 days», «See 30 and 90 days», замкнений рядок у «Nutrients to watch» (§19); 9) тижневий підсумок → зелена смужка або замкнений рядок у звіті (§20.3); 10) Weight → «Unlock history» на графіку, «Unlock full history» під History (§18.4)
 - [ ] Scan сам по собі НІКОЛИ не відкриває пейвол і не блокується — лімітів сканування немає
 - [ ] Плани зверху вниз: weekly → monthly → yearly (вибраний за замовчуванням, badge BEST VALUE, ціна/міс — лише якщо стор віддав) → lifetime (caption «One-time purchase», футер «Pay once, keep forever»)
 - [ ] Список фіч (реліз 1.1): «Track all 37 nutrients», «Spot 90-day trends and nutrient gaps», «See your full food and weight history», «Save as many meals as you like» — кожен в один рядок; сканера, бази продуктів, Apple Health, ваги, копіювання дня, iCloud і реклами в ньому НЕМАЄ (усе це безкоштовне); після онбордингу з фокусами перший рядок — персональний «Track <ключові нутрієнти>»
 - [ ] Тріал (3 дні на yearly в ASC) і акаунт ще не використав його → під «Yearly» підпис «Free for 3 days», CTA при вибраній yearly — «Start free trial», при weekly/monthly/lifetime — «Continue»
 - [ ] Вибрана yearly з тріалом → під кнопкою (кнопка стоїть одразу під планами) таймлайн із трьох рядків: «Today — Full access starts», «Day 2 — We'll remind you before it ends», «Day 3 — Subscription starts, cancel anytime before» (номери днів — із тривалості тріалу в сторі); вибрати weekly / monthly / lifetime → таймлайн зникає
 - [ ] Акаунт уже брав тріал (або офлайн) → підпису, таймлайна й «Start free trial» нема, звичайний «Continue»
-- [ ] Купити yearly із тріалом → Premium active одразу; у Subscriptions видно «Free trial until …»
+- [ ] Купити yearly із тріалом → преміум активний одразу, рядок Pro у Settings — «Pro · Trial», «Ends in 3 days»; у Subscriptions видно «Free trial until …»
 - [ ] Нотифікації дозволені → купити yearly із тріалом → Test → «Scheduled notifications»: є `trial.reminder` на 12:00 за день до кінця тріалу; скасувати тріал у Manage subscription → після активації, на якій RevenueCat уже бачить скасування, її немає
 - [ ] Нотифікації заборонені → купити yearly із тріалом → `trial.reminder` не планується, системний промпт не з'являється
 - [ ] Пейвол після онбордингу → свайп-даун не закриває, X через 1.5 с
@@ -646,12 +659,12 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Помилка (вимкнути мережу) → Continue → алерт «Purchase failed» з локалізованим текстом
 - [ ] Швидко двічі Continue → другий тап ігнорується
 - [ ] Ask to Buy (sandbox) → алерт «Purchase pending»; після схвалення пейвол закривається сам, коли преміум приходить
-- [ ] Купити → одразу Settings → згорнути/розгорнути → вбити й запустити → картка «Premium active» в усіх трьох точках, замків немає
+- [ ] Купити → одразу Settings → згорнути/розгорнути → вбити й запустити → рядок Pro показує куплений план («Pro · Yearly» / «Pro · Trial» …) в усіх трьох точках, замків немає
 - [ ] Entitlement неактивний після успішної оплати (розсинхрон identifier або продукт не прив'язаний у RevenueCat) → пейвол НЕ закривається мовчки, алерт «Purchase failed» з «Purchases are not configured.»
 
 ### 13.4 Після покупки
 
-- [ ] Calendar, Trends (30/90 днів) і Weight (90 днів, All): замки зникли живо; нутрієнти: 37 вмикаються; Settings — «Premium active»
+- [ ] Calendar, Trends (30/90 днів) і Weight (90 днів, All): замки зникли живо; нутрієнти: 37 вмикаються; Settings — рядок Pro з назвою плану
 
 ### 13.5 Restore
 
@@ -661,14 +674,16 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Офлайн → Restore → алерт із заголовком «Restore failed»
 - [ ] Преміум активний, підписка вже expired у Manage Transactions → Restore → преміум НЕ злітає в цьому ж процесі (один страйк на процес); знімається з наступного запуску
 - [ ] Купити → видалити застосунок → встановити → пейвол → Restore → преміум повернувся
+- [ ] Те саме з Settings: безкоштовний рядок Pro → «Restore purchases» → ті самі чотири наслідки (алерт «Purchases restored» замість закриття пейвола; «Nothing to restore»; мовчки; «Restore failed») — §10.1
 
 ### 13.6 Втрата преміуму, офлайн, iCloud
 
-- [ ] Купити → Manage Transactions → Expire/Refund (або sandbox: дочекатись кінця періоду) → згорнути/розгорнути → перший вердикт «не куплено» = страйк, преміум ще на місці → вбити й запустити → преміум злетів (другий страйк): замки повернулись, Settings — «Try Premium», Trends 30/90 і Weight 90/All знову під замком, нутрієнти обрізано до 4 безкоштовних (+ безкоштовний ключовий, якщо є фокуси), минулі дні показують те, що трекалось тоді
+- [ ] Купити → Manage Transactions → Expire/Refund (або sandbox: дочекатись кінця періоду) → згорнути/розгорнути → перший вердикт «не куплено» = страйк, преміум ще на місці → вбити й запустити → преміум злетів (другий страйк): замки повернулись, Settings — рядок Pro знову «Try free» / «Unlock» (між першим страйком і другим запуском рядка немає: прапорець ще увімкнений, а подробиць уже ніхто не дає), Trends 30/90 і Weight 90/All знову під замком, нутрієнти обрізано до 4 безкоштовних (+ безкоштовний ключовий, якщо є фокуси), минулі дні показують те, що трекалось тоді
 - [ ] Будь-який entitled-вердикт (поновлення, Restore) чистить страйки
 - [ ] sandbox → купити weekly → скасувати → одразу відкрити застосунок → преміум ЩЕ Є (оплачений період не закінчився); через 5–10 хв і наступну активацію — знято. Тримається довше 10 хв → підписка не скасована і поновлюється кожні 3 хв (у RevenueCat `unsubscribe_detected_at` порожній)
 - [ ] ⚠️ sandbox: активна weekly → відкривати застосунок рівно на стику 3-хвилинних періодів → можливе коротке зняття преміуму (~30 с), після наступної активації повертається; набір нутрієнтів після зняття не відновлюється сам
 - [ ] Купити → Airplane Mode → вбити → холодний старт → преміум на місці, не блимає (без відповіді сервера статус не чіпається в жоден бік)
+- [ ] Там само в Settings: рядок Pro показує план і дату з покупки на пристрої (StoreKit відповідає без мережі), пропозиції купити немає
 - [ ] Купити на iPhone → iPad з тим самим Apple ID і iCloud → преміум на iPad активний (RevenueCat ідентифікується через iCloud-запис), нутрієнти на обох не обрізались
 - [ ] Реінстал → преміум підтверджується з покупки на цьому Apple Account без тапу Restore; системний «Apple Account Sign-In Requested» при запуску НЕ з'являється
 
@@ -683,7 +698,7 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Сегмент Units «US · oz, fl oz» (ar/ur/bn/ru, особливо на SE) не обрізаний
 - [ ] Чотири таби — Today / Calendar / Trends / Settings (de «Einstellungen», на SE) — в один рядок, не обрізані
 - [ ] «Avg carbs» у календарі (fi), «Carbs» (sl/hr) не обрізані
-- [ ] Кнопки пейвола (fr/pt-PT) не обрізані; «Upgrade» і «BEST VALUE» в один рядок (⚠️ bn/hi/ur «Upgrade» 12 симв., de/hr/sk/vi «BEST VALUE» 14 — перевірити)
+- [ ] Кнопки пейвола (fr/pt-PT) не обрізані; бейджі «Try free» / «Unlock» рядка Pro і «BEST VALUE» в один рядок (⚠️ «Try free» 12–14 симв. у bn/hi/it/ms/nl/pt/sv, «Unlock» 12 у de, de/hr/sk/vi «BEST VALUE» 14 — перевірити)
 - [ ] Алерт «Notifications are off» (de/fi/el) не наїжджає
 - [ ] Рядок перевищеного ліміту в Nutrients (de/pl/ru на SE/14) — §2.4
 - [ ] uk/ru/pl → 1, 2, 5, 11, 21 записів → «N items · X kcal» правильними формами; «%lld added», «%lld tracked», «about %lld weeks» — плоскі форми, оцінити прийнятність

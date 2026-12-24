@@ -145,11 +145,9 @@ struct PaywallView: View {
     }
 
     func restore() {
+        // Found nothing = an alert, not silence (`restoreOrReportNothing`).
         run(phase: .restore) { service in
-            try await service.restore()
-            // Restore "succeeded" but found nothing — say so instead of
-            // leaving the user tapping a button that does nothing.
-            guard currentSettings.isPremium else { throw PurchaseFlowError.nothingToRestore }
+            try await service.restoreOrReportNothing(settings: currentSettings)
         }
     }
 

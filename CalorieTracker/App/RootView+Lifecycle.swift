@@ -42,6 +42,8 @@ extension RootView {
                 // Warm the paywall price cache so plan rows render instantly
                 // whenever the paywall opens (user decision 2026-08-03).
                 await PaywallQuotesCache.prefetch(settings: settings)
+                // Have the Settings Pro row ready before the tab is opened.
+                ProStatusCenter.shared.refresh(settings: settings)
             }
             // A cloud merge can leave two weigh-ins for one day; settle it
             // before Apple Health compares its samples with the entries.

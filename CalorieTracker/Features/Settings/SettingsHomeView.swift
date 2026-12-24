@@ -4,7 +4,8 @@ import SwiftData
 /// Settings tab root (spec §5, §9): flat background, native collapsing large
 /// title, section captions and cards with icon tiles (restyle 2026-11-12:
 /// no switches on the root, Units inside General, Delete in its own "Data"
-/// section, version + build in the footer). The Premium card stays as is.
+/// section, version + build in the footer). On top sits the Pro row
+/// (`SettingsProRow`, 2026-12-24), hidden while the purchase status is unknown.
 /// All behavior (gating, scheduling, delete flow) lives in the section cards.
 struct SettingsHomeView: View {
     @Environment(\.modelContext) private var context
@@ -58,8 +59,8 @@ struct SettingsHomeView: View {
     private func content(_ settings: UserSettings) -> some View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
-                SettingsPremiumCard(settings: settings) { showPaywall = true }
-                    .padding(.bottom, 12)
+                // Takes no room while the purchase status is unknown.
+                SettingsProRow(settings: settings) { showPaywall = true }
 
                 caption("My goals")
                     .padding(.top, 2)
