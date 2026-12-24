@@ -64,6 +64,9 @@ struct DayDiaryActions: View {
         } message: {
             Text("\(entries.count) items will be added to today's diary.")
         }
+        // A day change must not rebuild the day under an open sheet or alert.
+        .preference(key: CardModalOpenKey.self,
+                    value: draft != nil || showingPaywall || confirmingCopy)
         .modifier(debugRoutes)
     }
 
