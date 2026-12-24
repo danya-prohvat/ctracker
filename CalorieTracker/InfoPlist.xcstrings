@@ -434,6 +434,36 @@
             "state" : "translated",
             "value" : "Painosi ja aktiivinen energiasi luetaan, jotta edistymisesi voidaan näyttää ja päivittäistä kaloribudjettiasi säätää."
           }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваші вага й активна енергія зчитуються, щоб показувати прогрес і коригувати денний бюджет калорій."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ваши вес и энергия активности считываются, чтобы показывать прогресс и корректировать дневной бюджет калорий."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Twoja waga i energia (aktywność) są odczytywane, aby pokazywać postępy i dostosowywać dzienny budżet kalorii."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaše váha a aktivní energie se načítají, aby bylo možné zobrazovat váš pokrok a upravovat denní rozpočet kalorií."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Vaša hmotnosť a aktívna energia sa načítavajú, aby bolo možné zobrazovať váš pokrok a upravovať denný rozpočet kalórií."
+          }
         }
       }
     },
@@ -624,6 +654,36 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "Kirjaamasi kalorit, ravintoaineet ja paino tallennetaan Terveys-appiin."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Калорії, нутрієнти та вага, які ви записуєте, зберігаються в програмі «Здоров’я»."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Калории, нутриенты и вес, которые вы записываете, сохраняются в приложении «Здоровье»."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Zapisywane przez Ciebie kalorie, składniki odżywcze i waga są przechowywane w aplikacji Zdrowie."
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalorie, živiny a váha, které zaznamenáte, se ukládají do aplikace Zdraví."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Kalórie, živiny a hmotnosť, ktoré zapíšete, sa ukladajú do aplikácie Zdravie."
           }
         }
       }
