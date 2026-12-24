@@ -101225,7 +101225,6 @@
         }
       }
     },
-    "%@ low on %lld of %lld days" : {},
     "%lld days" : {},
     "%lld of %lld days logged" : {},
     "%lld of 7 days logged" : {},
@@ -101239,7 +101238,6 @@
     "Avg per day" : {},
     "Avg per day · goal %@ kcal" : {},
     "Bars are weekly averages." : {},
-    "Below goal %lld of %lld days" : {},
     "Budget" : {},
     "Calories on target on %lld days" : {},
     "Calories, macros and nutrients over time" : {},
@@ -101253,7 +101251,6 @@
     "Log foods that list their nutrients, like scanned products, to see what you keep missing." : {},
     "Log your meals for a few days and you'll see your calories, macros, weight and nutrients over time." : {},
     "Long-term trends with Premium" : {},
-    "Low on %lld of %lld days" : {},
     "Macros" : {},
     "No change" : {},
     "No foods match “%@”." : {},
@@ -101280,7 +101277,10 @@
     "Your week" : {},
     "Your weekly summary is ready: %lld days logged, %@ kcal a day on average." : {},
     "Your weekly summary, after a week with 3 or more logged days" : {},
-    "since %@" : {}
+    "since %@" : {},
+    "%@ low %lld days out of %@" : {},
+    "Below goal %lld days out of %@" : {},
+    "Low %lld days out of %@" : {}
   },
   "version" : "1.1"
 }
