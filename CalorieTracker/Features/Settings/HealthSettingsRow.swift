@@ -25,13 +25,6 @@ struct HealthSettingsRow: View {
     }
 }
 
-extension Theme {
-    /// Settings tile for Apple Health: the Health heart's pink, muted to sit
-    /// with the other tiles (coral is Reminders, red is destructive). Dark is
-    /// a touch brighter, like every tile.
-    static let tileRose = Color(light: 0xD4607E, dark: 0xE27A94)
-}
-
 #Preview {
     ZStack {
         AppBackground()

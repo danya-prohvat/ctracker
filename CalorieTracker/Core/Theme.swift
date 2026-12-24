@@ -93,6 +93,9 @@ enum Theme {
     static let tileSand = Color(light: 0xC99B5A, dark: 0xD9AC6B)
     static let tileGray = Color(light: 0x8E8E93, dark: 0x98989E)
     static let tileRed = Color(light: 0xFF3B30, dark: 0xFF453A)
+    /// Apple Health row: the Health heart's pink, muted to sit with the
+    /// other tiles (coral is Reminders, red is destructive).
+    static let tileRose = Color(light: 0xD4607E, dark: 0xE27A94)
     // Goals & nutrients page: tint behind a tracked (switched-on) nutrient
     // row, and the soft amber behind the "Limit" badge.
     static let rowActiveFill = Color(light: 0xF4FAF6, dark: 0x232725)

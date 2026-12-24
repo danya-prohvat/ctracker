@@ -30,12 +30,21 @@ struct SettingsDeleteCard: View {
             // What actually gets wiped depends on the store THIS launch runs
             // with, not the toggle — the toggle only applies after a restart,
             // and per-object deletes export to iCloud only from a cloud store.
-            if CloudSync.cloudStoreOpened {
-                Text("This erases all products, diary entries and settings on this device and in iCloud.")
+            if HealthSync.isOn {
+                // Whole sentences, joined: Apple Health sync removes what the
+                // app saved there as well, and the alert has to say so.
+                erasedText + Text(verbatim: " ")
+                    + Text("The food and weigh-ins this app saved to Apple Health are removed too.")
             } else {
-                Text("This erases all products, diary entries and settings on this device.")
+                erasedText
             }
         }
+    }
+
+    private var erasedText: Text {
+        CloudSync.cloudStoreOpened
+            ? Text("This erases all products, diary entries and settings on this device and in iCloud.")
+            : Text("This erases all products, diary entries and settings on this device.")
     }
 
     /// Wipe the *data* (products, diary, goals, body profile, nutrient
