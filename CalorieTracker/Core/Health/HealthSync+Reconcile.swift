@@ -6,53 +6,55 @@ import SwiftData
 /// (`HealthSync.handle`) carry what happens on this device while sync is on;
 /// these passes carry everything else: what was logged before sync was
 /// switched on, what iCloud brought from another device (it arrives without
-/// events), and writes that failed.
+/// events), and writes that failed. What to do with each entry is decided in
+/// `HealthMirror`; samples of another install are never replaced or removed.
 extension HealthSync {
     // MARK: - Food
 
-    /// Entries Health lacks are saved, entries whose calories differ are
-    /// replaced, and a sample this install wrote for an entry that no longer
-    /// exists (deleted on another device, or while sync was off) is removed.
+    /// Every entry is compared over all the types the app may write: missing
+    /// samples are added, wrong ones replaced, and samples this install wrote
+    /// that should no longer be there — a nutrient not tracked any more, an
+    /// entry deleted on another device or while sync was off — are removed.
     static func reconcileFood(days: Int) async {
+        let allowed = HealthClient.writableDietaryTypes
         guard isOn, let context, let window = MirrorWindow(days: days),
-              let written = await HealthClient.written(
-                HealthClient.energyType, unit: .kilocalorie(), from: window.from, to: window.to
-              ) else { return }
+              let written = await HealthClient.written(Array(allowed), from: window.from, to: window.to)
+        else { return }
 
-        // Fetched after the Health read, so the diary side is the fresher one.
-        let firstKey = window.firstKey
-        let lastKey = window.lastKey
-        let descriptor = FetchDescriptor<DiaryEntry>(
-            predicate: #Predicate { $0.dayKey >= firstKey && $0.dayKey <= lastKey }
-        )
-        let settings = UserSettings.current(in: context)
-        var trackedByDay: [String: [String]] = [:]
+        // Fetched after the Health read, so the diary side is the fresher
+        // one; day by day, so a month of entries never blocks the UI at once.
         var held: Set<UUID> = []
-        var missing: [HealthFoodSnapshot] = []
-        var changed: [HealthFoodSnapshot] = []
-        for entry in (try? context.fetch(descriptor)) ?? [] {
-            held.insert(entry.id)
-            let kcal = written[entry.id]?.value
-            if let kcal, abs(kcal - max(0, entry.calories)) < 0.05 { continue }
-            let tracked = trackedByDay[entry.dayKey] ?? settings.enabledNutrientIDs(on: entry.dayKey)
-            trackedByDay[entry.dayKey] = tracked
-            let snapshot = HealthFoodSnapshot(entry: entry, trackedIDs: tracked)
-            if kcal == nil { missing.append(snapshot) } else { changed.append(snapshot) }
+        var repairs: [HealthFoodRepair] = []
+        var removals: [HKQuantityTypeIdentifier: [UUID]] = [:]
+        for dayKey in window.dayKeys {
+            let descriptor = FetchDescriptor<DiaryEntry>(predicate: #Predicate { $0.dayKey == dayKey })
+            let tracked = UserSettings.current(in: context).enabledNutrientIDs(on: dayKey)
+            for entry in (try? context.fetch(descriptor)) ?? [] {
+                held.insert(entry.id)
+                let snapshot = HealthFoodSnapshot(entry: entry, trackedIDs: tracked)
+                let plan = HealthMirror.plan(
+                    wanted: snapshot.values(allowed: allowed), written: written[entry.id] ?? [:],
+                    tolerance: [HealthNutrientMap.energy: 0.05]
+                )
+                if !plan.write.isEmpty {
+                    repairs.append(HealthFoodRepair(snapshot: snapshot, types: plan.write))
+                }
+                for type in plan.remove { removals[type, default: []].append(entry.id) }
+            }
+            await Task.yield()
         }
-        await HealthClient.saveFood(missing)
-        for snapshot in changed {
-            await HealthClient.replaceFood(snapshot)
-        }
+        guard isOn else { return }
 
-        for id in leftovers(in: written, held: held) {
-            guard isOn else { return }
+        for (id, types) in HealthMirror.leftovers(in: written, held: held) {
             var lookup = FetchDescriptor<DiaryEntry>(predicate: #Predicate { $0.id == id })
             lookup.fetchLimit = 1
             // Looked up in the whole diary, right before deleting: an entry
             // moved outside the window is not a deleted one.
             guard (try? context.fetchCount(lookup)) == 0 else { continue }
-            await HealthClient.deleteFood(entryID: id)
+            for type in types { removals[type, default: []].append(id) }
         }
+        await HealthClient.removeOwn(removals)
+        await HealthClient.repairFood(repairs)
     }
 
     // MARK: - Weight
@@ -63,8 +65,7 @@ extension HealthSync {
         guard isOn, let context, HealthClient.canWrite(HealthClient.bodyMassType),
               let window = MirrorWindow(days: days),
               let written = await HealthClient.written(
-                HealthClient.bodyMassType, unit: .gramUnit(with: .kilo),
-                from: window.from, to: window.to
+                [HealthClient.bodyMassType], from: window.from, to: window.to
               ) else { return }
 
         var held: Set<UUID> = []
@@ -72,25 +73,21 @@ extension HealthSync {
         for entry in WeightStore.entries(since: window.firstKey, in: context) {
             held.insert(entry.id)
             guard entry.healthSampleID == nil else { continue }
-            if let kg = written[entry.id]?.value, abs(kg - entry.weightKg) < 0.005 { continue }
-            pending.append(HealthWeightSnapshot(entry: entry))
+            let plan = HealthMirror.plan(
+                wanted: [.bodyMass: entry.weightKg], written: written[entry.id] ?? [:],
+                tolerance: [.bodyMass: 0.005]
+            )
+            if !plan.write.isEmpty { pending.append(HealthWeightSnapshot(entry: entry)) }
         }
-        await HealthClient.saveWeight(pending)
 
-        for id in leftovers(in: written, held: held) {
-            guard isOn else { return }
+        var removals: [UUID] = []
+        for id in HealthMirror.leftovers(in: written, held: held).keys {
             var lookup = FetchDescriptor<WeightEntry>(predicate: #Predicate { $0.id == id })
             lookup.fetchLimit = 1
-            guard (try? context.fetchCount(lookup)) == 0 else { continue }
-            await HealthClient.deleteWeight(entryID: id)
+            if (try? context.fetchCount(lookup)) == 0 { removals.append(id) }
         }
-    }
-
-    /// Samples this install wrote whose entry is not among the ones just
-    /// read. Another install's samples are left alone — see
-    /// `HealthSyncPrefs.installID`.
-    private static func leftovers(in written: [UUID: HealthWritten], held: Set<UUID>) -> [UUID] {
-        written.filter { $0.value.isFromThisInstall && !held.contains($0.key) }.map(\.key)
+        await HealthClient.removeOwn([.bodyMass: removals])
+        await HealthClient.saveWeight(pending)
     }
 }
 
@@ -98,8 +95,9 @@ extension HealthSync {
 /// belong to them — a day either side, so a time-zone move between logging
 /// and reading cannot push an entry's sample out of view.
 private struct MirrorWindow {
+    /// Oldest first, today last.
+    let dayKeys: [String]
     let firstKey: String
-    let lastKey: String
     let from: Date
     let to: Date
 
@@ -109,8 +107,10 @@ private struct MirrorWindow {
         guard let first = calendar.date(byAdding: .day, value: 1 - days, to: today),
               let from = calendar.date(byAdding: .day, value: -1, to: first),
               let to = calendar.date(byAdding: .day, value: 2, to: today) else { return nil }
+        dayKeys = (0..<days).compactMap {
+            calendar.date(byAdding: .day, value: $0, to: first).map(DayKey.string(from:))
+        }
         firstKey = DayKey.string(from: first)
-        lastKey = DayKey.string(from: today)
         self.from = from
         self.to = to
     }

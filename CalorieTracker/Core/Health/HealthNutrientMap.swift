@@ -67,6 +67,20 @@ enum HealthNutrientMap {
         let ids = [energy, protein, fat, carbs] + nutrients.values.sorted { $0.rawValue < $1.rawValue }
         return ids.map { HKQuantityType($0) }
     }()
+
+    /// The unit the app writes a type in; nil for a type it never writes.
+    static func unit(of type: HKQuantityTypeIdentifier) -> HKUnit? { units[type] }
+
+    private static let units: [HKQuantityTypeIdentifier: HKUnit] = {
+        var units: [HKQuantityTypeIdentifier: HKUnit] = [
+            energy: .kilocalorie(), protein: .gram(), fat: .gram(), carbs: .gram(),
+            .bodyMass: .gramUnit(with: .kilo),
+        ]
+        for (id, type) in nutrients {
+            units[type] = NutrientCatalog.def(id)?.unit.healthUnit
+        }
+        return units
+    }()
 }
 
 extension NutrientUnit {

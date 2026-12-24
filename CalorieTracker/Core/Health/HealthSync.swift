@@ -46,12 +46,14 @@ enum HealthSync {
     static func start() {
         guard !started else { return }
         started = true
+        HealthSyncPrefs.claimDevice()
         DataEvents.observe { handle($0) }
     }
 
     /// Called on every scene activation: catch up in both directions.
     static func appBecameActive(in context: ModelContext) {
         self.context = context
+        HealthSyncPrefs.claimDevice()
         guard isOn else { return }
         // Access taken away in the Health app since the last run: the switch
         // must not keep saying "On" while nothing is saved.
