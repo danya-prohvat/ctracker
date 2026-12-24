@@ -1,19 +1,21 @@
 import SwiftUI
 import SwiftData
 
-/// "Add food" page (spec §5): pinned search, Recent chips, New product /
-/// Scan cards and the "My products" list. Presented from the day screen in
-/// its own NavigationStack — full-screen cover on Today, card sheet from a
-/// calendar day detail (see AddFoodPresentation); the quantity and
-/// new-product steps are presented modally (see AddFoodRoutes). The Today
-/// empty state can open the flow straight in the scanner or the new-product
-/// form (`AddFoodStart`); that lead step renders in place of the list and
-/// hands over to it when done (see AddFoodLead.swift).
+/// "Add food" page (spec §5; food database search — release 1.1): a pinned
+/// search over the user's products and the built-in food database, Recent
+/// chips, New product / Scan cards, "My products" and "Popular foods".
+/// Presented from the day screen in its own NavigationStack — full-screen
+/// cover on Today, card sheet from a calendar day detail (see
+/// AddFoodPresentation); the quantity and new-product steps are presented
+/// modally (see AddFoodRoutes). Today's scan buttons open the flow straight
+/// in the scanner (`AddFoodStart`); that lead step renders in place of the
+/// list and hands over to it when done (see AddFoodLead.swift).
 struct AddFoodSheet: View {
-    // Internal (not private): AddFoodScanFlow.swift and AddFoodLead.swift
-    // extend this type.
+    // Internal (not private): the type is split across files — the list and
+    // its search (AddFoodListPage.swift), the scanner wiring
+    // (AddFoodScanFlow.swift) and the lead steps (AddFoodLead.swift).
     @Environment(\.modelContext) var context
-    @Environment(\.dismiss) private var dismiss
+    @Environment(\.dismiss) var dismiss
 
     let dayKey: String
 
@@ -22,10 +24,14 @@ struct AddFoodSheet: View {
     var products: [Product]
     @Query private var settingsList: [UserSettings]
 
-    @State private var search = ""
-    @State private var editingProduct: Product?
-    @State private var productToDelete: Product?
-    @State private var creatingProduct = false
+    @State var search = ""
+    /// Food database matches for `search`; set together with it (`updateSearch`).
+    @State var catalogHits: [CatalogFood] = []
+    /// Everyday foods listed before anything is typed; loaded once.
+    @State var popularFoods: [CatalogFood] = []
+    @State var editingProduct: Product?
+    @State var productToDelete: Product?
+    @State var creatingProduct = false
     @State var showScanner = false
     // Set by the scanner, presented once its cover finishes dismissing.
     @State var pendingScan: AddSheet.Kind?
@@ -38,16 +44,7 @@ struct AddFoodSheet: View {
         _lead = State(initialValue: AddFoodLead(start))
     }
 
-    private var settings: UserSettings? { settingsList.first }
-    private var unitSystem: UnitSystem { settings?.unitSystem ?? .metric }
-
-    // List ordering and filtering live in AddFoodProductFiltering.swift; the
-    // raw query order (nil `lastLoggedAt` last) still serves the Recent chips.
-    private var filteredProducts: [Product] {
-        products.byRecentActivity.matching(search)
-    }
-
-    private var recentProducts: [Product] { products.recentlyLogged }
+    var unitSystem: UnitSystem { settingsList.first?.unitSystem ?? .metric }
 
     var body: some View {
         Group {
@@ -81,24 +78,14 @@ struct AddFoodSheet: View {
             .task { applyDebugRoute() }
     }
 
-    private var listPage: some View {
-        content
-            .searchable(
-                text: $search,
-                placement: .navigationBarDrawer(displayMode: .always),
-                prompt: Text("Search my products")
-            )
-            .detailNavBar(
-                title: Text("Add food"),
-                onBack: { dismiss() }
-            )
-    }
-
     @ViewBuilder
     private func addStep(_ kind: AddSheet.Kind) -> some View {
         switch kind {
         case .quantity(let food):
             NavigationStack {
+                // A database food has no product behind it yet (`productID`
+                // nil): the quantity screen starts from its typical serving,
+                // and logging saves it to "My products" (DiaryLogger).
                 QuantityLogView(food: food,
                                 product: products.first { $0.id == food.productID },
                                 dayKey: dayKey,
@@ -109,49 +96,14 @@ struct AddFoodSheet: View {
         }
     }
 
-    private var content: some View {
-        ScrollView {
-            VStack(alignment: .leading, spacing: 0) {
-                if !recentProducts.isEmpty && search.isEmpty {
-                    // Full-bleed so the chips clip at the screen edge (and peek)
-                    // instead of at the 20 pt margin; the row insets itself to align.
-                    AddFoodRecentsRow(products: recentProducts, unitSystem: unitSystem) { log($0) }
-                        .padding(.bottom, 16)
-                }
-                VStack(alignment: .leading, spacing: 0) {
-                    AddFoodActionCards(
-                        onNewProduct: { addSheet = AddSheet(kind: .newProduct(NewProductRoute())) },
-                        onScan: startScan
-                    )
-                    .padding(.bottom, 16)
-                    if search.isEmpty {
-                        AddFoodMealsSection(dayKey: dayKey, unitSystem: unitSystem,
-                                            onLogged: logFinished)
-                    }
-                    AddFoodProductList(
-                        products: filteredProducts,
-                        searchQuery: search.trimmingCharacters(in: .whitespaces),
-                        unitSystem: unitSystem,
-                        onSelect: { log($0) },
-                        onEdit: { editingProduct = $0 },
-                        onDelete: { productToDelete = $0 },
-                        onCreate: { creatingProduct = true }
-                    )
-                }
-                .padding(.horizontal, 20)
-            }
-            .padding(.top, 8)
-            .padding(.bottom, 40)
-            // Recents stay full-bleed within the column: on iPad the chips
-            // clip at the column edge instead of the screen edge.
-            .contentColumn()
-        }
-    }
-
     // MARK: - Actions (scan wiring lives in AddFoodScanFlow.swift)
 
-    private func log(_ product: Product) {
+    func log(_ product: Product) {
         addSheet = AddSheet(kind: .quantity(product.loggable))
+    }
+
+    func log(_ food: CatalogFood) {
+        addSheet = AddSheet(kind: .quantity(LoggableFood(catalog: food)))
     }
 
     /// A completed log closes the whole add flow in ONE step: dismissing this
@@ -173,11 +125,11 @@ struct AddFoodSheet: View {
 
     private func delete(_ product: Product) {
         // Deleting a product removes it from the database; history stays intact
-        // because diary entries carry their own snapshot (spec §2.1).
+        // because diary entries carry their own snapshot (spec §2.1). A product
+        // saved from the food database simply shows up in search again.
         context.delete(product)
         try? context.save()
     }
-
 }
 
 #Preview {

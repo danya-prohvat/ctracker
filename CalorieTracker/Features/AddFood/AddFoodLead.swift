@@ -1,17 +1,20 @@
 import SwiftUI
 
-/// Where the add flow opens (user decision 2026-11-11). The Today empty
-/// state offers "Scan a barcode" and "Add food" one tap away; presenting the
-/// list first and the step over it a moment later flashed the list, so the
-/// lead step renders in place of the list and hands over to it when done.
+/// Where the add flow opens. Scanning is one tap from Today (user decision
+/// 2026-11-11): the nav-bar button and the first-run "Scan a barcode" open
+/// the flow straight in the scanner. Presenting the list first and the
+/// scanner over it a moment later flashed the list, so the lead step renders
+/// in place of the list and hands over to it when done. The first-run "Add
+/// food" opens the list itself — with the food database behind its search it
+/// is no longer an empty page (release 1.1; it used to jump into the
+/// new-product form).
 enum AddFoodStart {
     case list
     case scanner
-    case newProduct
 }
 
 /// The step `AddFoodSheet` currently shows: the scanner, the new-product
-/// form, or the regular list page.
+/// form a lead scan continues in, or the regular list page.
 enum AddFoodLead {
     case scanner
     case newProduct(NewProductRoute)
@@ -21,7 +24,6 @@ enum AddFoodLead {
         switch start {
         case .list: self = .list
         case .scanner: self = .scanner
-        case .newProduct: self = .newProduct(NewProductRoute())
         }
     }
 
@@ -32,9 +34,10 @@ enum AddFoodLead {
 }
 
 extension AddFoodSheet {
-    /// New-product form as the lead step. Save lands on the list, where the
-    /// product is logged by tapping it (user decision 2026-07-14 stays);
-    /// log-once closes the whole flow; Back dismisses to the day screen.
+    /// New-product form as the lead step (a lead scan found a product that
+    /// is not saved yet). Save lands on the list, where the product is logged
+    /// by tapping it (user decision 2026-07-14 stays); log-once closes the
+    /// whole flow; Back dismisses to the day screen.
     func leadForm(_ route: NewProductRoute) -> some View {
         NewProductForm(mode: .logging,
                        prefill: route.prefill,
@@ -67,11 +70,28 @@ extension AddFoodSheet {
 
     func applyDebugRoute() {
         #if DEBUG
-        // Launch with `-initialAddRoute new|scan|qty` to jump into a substep.
-        switch UserDefaults.standard.string(forKey: "initialAddRoute") {
+        let defaults = UserDefaults.standard
+        // `-addFoodSearch apple` opens the page with a prefilled search.
+        let query = defaults.string(forKey: "addFoodSearch") ?? ""
+        updateSearch(query)
+        // `-initialAddRoute new|scan|qty|food|logfood` jumps into a substep;
+        // `food` / `logfood` take the first database food for the prefilled
+        // search (else the first popular one).
+        let food = FoodCatalog.search(query, limit: 1).first
+            ?? FoodCatalog.suggestions(limit: 1).first
+        switch defaults.string(forKey: "initialAddRoute") {
         case "new": addSheet = AddSheet(kind: .newProduct(NewProductRoute()))
         case "scan": showScanner = true
-        case "qty": if let product = products.first { addSheet = AddSheet(kind: .quantity(product.loggable)) }
+        case "qty": if let product = products.first { log(product) }
+        case "food": if let food { log(food) }
+        case "logfood":
+            // Logs it at its typical serving, as the quantity screen's CTA
+            // would — the diary and "My products" after a database food
+            // without a tap.
+            guard let food else { break }
+            DiaryLogger.log(LoggableFood(catalog: food), quantity: food.servingAmount ?? 100,
+                            dayKey: dayKey, in: context)
+            logFinished()
         default: break
         }
         #endif

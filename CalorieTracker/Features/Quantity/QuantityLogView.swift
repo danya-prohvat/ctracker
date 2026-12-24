@@ -6,6 +6,8 @@ import SwiftData
 /// For a saved product a trailing pencil pushes the edit form (user request
 /// 2026-09-27: the swipe/long-press edit in the list was undiscoverable); the
 /// live values re-read from the product, so edits show up right after saving.
+/// A food of the built-in database arrives without a product (no pencil):
+/// `DiaryLogger` saves it to "My products" only when it is actually logged.
 struct QuantityLogView: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -36,9 +38,11 @@ struct QuantityLogView: View {
             per100Carbs: current.per100Carbs,
             unitSystem: unitSystem,
             // Start from the portion the product was entered for ("Per 30 g",
-            // user decision 2026-09-27), 100 g / ml when none. Still never
-            // the last logged quantity (user decision 2026-07-14 stands).
-            initialCanonical: product?.servingAmount ?? 100,
+            // user decision 2026-09-27) or, for a food of the built-in
+            // database that is not a product yet, from its typical serving;
+            // 100 g / ml when none. Still never the last logged quantity
+            // (user decision 2026-07-14 stands).
+            initialCanonical: product?.servingAmount ?? food.servingAmount ?? 100,
             title: "Add quantity",
             // Day-aware CTA: logging into a past day from the calendar must
             // not promise "today" (fix 2026-09-07).
