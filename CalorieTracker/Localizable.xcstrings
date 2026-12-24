@@ -116405,93 +116405,479 @@
         }
       }
     },
-    "No nutrient you track fell short of its goal. Nice work!" : {},
-    "Nothing running low" : {},
-    "Active today" : {},
-    "Add activity calories" : {},
-    "Apple Health" : {},
-    "Apple Health isn't available on this device." : {},
-    "Calories, protein, fat, carbs and the nutrients you track for every food you log, and the weigh-ins you enter here. Edits and deletions follow." : {},
-    "Health access is off" : {},
-    "Keeps your food, weight and activity in step with the Health app." : {},
-    "Not available on this device" : {},
-    "Read from Health" : {},
-    "Saved to Health" : {},
-    "The food and weigh-ins this app saved to Apple Health are removed too." : {},
-    "To sync, allow Calorie Tracker to save calories: Settings → Privacy & Security → Health." : {},
-    "To your daily calorie budget" : {},
-    "Weigh-ins from a smart scale or other apps, and the active calories you burn each day." : {},
-    "You choose what to share in the Health app, and can change it at any time. Nothing else is read." : {},
-    "You're in control" : {},
-    "Your calorie goal already includes your usual activity level. If you're very active, you may prefer to turn this off." : {},
-    "Any lower target would put you under a healthy weight (BMI 18.5). You can maintain your weight instead." : {},
-    "%@ on %@ will be removed. This can't be undone." : {},
-    "%@ since the previous weigh-in" : {},
-    "%lld%% of the way" : {},
-    "After your next weigh-in" : {},
-    "All" : {},
-    "At %@ per week from today. The date updates with every weigh-in." : {},
-    "Change" : {},
-    "Current weight" : {},
-    "Date" : {},
-    "Delete this weigh-in?" : {},
-    "Delete weigh-in" : {},
-    "Down %@" : {},
-    "Edit today's weight" : {},
-    "Forecast" : {},
-    "From your plan" : {},
-    "Goal %@" : {},
-    "Goal %@ reached" : {},
-    "Goal %@ · %@" : {},
-    "History" : {},
-    "Last weigh-in · %@" : {},
-    "Log" : {},
-    "Log daily to see your trend" : {},
-    "Log it in a few taps" : {},
-    "Log today's weight to start your chart" : {},
-    "Log weight" : {},
-    "Log your weight to see how close you are" : {},
-    "Logged today" : {},
-    "Same as the previous weigh-in" : {},
-    "See your weight since %@" : {},
-    "Show earlier" : {},
-    "Start" : {},
-    "Tap a weigh-in to edit it, swipe to delete." : {},
-    "The free plan shows the last 30 days" : {},
-    "To goal" : {},
-    "Today · %@" : {},
-    "Track your weight" : {},
-    "Up %@" : {},
-    "You reached %@" : {},
-    "Your first weigh-in" : {},
-    "%@ will be removed from this meal." : {},
-    "%@ will be removed from your meals. Your logged entries stay." : {},
-    "%lld foods" : {},
-    "%lld items will be added to today's diary." : {},
-    "%lld of %lld free" : {},
-    "%lld of %lld free meals used" : {},
-    "Adds all its foods to the diary" : {},
-    "Copied to today" : {},
-    "Copy" : {},
-    "Copy to today" : {},
-    "Copy to today?" : {},
-    "Delete meal?" : {},
-    "Deselect all" : {},
-    "Edit meal" : {},
-    "Edit quantity" : {},
-    "Foods" : {},
-    "Log your usual foods with one tap" : {},
-    "Meal" : {},
-    "My meals" : {},
-    "New meal" : {},
-    "Remove" : {},
-    "Remove this food?" : {},
-    "Save a meal" : {},
-    "Save as meal" : {},
-    "Save meal" : {},
-    "Saved to My meals" : {},
-    "Select all" : {},
-    "e.g. My breakfast" : {}
+    "No nutrient you track fell short of its goal. Nice work!" : {
+      "comment" : "Trends tab, same empty state: one-sentence body under the heading 'Nothing running low'."
+    },
+    "Nothing running low" : {
+      "comment" : "Trends tab, card 'Nutrients to watch': heading of the empty state when no tracked nutrient fell short in the period. Short heading, no full stop."
+    },
+    "Active today" : {
+      "comment" : "Row label followed by a number of kcal: active energy burned today, read from the Health app. Very short."
+    },
+    "Add activity calories" : {
+      "comment" : "Label of a switch: when on, the active calories burned today (read from the Health app) are added to how much the person may eat today. Short label."
+    },
+    "Apple Health" : {
+      "comment" : "Name of the Settings row and title of its screen: sync with Apple's Health app. Write it the way Apple's own 'Works with Apple Health' badge does in your language: the word Apple followed by the Health app's name from `apple_names.Health` (e.g. French 'Apple Santé', Russian 'Apple Здоровье', Japanese 'Appleヘルスケア', Chinese 'Apple 健康'); if `apple_names.Health` is the English word, keep 'Apple Health'.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Health"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Gezondheid"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Hälsa"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Sundhed"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Helse"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple ヘルスケア"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 건강"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 健康"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple 健康"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple สุขภาพ"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Sức khỏe"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Kesehatan"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Kesihatan"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Sağlık"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Terveys"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Santé"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Salute"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Salud"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Saúde"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Saúde"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Zdravlje"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Zdravje"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Sănătate"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Egészség"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Υγεία"
+          }
+        },
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple صحتي"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple בריאות"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple صحت"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple सेहत"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple স্বাস্থ্য"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Zdraví"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Zdrowie"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Здоровье"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Zdravie"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apple Здоровʼя"
+          }
+        }
+      }
+    },
+    "Apple Health isn't available on this device." : {
+      "comment" : "One sentence on the Apple Health screen when the device has no Health app. 'Apple Health' as in the key 'Apple Health'."
+    },
+    "Calories, protein, fat, carbs and the nutrients you track for every food you log, and the weigh-ins you enter here. Edits and deletions follow." : {
+      "comment" : "Body under 'Saved to Health'. 'Edits and deletions follow' = when you edit or delete an entry in this app, the copy in Health changes too. 'weigh-in' = one recorded body-weight measurement."
+    },
+    "Health access is off" : {
+      "comment" : "Title of an alert shown when the person turns the switch on but iOS has refused the app access to Health data. Short."
+    },
+    "Keeps your food, weight and activity in step with the Health app." : {
+      "comment" : "Caption under the main switch on the Apple Health screen. 'the Health app' = Apple's Health app: use its name from `apple_names.Health`, written the way your language writes app names."
+    },
+    "Not available on this device" : {
+      "comment" : "Settings row value shown instead of On/Off when the device has no Health app (some iPads). Very short."
+    },
+    "Read from Health" : {
+      "comment" : "Heading of the second row in 'How it works': what the app reads from the Health app. Short heading."
+    },
+    "Saved to Health" : {
+      "comment" : "Heading of the first of three rows in the card 'How it works': what the app writes into Apple's Health app. 'Health' = `apple_names.Health`. Short heading."
+    },
+    "The food and weigh-ins this app saved to Apple Health are removed too." : {
+      "comment" : "Extra sentence in the confirmation alert of 'Delete all data', shown when Apple Health sync is on. 'Apple Health' as in the key 'Apple Health'."
+    },
+    "To sync, allow Calorie Tracker to save calories: Settings → Privacy & Security → Health." : {
+      "comment" : "Body of that alert: where in the iPhone's Settings to allow access. 'Calorie Tracker' is the app's name — do not translate it. The three menu names must be EXACTLY Apple's own in your language: `apple_names.Settings`, `apple_names['Privacy & Security']`, `apple_names.Health`. Keep the arrows; in right-to-left languages (ar, he, ur) use ← instead of →."
+    },
+    "To your daily calorie budget" : {
+      "comment" : "Small subtitle under the switch 'Add activity calories' — it completes that label ('Add activity calories … to your daily calorie budget'). Short."
+    },
+    "Weigh-ins from a smart scale or other apps, and the active calories you burn each day." : {
+      "comment" : "Body under 'Read from Health'."
+    },
+    "You choose what to share in the Health app, and can change it at any time. Nothing else is read." : {
+      "comment" : "Body under 'You're in control'."
+    },
+    "You're in control" : {
+      "comment" : "Heading of the third row in 'How it works' (privacy reassurance). Short heading."
+    },
+    "Your calorie goal already includes your usual activity level. If you're very active, you may prefer to turn this off." : {
+      "comment" : "Footnote under the switch 'Add activity calories'. Two calm sentences."
+    },
+    "Any lower target would put you under a healthy weight (BMI 18.5). You can maintain your weight instead." : {
+      "comment" : "Onboarding, target-weight step: amber explanation under the weight wheel when the person wants to lose weight but is already at the lowest healthy weight. Word it like the existing text 'That target would put you under a healthy weight (BMI 18.5). Pick a higher one.' (look it up in the catalog) — same term for BMI, same '18.5' written with Western digits and the decimal separator that existing translation uses. 'maintain your weight' must match the existing button 'Maintain weight'."
+    },
+    "%@ on %@ will be removed. This can't be undone." : {
+      "comment" : "Body of the alert 'Delete this weigh-in?'. First %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs'); second %@ = a date such as '24 Dec' (already formatted in your language). If your language needs another order, number the placeholders (%1$@, %2$@)."
+    },
+    "%@ since the previous weigh-in" : {
+      "comment" : "Line under the weight field in the log sheet, after an up or down arrow icon: how much the weight differs from the previous measurement. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs'). No sign and no word for up/down — the arrow shows it."
+    },
+    "%lld%% of the way" : {
+      "comment" : "Under a progress bar on the weight screen: how much of the way from the starting weight to the goal weight is done, e.g. '43% of the way'. %lld = whole number, %% = a literal percent sign (keep it doubled); place the percent sign as your language does. Short."
+    },
+    "After your next weigh-in" : {
+      "comment" : "Small caption in the 'Change' column when there is only one measurement so far: the change will appear after the next one. Short."
+    },
+    "All" : {
+      "comment" : "Third option of a segmented control over the weight chart: '30 days / 90 days / All' — the whole history. One short word."
+    },
+    "At %@ per week from today. The date updates with every weigh-in." : {
+      "comment" : "Under the heading 'Reach 76 kg by 24 March' on the weight screen: the pace that date assumes. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs') (e.g. '0.5 kg')."
+    },
+    "Change" : {
+      "comment" : "Small column title on the weight screen (shown in capitals where the script has them): how much the weight has changed since the start. Noun, one word if possible."
+    },
+    "Current weight" : {
+      "comment" : "Small label above the big current-weight number."
+    },
+    "Date" : {
+      "comment" : "Row label next to a date picker in the weight log sheet."
+    },
+    "Delete this weigh-in?" : {
+      "comment" : "Title of a confirmation alert. 'weigh-in' = one recorded body-weight measurement; choose one natural noun for it in your language and use it in every text of this pack."
+    },
+    "Delete weigh-in" : {
+      "comment" : "VoiceOver label of the swipe-to-delete action on a row of the weight history."
+    },
+    "Down %@" : {
+      "comment" : "VoiceOver label (and compact text) for a decrease in weight: 'Down 4.9 kg'. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs')."
+    },
+    "Edit today's weight" : {
+      "comment" : "VoiceOver label of the weight card on the Today screen when today's weight is already logged."
+    },
+    "Forecast" : {
+      "comment" : "Legend label under the weight chart for the dotted line that projects the weight toward the goal. One word."
+    },
+    "From your plan" : {
+      "comment" : "Small caption under the current weight when no weigh-in has been logged yet and the number comes from the plan made in onboarding. Short."
+    },
+    "Goal %@" : {
+      "comment" : "Small caption / chart label: the goal weight. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs'). Use the existing translation of 'Goal'."
+    },
+    "Goal %@ reached" : {
+      "comment" : "Caption on the weight card of the Today screen once the goal weight is reached. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs')."
+    },
+    "Goal %@ · %@" : {
+      "comment" : "Caption on the weight card of the Today screen: goal weight and the forecast date, separated by a middle dot. First %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs'), second %@ = a date such as '24 Mar 2027' (already formatted). Keep the ' · ' separator."
+    },
+    "History" : {
+      "comment" : "Section title above the list of past weigh-ins (shown in capitals where the script has them)."
+    },
+    "Last weigh-in · %@" : {
+      "comment" : "Small caption under the current weight: when it was last measured. %@ = a short date such as '20 Dec'. Keep the ' · ' separator."
+    },
+    "Log" : {
+      "comment" : "Label of a small filled button with a plus icon on the weight screen: record today's weight. One short word (verb). Must fit a small pill button."
+    },
+    "Log daily to see your trend" : {
+      "comment" : "Hint on the weight card of the Today screen when there are too few weigh-ins to draw a line. Short."
+    },
+    "Log it in a few taps" : {
+      "comment" : "Subtitle on the weight card / weight screen for a person who has not logged weight yet, under the heading 'Track your weight'. Short."
+    },
+    "Log today's weight to start your chart" : {
+      "comment" : "Hint shown in place of the chart when there are no weigh-ins yet. Short sentence, no full stop."
+    },
+    "Log weight" : {
+      "comment" : "Button label / VoiceOver label: open the sheet to record body weight. Short."
+    },
+    "Log your weight to see how close you are" : {
+      "comment" : "Under the goal heading on the weight screen when no weigh-in exists yet. Short sentence, no full stop."
+    },
+    "Logged today" : {
+      "comment" : "Small caption under the current weight: it was measured today. Short."
+    },
+    "Same as the previous weigh-in" : {
+      "comment" : "Line under the weight field in the log sheet when the value equals the previous measurement."
+    },
+    "See your weight since %@" : {
+      "comment" : "Under the heading 'Unlock full history' over the blurred weight chart for a free user. %@ = a date such as '26 Sep' — the date of the oldest weigh-in."
+    },
+    "Show earlier" : {
+      "comment" : "Text button at the bottom of the weight history list: load older weigh-ins. Short."
+    },
+    "Start" : {
+      "comment" : "Small column title on the weight screen (capitals where the script has them): the starting weight. Noun, one word."
+    },
+    "Tap a weigh-in to edit it, swipe to delete." : {
+      "comment" : "Footnote under the weight history list."
+    },
+    "The free plan shows the last 30 days" : {
+      "comment" : "Caption on the locked part of the weight chart and history for a free user. Short sentence, no full stop. '30' in Western digits."
+    },
+    "To goal" : {
+      "comment" : "Small column title on the weight screen (capitals where the script has them): how much is left to the goal weight, followed below by e.g. '6.4 kg'. Very short."
+    },
+    "Today · %@" : {
+      "comment" : "Line in the weight log sheet: the day being logged. %@ = a date such as '24 December'. Use the existing translation of 'Today'. Keep the ' · ' separator."
+    },
+    "Track your weight" : {
+      "comment" : "Heading on the weight card of the Today screen for a person who has not logged weight yet. Short."
+    },
+    "Up %@" : {
+      "comment" : "VoiceOver label (and compact text) for an increase in weight: 'Up 0.6 kg'. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs')."
+    },
+    "You reached %@" : {
+      "comment" : "Heading on the weight screen once the goal weight is reached. %@ = weight value with its unit, already formatted (e.g. '82.4 kg' or '181.7 lbs'). Warm, short, no exclamation mark unless the key has one."
+    },
+    "Your first weigh-in" : {
+      "comment" : "Line under the weight field in the log sheet when there is no earlier measurement to compare with."
+    },
+    "%@ will be removed from this meal." : {
+      "comment" : "Body of that alert. %@ = the food's name."
+    },
+    "%@ will be removed from your meals. Your logged entries stay." : {
+      "comment" : "Body of that alert. %@ = the meal's name as the person typed it (no quotation marks are added by the app; add none). 'Your logged entries stay' = what was already logged in the diary is not touched."
+    },
+    "%lld foods" : {
+      "comment" : "On a saved-meal tile: how many foods the meal contains, e.g. '3 foods'. PLURAL. The number is 1 or more. 'food' = an item of food, the same word as in the existing 'Search foods'/'Popular foods'."
+    },
+    "%lld items will be added to today's diary." : {
+      "comment" : "Body of that alert. PLURAL. %lld = number of diary entries, 1 or more."
+    },
+    "%lld of %lld free" : {
+      "comment" : "Small counter next to the caption 'My meals' for a free user: how many of the free saved meals are used, e.g. '2 of 3 free'. First number 0–3, second is always 3. Very short; not a plural-sensitive sentence — word it so it reads right for any pair (like '2/3 free')."
+    },
+    "%lld of %lld free meals used" : {
+      "comment" : "Small note under the chip 'Save as meal' and in the new-meal form for a free user: e.g. '3 of 3 free meals used'. First number 0–3, second always 3. Word it so it is right for any pair."
+    },
+    "Adds all its foods to the diary" : {
+      "comment" : "VoiceOver hint of a saved-meal tile: what a tap does."
+    },
+    "Copied to today" : {
+      "comment" : "Short receipt shown in place of the chip after copying."
+    },
+    "Copy" : {
+      "comment" : "Confirm button of that alert. One word."
+    },
+    "Copy to today" : {
+      "comment" : "Small chip button under a PAST day's diary: add that day's entries to today. ≤ ~16 characters if you can. Use the existing translation of 'Today'."
+    },
+    "Copy to today?" : {
+      "comment" : "Title of a confirmation alert."
+    },
+    "Delete meal?" : {
+      "comment" : "Title of a confirmation alert."
+    },
+    "Deselect all" : {
+      "comment" : "The same button once everything is ticked. Short."
+    },
+    "Edit meal" : {
+      "comment" : "VoiceOver label of the '…' button on a saved-meal tile."
+    },
+    "Edit quantity" : {
+      "comment" : "Navigation title of the screen where the quantity of one food inside a saved meal is changed. Short."
+    },
+    "Foods" : {
+      "comment" : "Small caption above the list of foods inside a saved meal (capitals where the script has them). One word."
+    },
+    "Log your usual foods with one tap" : {
+      "comment" : "Subtitle of that hint row."
+    },
+    "Meal" : {
+      "comment" : "Navigation title of a saved meal's page. One word."
+    },
+    "My meals" : {
+      "comment" : "Small section caption in Add food above the row of saved meals; also quoted inside 'Saved to My meals'. a saved meal = a named set of foods the person eats together (e.g. 'My breakfast') that is logged with one tap. Use the SAME noun for it as the existing paywall text 'Save as many meals as you like' (see `reference`). Short."
+    },
+    "New meal" : {
+      "comment" : "Navigation title of the form that creates a saved meal. Short."
+    },
+    "Remove" : {
+      "comment" : "Destructive button of that alert. One word."
+    },
+    "Remove this food?" : {
+      "comment" : "Title of a confirmation alert: remove one food from a saved meal."
+    },
+    "Save a meal" : {
+      "comment" : "Title of a hint row in Add food shown when the person has no saved meals yet. a saved meal = a named set of foods the person eats together (e.g. 'My breakfast') that is logged with one tap. Use the SAME noun for it as the existing paywall text 'Save as many meals as you like' (see `reference`). Short."
+    },
+    "Save as meal" : {
+      "comment" : "Small chip button under a day's diary: save this day's foods as a meal. ≤ ~16 characters if you can. a saved meal = a named set of foods the person eats together (e.g. 'My breakfast') that is logged with one tap. Use the SAME noun for it as the existing paywall text 'Save as many meals as you like' (see `reference`)."
+    },
+    "Save meal" : {
+      "comment" : "Main button of the new-meal form. Short (fits a wide button, still ≤ ~20 characters)."
+    },
+    "Saved to My meals" : {
+      "comment" : "Short receipt shown in place of the chip after saving. 'My meals' exactly as you translated the caption 'My meals'."
+    },
+    "Select all" : {
+      "comment" : "Text button above the list of the day's entries with tick marks. Short."
+    },
+    "e.g. My breakfast" : {
+      "comment" : "Greyed placeholder inside the meal-name field. Keep the 'e.g.' idea in your language's usual short form."
+    }
   },
   "version" : "1.1"
 }
