@@ -116406,7 +116406,24 @@
       }
     },
     "No nutrient you track fell short of its goal. Nice work!" : {},
-    "Nothing running low" : {}
+    "Nothing running low" : {},
+    "Active today" : {},
+    "Add activity calories" : {},
+    "Apple Health" : {},
+    "Apple Health isn't available on this device." : {},
+    "Calories, protein, fat, carbs and the nutrients you track for every food you log, and the weigh-ins you enter here. Edits and deletions follow." : {},
+    "Health access is off" : {},
+    "Keeps your food, weight and activity in step with the Health app." : {},
+    "Not available on this device" : {},
+    "Read from Health" : {},
+    "Saved to Health" : {},
+    "The food and weigh-ins this app saved to Apple Health are removed too." : {},
+    "To sync, allow Calorie Tracker to save calories: Settings → Privacy & Security → Health." : {},
+    "To your daily calorie budget" : {},
+    "Weigh-ins from a smart scale or other apps, and the active calories you burn each day." : {},
+    "You choose what to share in the Health app, and can change it at any time. Nothing else is read." : {},
+    "You're in control" : {},
+    "Your calorie goal already includes your usual activity level. If you're very active, you may prefer to turn this off." : {}
   },
   "version" : "1.1"
 }
