@@ -65,16 +65,19 @@ enum WeightStore {
 
     /// Post-merge cleanup: CloudKit has no unique constraints, so two devices
     /// that each logged (or imported from Apple Health) the same day leave two
-    /// entries for it after syncing. Keeps the newest `loggedAt` (lowest UUID
-    /// on a tie, so every device picks the same one) and deletes the rest
-    /// object by object, so the deletion syncs. Idempotent.
+    /// entries for it after syncing. A weigh-in the person typed beats one
+    /// imported from Health; within the same kind the newest `loggedAt` wins
+    /// (lowest UUID on a tie, so every device picks the same one). The rest
+    /// are deleted object by object, so the deletion syncs. Idempotent.
     static func dedupeMerged(in context: ModelContext) {
         let descriptor = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\.dayKey)])
         guard let all = try? context.fetch(descriptor), all.count > 1 else { return }
         var changed = false
         for twins in Dictionary(grouping: all, by: \.dayKey).values where twins.count > 1 {
             let winner = twins.max { a, b in
-                a.loggedAt == b.loggedAt ? a.id.uuidString > b.id.uuidString : a.loggedAt < b.loggedAt
+                let (aTyped, bTyped) = (a.healthSampleID == nil, b.healthSampleID == nil)
+                if aTyped != bTyped { return bTyped }
+                return a.loggedAt == b.loggedAt ? a.id.uuidString > b.id.uuidString : a.loggedAt < b.loggedAt
             }
             for twin in twins where twin !== winner {
                 context.delete(twin)
