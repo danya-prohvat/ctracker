@@ -42,10 +42,20 @@ struct AddFoodResults {
         // names: the catalog matches in the app language and in English,
         // while the product keeps the name it was saved (or renamed) with.
         let hitIDs = Set(hits.map(\.id))
+        // Own names follow the database's rules too: accents and word order
+        // don't matter ("creme" finds "Crème maison").
+        let words = FoodSearchText.words(query)
         myProducts = ordered.filter { product in
             product.name.localizedCaseInsensitiveContains(query)
                 || product.catalogFoodID.map(hitIDs.contains) == true
+                || Self.name(product.name, containsAll: words)
         }
         database = Array(hits.lazy.filter { !owned.contains($0.id) }.prefix(Self.hitLimit))
+    }
+
+    private static func name(_ name: String, containsAll words: [String]) -> Bool {
+        guard !words.isEmpty else { return false }
+        let key = FoodSearchText.key(name)
+        return words.allSatisfy(key.contains)
     }
 }

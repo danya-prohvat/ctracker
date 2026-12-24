@@ -47,6 +47,9 @@ extension PaywallView {
                 termsLink
                 privacyLink
             }
+            // Last resort at the largest text sizes: wrap, never truncate.
+            .lineLimit(nil)
+            .multilineTextAlignment(.center)
         }
         .font(.footnote)
         .foregroundStyle(Theme.textSecondary)

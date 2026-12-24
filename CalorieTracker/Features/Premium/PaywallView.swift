@@ -22,8 +22,9 @@ struct PaywallView: View {
     @Query private var settingsList: [UserSettings]
 
     @State var selected: PaywallPlan = .yearly
-    /// nil = quotes are still loading (rows show skeletons).
-    @State var quotes: [PaywallPlan: PaywallPlanQuote]?
+    /// nil = quotes are still loading (rows show skeletons). Starts from the
+    /// warm cache, so the first frame already has its final height.
+    @State var quotes: [PaywallPlan: PaywallPlanQuote]? = PaywallQuotesCache.cached
     @State var isWorking = false
     @State var closeVisible = false
     @State var legal: PaywallLegalPage?

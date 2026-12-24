@@ -109,9 +109,11 @@ enum ProductStore {
     /// Post-CloudKit-merge cleanup: two devices can each save the same barcode
     /// — or log the same database food — while offline, so the merged store
     /// ends up with twins. Every device keeps the same deterministic winner
-    /// per barcode / catalog id (lowest UUID), folds the freshest logging
-    /// metadata into it and deletes the rest. History is untouched — diary
-    /// entries carry frozen snapshots (spec §2.1).
+    /// — lowest UUID per barcode, the oldest copy per catalog id (a fresh copy
+    /// appears when the food is logged before the sync arrives, so the older
+    /// one carries the user's edits) — folds the freshest logging metadata
+    /// into it and deletes the rest. History is untouched — diary entries
+    /// carry frozen snapshots (spec §2.1).
     @MainActor
     static func dedupeMerged(in context: ModelContext) {
         let scanned = (try? context.fetch(
@@ -121,22 +123,29 @@ enum ProductStore {
             FetchDescriptor<Product>(predicate: #Predicate { $0.catalogFoodID != nil })
         )) ?? []
         var changed = mergeTwins(Dictionary(grouping: scanned, by: { $0.barcode ?? "" }),
-                                 in: context)
+                                 in: context, keepFirstBy: hasLowerID)
         // `isDeleted` skips a twin the barcode pass has just removed.
         let catalogTwins = fromCatalog.filter { !$0.isDeleted && $0.catalogFoodID?.isEmpty == false }
         changed = mergeTwins(Dictionary(grouping: catalogTwins, by: { $0.catalogFoodID ?? "" }),
-                             in: context) || changed
+                             in: context, keepFirstBy: {
+            $0.createdAt == $1.createdAt ? hasLowerID($0, $1) : $0.createdAt < $1.createdAt
+        }) || changed
         if changed { try? context.save() }
     }
 
-    /// Collapses every group of more than one product into its winner.
-    /// Returns whether anything was deleted.
+    private static func hasLowerID(_ a: Product, _ b: Product) -> Bool {
+        a.id.uuidString < b.id.uuidString
+    }
+
+    /// Collapses every group of more than one product into its winner — the
+    /// first one in the given order. Returns whether anything was deleted.
     @MainActor
     private static func mergeTwins(_ groups: [String: [Product]],
-                                   in context: ModelContext) -> Bool {
+                                   in context: ModelContext,
+                                   keepFirstBy precedes: (Product, Product) -> Bool) -> Bool {
         var changed = false
         for twins in groups.values where twins.count > 1 {
-            guard let winner = twins.min(by: { $0.id.uuidString < $1.id.uuidString }) else {
+            guard let winner = twins.min(by: precedes) else {
                 continue
             }
             for extra in twins where extra !== winner {

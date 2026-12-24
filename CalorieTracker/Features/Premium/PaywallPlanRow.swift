@@ -35,6 +35,10 @@ struct PaywallPlanRow: View {
                         Text("Free for \(trial)")
                             .font(.caption)
                             .foregroundStyle(Theme.accentDeep)
+                    } else if reservesSecondLine {
+                        Text(verbatim: " ")
+                            .font(.caption)
+                            .accessibilityHidden(true)
                     }
                 }
 
@@ -74,6 +78,13 @@ struct PaywallPlanRow: View {
             }
         }
         .buttonStyle(.plain)
+    }
+
+    /// The yearly row gains a second line (trial, per-month price) with its
+    /// quote; its skeleton holds that height, so the page doesn't move when
+    /// prices arrive.
+    private var reservesSecondLine: Bool {
+        plan == .yearly && quote == nil && isLoadingQuotes
     }
 
     /// Store product title when the store provided one, static name otherwise.
@@ -130,6 +141,10 @@ struct PaywallPlanRow: View {
             Text("Pay once, keep forever")
         } else if let perMonth = quote?.pricePerMonth {
             Text("\(perMonth) / month")
+        } else if reservesSecondLine {
+            Text(verbatim: "0.00 / xxxx")
+                .redacted(reason: .placeholder)
+                .accessibilityHidden(true)
         }
     }
 }
