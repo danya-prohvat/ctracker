@@ -3,9 +3,9 @@ import SwiftData
 
 /// "General" card (restyled 2026-11-12: icon tiles, no switches on the root):
 /// units and appearance as menu pickers, language as a sheet, and
-/// Reminders / iCloud sync as value rows (`On` / `Off` + chevron) that push
-/// their own screens — the switch lives there, next to an explanation of
-/// what it does. Reminders drive both the smart meal reminders
+/// Reminders / iCloud sync / Apple Health (`HealthSettingsRow`) as value rows
+/// (`On` / `Off` + chevron) that push their own screens — the switch lives
+/// there, next to an explanation of what it does. Reminders drive both the smart meal reminders
 /// (`MealReminderScheduler`) and the re-engagement series
 /// (`ReengagementNotificationService`), user decision 2026-07-21.
 struct SettingsGeneralCard: View {
@@ -27,6 +27,8 @@ struct SettingsGeneralCard: View {
             remindersRow
             SettingsRowDivider()
             iCloudRow
+            SettingsRowDivider()
+            HealthSettingsRow(settings: settings)
         }
         .glassCard(cornerRadius: Theme.cornerRadius)
         .adaptiveSheet(isPresented: $showLanguagePicker) {
