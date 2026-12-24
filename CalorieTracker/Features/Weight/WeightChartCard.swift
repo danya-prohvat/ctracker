@@ -67,15 +67,19 @@ private struct WeightChartPanel: View {
     }
 
     var body: some View {
-        content
+        let model = model
+        content(model)
+            // An edited or deleted weigh-in must not stay picked with its old number.
+            .onChange(of: model.points) { _, points in
+                if let picked = selection, !points.contains(picked) { selection = nil }
+            }
             #if DEBUG
             .task { if WeightDebug.selectsPoint { selection = model.points.dropLast(4).last } }
             #endif
     }
 
     @ViewBuilder
-    private var content: some View {
-        let model = model
+    private func content(_ model: WeightChartModel) -> some View {
         if isLocked {
             ZStack {
                 chart(model, interactive: false)

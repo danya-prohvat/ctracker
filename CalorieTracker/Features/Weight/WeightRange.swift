@@ -52,3 +52,14 @@ struct WeightLogRequest: Identifiable {
     /// and a tapped row are fixed to their day.
     var allowsDatePick = false
 }
+
+/// True while the Today card's log sheet is up. The card publishes it so
+/// `DayView` can count the sheet in its `hasModalFlow`: the Today root is
+/// rebuilt on a day change (`.id(dayKey)`), and a sheet it does not know
+/// about would be dropped with the number being typed.
+struct WeightLogOpenKey: PreferenceKey {
+    static let defaultValue = false
+    static func reduce(value: inout Bool, nextValue: () -> Bool) {
+        value = value || nextValue()
+    }
+}

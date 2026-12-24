@@ -49,15 +49,16 @@ extension WeightLogSheet {
         }
     }
 
-    /// Free users back-fill inside the 30-day window they can see; Premium
-    /// reaches five years back.
+    /// Free users back-fill inside the 30-day window they can see (the
+    /// feature's one definition of it, `WeightRange.month`); Premium reaches
+    /// five years back.
     private var earliestDay: Date {
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
         let fullHistory = settings.map { PremiumGate.isUnlocked(.deepHistory, settings: $0) } ?? false
         let earliest = fullHistory
             ? calendar.date(byAdding: .year, value: -5, to: today)
-            : calendar.date(byAdding: .day, value: -29, to: today)
+            : DayKey.date(from: WeightRange.month.sinceKey(todayKey: DayKey.today))
         return earliest ?? today
     }
 

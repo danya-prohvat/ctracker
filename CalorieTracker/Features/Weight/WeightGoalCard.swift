@@ -11,7 +11,6 @@ struct WeightGoalCard: View {
     let unitSystem: UnitSystem
 
     private var target: String { WeightFormat.text(goal.targetKg, unitSystem: unitSystem) }
-    private var percent: Int { Int((goal.fraction * 100).rounded()) }
 
     var body: some View {
         VStack(alignment: .leading, spacing: 16) {
@@ -28,21 +27,7 @@ struct WeightGoalCard: View {
                 }
                 Spacer(minLength: 0)
             }
-            VStack(spacing: 7) {
-                bar
-                HStack(alignment: .firstTextBaseline) {
-                    Text(verbatim: WeightFormat.text(progress.startKg, unitSystem: unitSystem))
-                    Spacer(minLength: 8)
-                    Text("\(percent)% of the way")
-                        .foregroundStyle(Theme.accentLabel)
-                    Spacer(minLength: 8)
-                    Text(verbatim: target)
-                }
-                .font(.caption.weight(.medium))
-                .foregroundStyle(Theme.textSecondary)
-                .lineLimit(1)
-                .minimumScaleFactor(0.8)
-            }
+            if let fraction = goal.fraction { way(fraction) }
         }
         .padding(18)
         .glassCard()
@@ -67,17 +52,36 @@ struct WeightGoalCard: View {
         return Text("At \(paceText) per week from today. The date updates with every weigh-in.")
     }
 
-    private var bar: some View {
+    /// Bar from the first weigh-in to the target with both ends labelled.
+    private func way(_ fraction: Double) -> some View {
+        VStack(spacing: 7) {
+            bar(fraction)
+            HStack(alignment: .firstTextBaseline) {
+                Text(verbatim: WeightFormat.text(progress.startKg, unitSystem: unitSystem))
+                Spacer(minLength: 8)
+                Text("\(Int((fraction * 100).rounded()))% of the way")
+                    .foregroundStyle(Theme.accentLabel)
+                Spacer(minLength: 8)
+                Text(verbatim: target)
+            }
+            .font(.caption.weight(.medium))
+            .foregroundStyle(Theme.textSecondary)
+            .lineLimit(1)
+            .minimumScaleFactor(0.8)
+        }
+    }
+
+    private func bar(_ fraction: Double) -> some View {
         GeometryReader { geometry in
             ZStack(alignment: .leading) {
                 Capsule().fill(Theme.barTrack)
                 Capsule()
                     .fill(Theme.accent)
-                    .frame(width: max(geometry.size.width * goal.fraction, goal.fraction > 0 ? 8 : 0))
+                    .frame(width: max(geometry.size.width * fraction, fraction > 0 ? 8 : 0))
             }
         }
         .frame(height: 8)
-        .animation(.spring(duration: 0.6), value: goal.fraction)
+        .animation(.spring(duration: 0.6), value: fraction)
         .accessibilityHidden(true)
     }
 }

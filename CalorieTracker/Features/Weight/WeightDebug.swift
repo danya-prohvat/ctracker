@@ -10,7 +10,7 @@ import SwiftData
 /// `-weightRange 30|90|all` preselects the chart range;
 /// `-weightScroll 1` scrolls the progress screen down to the history list;
 /// `-weightSelect 1` shows the chart with a weigh-in picked, as after a tap;
-/// `-weightState legacy|notarget|reached|single|gain|none` rewrites the
+/// `-weightState legacy|notarget|reached|single|gain|regain|none` rewrites the
 /// store into one of the card's states before the first frame (destructive —
 /// simulator data only).
 enum WeightDebug {
@@ -57,6 +57,10 @@ enum WeightDebug {
             settings.profileGoal = .lose
         case "gain":
             settings.profileTargetWeightKg = current + 6
+            settings.profileGoal = .gain
+        case "regain":
+            // A gain goal below the first weigh-in: no bar "from start to goal".
+            settings.profileTargetWeightKg = current + 2
             settings.profileGoal = .gain
         default:
             break

@@ -6,8 +6,10 @@ struct WeightGoalProgress {
     /// `.lose` or `.gain` — a maintain plan has no goal at all.
     let direction: CalcGoalDirection
     let isReached: Bool
-    /// Share of the way from the first weigh-in to the target, 0…1.
-    let fraction: Double
+    /// Share of the way from the first weigh-in to the target, 0…1. Nil when
+    /// that weigh-in is not on the starting side of the target (a goal set
+    /// later, in the other direction) — there is no honest "way" to show then.
+    let fraction: Double?
     /// Planned pace, kg per week, after the calculator's safety caps.
     let weeklyPaceKg: Double?
     /// When the target is reached at that pace, counted from today and the
@@ -72,7 +74,9 @@ struct WeightProgress {
     private static func goal(currentKg: Double, startKg: Double, settings: UserSettings,
                              today: Date, calendar: Calendar) -> WeightGoalProgress? {
         guard let targetKg = settings.profileTargetWeightKg, targetKg > 0 else { return nil }
-        // The explicit quiz answer wins; older profiles carry only the target.
+        // The explicit answer wins; older profiles carry only the target. The
+        // weight/target pair cannot replace it: the profile weight follows the
+        // newest weigh-in (`WeightStore`), so the pair flips once the goal is passed.
         var direction = settings.profileGoal
             ?? GoalCalculator.direction(currentKg: startKg, targetKg: targetKg)
         if let age = settings.profileAge {
@@ -80,10 +84,16 @@ struct WeightProgress {
         }
         guard direction != .maintain else { return nil }
 
-        let isReached = direction == .lose ? currentKg <= targetKg : currentKg >= targetKg
-        let total = abs(startKg - targetKg)
+        // Judged on the numbers the user sees: a target of 76 kg reads
+        // "167.6 lbs", and a weigh-in of 167.6 lbs (76.02 kg) has reached it.
+        let units = settings.unitSystem
+        let shownCurrent = WeightFormat.display(currentKg, unitSystem: units)
+        let shownTarget = WeightFormat.display(targetKg, unitSystem: units)
+        let isReached = direction == .lose ? shownCurrent <= shownTarget : shownCurrent >= shownTarget
+        let total = direction == .lose ? startKg - targetKg : targetKg - startKg
         let done = direction == .lose ? startKg - currentKg : currentKg - startKg
-        let fraction = isReached ? 1 : (total > 0 ? min(max(done / total, 0), 1) : 0)
+        var fraction: Double? = isReached ? 1 : nil
+        if !isReached, total > 0 { fraction = min(max(done / total, 0), 1) }
 
         var pace: Double?
         var date: Date?

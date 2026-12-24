@@ -82,11 +82,12 @@ extension OnboardingFlow {
         settings.fatGoal = planFat
         settings.carbGoal = planCarbs
         saveProfile()
-        // Release 1.1: the weight from the quiz becomes the first weigh-in,
-        // so the weight card and chart have a start on day one. Only here —
-        // never on Skip — and never when weigh-ins already exist (a re-run
-        // onboarding must not overwrite today's real weigh-in).
-        if weightKg > 0, WeightStore.latest(in: context) == nil {
+        // Release 1.1: the weight from the quiz becomes today's weigh-in, so
+        // the weight card and chart start on day one. Only here — never on
+        // Skip — and never over a weigh-in already logged today. Older
+        // weigh-ins (onboarding finished after an iCloud restore) do not
+        // block it: the card must show the weight the plan was just built on.
+        if weightKg > 0, WeightStore.entry(on: DayKey.today, in: context) == nil {
             WeightStore.log(kg: weightKg, in: context)
         }
         // Focuses → key nutrients, and the tier's share of them switched on
