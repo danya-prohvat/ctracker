@@ -29,11 +29,14 @@ enum ActivityStore {
         let descriptor = FetchDescriptor<DayActivity>(
             predicate: #Predicate { $0.dayKey >= startKey && $0.dayKey <= endKey }
         )
-        var result: [String: Double] = [:]
+        // Twin records of one day (two devices syncing): the newest wins,
+        // the same rule as `record(on:in:)`.
+        var newest: [String: DayActivity] = [:]
         for record in (try? context.fetch(descriptor)) ?? [] {
-            result[record.dayKey] = max(result[record.dayKey] ?? 0, record.activeKcal)
+            if let kept = newest[record.dayKey], kept.updatedAt >= record.updatedAt { continue }
+            newest[record.dayKey] = record
         }
-        return result
+        return newest.mapValues(\.activeKcal)
     }
 
     static func deleteAll(in context: ModelContext) {

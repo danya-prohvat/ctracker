@@ -22,9 +22,6 @@ struct CatalogFood: Identifiable, Hashable {
     /// For the quantity screen. `productID` is nil: the product is created
     /// only when the food is actually logged.
     var loggable: LoggableFood {
-        LoggableFood(productID: nil, name: name, basis: basis,
-                     per100Calories: per100Calories, per100Protein: per100Protein,
-                     per100Fat: per100Fat, per100Carbs: per100Carbs,
-                     per100Micros: per100Micros, lastQuantity: servingAmount)
+        LoggableFood(catalog: self)
     }
 }

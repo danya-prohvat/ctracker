@@ -28,8 +28,8 @@ struct DayView: View {
     @Query(DiaryPresence.anyEntry) private var anyEntry: [DiaryEntry]
 
     @State var showingAdd = false
-    /// Lead step of the add flow being presented (nav-bar scan button and
-    /// the empty-state CTAs open the scanner / the new-product form directly).
+    /// Lead step of the add flow being presented (the nav-bar scan button and
+    /// the empty-state "Scan a barcode" CTA open the scanner directly).
     /// Read by the presentation modifier together with `showingAdd`.
     @State private var addStart: AddFoodStart = .list
     /// IDs of the entries on screen when the add flow opened. While set, entries
@@ -160,7 +160,7 @@ struct DayView: View {
         if !isToday && shownEntries.isEmpty {
             // Prototype: an empty past day shows only the gray empty card;
             // the add affordance stays for spec compliance.
-            DayEmptyStateCard(isToday: false, dateLabel: dayLabel) { startAdd(.list) }
+            DayEmptyStateCard(isToday: false, dateLabel: dayLabel, onAdd: { startAdd(.list) })
                 .padding(.top, 40)
                 .transition(.opacity.combined(with: .scale(scale: 0.97)))
         } else {

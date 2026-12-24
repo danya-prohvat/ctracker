@@ -13,6 +13,8 @@ struct CalorieTrackerApp: App {
         // `-initializeCloudKitSchema 1`: push the full schema to CloudKit
         // Development before deploying it to Production (see the type).
         CloudSchemaInitializer.runIfRequested()
+        // `-foodCatalogSelfCheck 1`: print the food database size and sample searches.
+        FoodCatalogSelfCheck.runIfRequested()
         #endif
         let schema = Schema(versionedSchema: AppSchemaV1.self)
         // CloudKit-backed store only when the user enabled iCloud sync — a free

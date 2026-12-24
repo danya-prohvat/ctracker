@@ -32,6 +32,9 @@ struct MacroSplitRing: View {
         .animation(.snappy(duration: 0.4), value: fat)
         .animation(.snappy(duration: 0.4), value: carbs)
         .accessibilityHidden(true)
+        // A clock-style ring: starts at 12 o'clock in every language.
+        // Without this RTL mirrors the rotation and it starts at 6 o'clock.
+        .environment(\.layoutDirection, .leftToRight)
     }
 
     private func arc(from: Double, to: Double, color: Color) -> some View {

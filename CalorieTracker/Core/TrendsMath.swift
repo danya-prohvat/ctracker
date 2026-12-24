@@ -129,9 +129,14 @@ enum TrendsMath {
                     && !NutrientAccessPolicy.isUnlocked(def.id, settings: settings)
             )
         }
+        // Share of low days, discounted while the nutrient was seen on fewer
+        // than three days: "low 1 of 1" must not outrank "low 4 of 6".
+        func weight(_ row: NutrientShortfall) -> Double {
+            let share = Double(row.daysBelow) / Double(row.daysCounted)
+            return share * min(1, Double(row.daysCounted) / 3)
+        }
         return rows.sorted {
-            let (a, b) = (Double($0.daysBelow) / Double($0.daysCounted),
-                          Double($1.daysBelow) / Double($1.daysCounted))
+            let (a, b) = (weight($0), weight($1))
             return a != b ? a > b : $0.average / $0.goal < $1.average / $1.goal
         }
     }
