@@ -21,11 +21,12 @@ struct QuantityEditor: View {
     let onDelete: (() -> Void)?
     let onCommit: (Double) -> Void   // receives canonical quantity (g / ml)
 
-    @State private var text: String
+    // Not private: key handling lives in QuantityEditor+Keys.swift.
+    @State var text: String
     /// The amount on screen is a suggestion (prefill or a quick chip) until
     /// a key edits it: the first digit replaces it, calculator-style.
     /// Typing 200 over a suggested "182" used to give "1822".
-    @State private var isSuggestion = true
+    @State var isSuggestion = true
     // Untouched-keypad detection (see commit()): exact amount + its prefill string.
     private let initialCanonical: Double
     private let initialText: String
@@ -73,48 +74,15 @@ struct QuantityEditor: View {
         text == initialText ? initialCanonical : (Format.parse(text) ?? 0) * unit.toCanonical
     }
 
+    /// The whole pad stays on screen: the regular layout where it fits, a
+    /// tighter one on small phones (on iPhone SE the floating button used to
+    /// cover the 0 and backspace keys until the screen was scrolled), and
+    /// that tighter one in a scroll view only when even it does not fit.
     var body: some View {
-        ScrollView {
-            VStack(spacing: 0) {
-                HStack(spacing: 8) {
-                    Text(name)
-                        .font(.title.bold())
-                        .foregroundStyle(Theme.textPrimary)
-                        .multilineTextAlignment(.center)
-                    if wasScanned {
-                        ScannedBadge(font: .title3.weight(.semibold))
-                    }
-                }
-                .frame(maxWidth: .infinity)
-                .padding(.top, 8)
-                .padding(.bottom, 20)
-
-                QuantityLiveCard(
-                    quantityText: text,
-                    unitLabel: unit.label,
-                    calories: NutritionMath.scaled(per100: per100Calories, quantity: canonical),
-                    protein: NutritionMath.scaled(per100: per100Protein, quantity: canonical),
-                    fat: NutritionMath.scaled(per100: per100Fat, quantity: canonical),
-                    carbs: NutritionMath.scaled(per100: per100Carbs, quantity: canonical)
-                )
-
-                // The 400 cap keeps calculator-style key proportions inside
-                // an iPad form sheet; equals the widest iPhone width, so no-op
-                // there. The header and live card stay at content width.
-                QuantityQuickChips(unit: unit) { picked in
-                    text = picked
-                    isSuggestion = true
-                }
-                .contentColumn(400)
-                .padding(.top, 16)
-
-                QuantityKeypad(onKey: handleKey)
-                    .contentColumn(400)
-                    .padding(.top, 12)
-            }
-            .padding(.horizontal, 20)
-            .padding(.top, 8)
-            .padding(.bottom, 12)
+        ViewThatFits(in: .vertical) {
+            VStack(spacing: 0) { content(compact: false); Spacer(minLength: 0) }
+            VStack(spacing: 0) { content(compact: true); Spacer(minLength: 0) }
+            ScrollView { content(compact: true) }
         }
         .safeAreaInset(edge: .bottom, spacing: 0) {
             QuantityActionBar(
@@ -127,49 +95,56 @@ struct QuantityEditor: View {
         .detailNavBar(title: Text(title), onBack: onBack)
     }
 
+    private func content(compact: Bool) -> some View {
+        VStack(spacing: 0) {
+            HStack(spacing: 8) {
+                Text(name)
+                    .font(compact ? .title2.bold() : .title.bold())
+                    .foregroundStyle(Theme.textPrimary)
+                    .multilineTextAlignment(.center)
+                if wasScanned {
+                    ScannedBadge(font: .title3.weight(.semibold))
+                }
+            }
+            .frame(maxWidth: .infinity)
+            .padding(.top, compact ? 0 : 8)
+            .padding(.bottom, compact ? 10 : 20)
+
+            QuantityLiveCard(
+                quantityText: text,
+                unitLabel: unit.label,
+                calories: NutritionMath.scaled(per100: per100Calories, quantity: canonical),
+                protein: NutritionMath.scaled(per100: per100Protein, quantity: canonical),
+                fat: NutritionMath.scaled(per100: per100Fat, quantity: canonical),
+                carbs: NutritionMath.scaled(per100: per100Carbs, quantity: canonical),
+                compact: compact
+            )
+
+            // The 400 cap keeps calculator-style key proportions inside
+            // an iPad form sheet; equals the widest iPhone width, so no-op
+            // there. The header and live card stay at content width.
+            QuantityQuickChips(unit: unit) { picked in
+                text = picked
+                isSuggestion = true
+            }
+            .contentColumn(400)
+            .padding(.top, compact ? 10 : 16)
+
+            QuantityKeypad(keyHeight: compact ? 44 : 54, onKey: handleKey)
+                .contentColumn(400)
+                .padding(.top, compact ? 8 : 12)
+        }
+        .padding(.horizontal, 20)
+        .padding(.top, compact ? 4 : 8)
+        .padding(.bottom, compact ? 8 : 12)
+    }
+
     // MARK: - Commit
 
     /// Writes the canonical quantity, with a success haptic on confirm.
     private func commit() {
         Haptics.success()
         onCommit(canonical)
-    }
-
-    // MARK: - Editing model (prototype key handling)
-
-    private func handleKey(_ key: QuantityKey) {
-        Haptics.tap()
-        var s = text
-        let separator = Locale.current.decimalSeparator ?? "."
-        switch key {
-        case .backspace:
-            s = s.count > 1 ? String(s.dropLast()) : "0"
-        case .separator:
-            if !s.contains(separator) { s += separator }
-        case .digit(let digit):
-            if isSuggestion {
-                s = "\(digit)"
-            } else if let sepRange = s.range(of: separator) {
-                // One decimal place only (user decision 2026-07-16).
-                if s[sepRange.upperBound...].isEmpty { s += "\(digit)" }
-            } else if s == "0" {
-                s = "\(digit)"
-            } else if s.count < Self.maxDigits {
-                s += "\(digit)"
-            }
-        }
-        text = s
-        isSuggestion = false
-    }
-
-    /// Same global sanity cap as `numericInputLimit`: 4 integer digits
-    /// (9999 g / ml) plus at most one decimal place.
-    private static let maxDigits = 4
-
-    /// Keypad string for a canonical amount, clamped to the cap.
-    private static func inputString(fromCanonical canonical: Double, unit: FoodUnit) -> String {
-        let s = NumericInput.limited(Format.editable(canonical / unit.toCanonical), maxDigits: maxDigits)
-        return s.isEmpty ? "0" : s
     }
 }
 

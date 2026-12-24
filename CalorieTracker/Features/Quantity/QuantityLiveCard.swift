@@ -9,6 +9,8 @@ struct QuantityLiveCard: View {
     let protein: Double
     let fat: Double
     let carbs: Double
+    /// Tighter insets for screens the regular card does not fit (iPhone SE).
+    var compact = false
 
     var body: some View {
         VStack(spacing: 0) {
@@ -30,7 +32,7 @@ struct QuantityLiveCard: View {
             Rectangle()
                 .fill(Theme.separator)
                 .frame(height: 1)
-                .padding(.top, 18)
+                .padding(.top, compact ? 10 : 18)
 
             HStack(spacing: 0) {
                 totalColumn(value: Format.kcal(calories), caption: "KCAL", color: Theme.accentLabel)
@@ -38,10 +40,10 @@ struct QuantityLiveCard: View {
                 totalColumn(value: Format.amount(fat), caption: "FAT", color: Theme.textPrimary)
                 totalColumn(value: Format.amount(carbs), caption: "CARB", color: Theme.textPrimary)
             }
-            .padding(.top, 18)
+            .padding(.top, compact ? 10 : 18)
         }
         .frame(maxWidth: .infinity)
-        .padding(24)
+        .padding(compact ? 16 : 24)
         .glassCard(cornerRadius: 20)
     }
 

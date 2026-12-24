@@ -13,6 +13,8 @@ enum QuantityKey: Hashable {
 /// The pad is never mirrored: like the system number pad, it reads 1 2 3
 /// in Arabic and Hebrew too (it showed 3 2 1 until 2026-12-24).
 struct QuantityKeypad: View {
+    /// 54 pt keys; 44 on screens where the full pad does not fit.
+    var keyHeight: CGFloat = 54
     let onKey: (QuantityKey) -> Void
 
     // Bumped on every key press to fire the keyboard-like tap haptic.
@@ -45,7 +47,7 @@ struct QuantityKeypad: View {
         } label: {
             keyLabel(for: key)
                 .frame(maxWidth: .infinity)
-                .frame(height: 54)
+                .frame(height: keyHeight)
                 .contentShape(RoundedRectangle(cornerRadius: Theme.radiusButton, style: .continuous))
                 .glassCard(cornerRadius: Theme.radiusButton)
         }
