@@ -41,6 +41,9 @@ extension OnboardingFlow {
 
     private func move(to next: OnboardingStep, back: Bool) {
         goingBack = back
+        // The target wheel must hold its suggestion before the step slides
+        // in — set in `onAppear` it would visibly jump mid-transition.
+        if next == .target { prepareTargetWeight() }
         withAnimation(.easeInOut(duration: 0.3)) {
             step = next
         }
@@ -58,9 +61,8 @@ extension OnboardingFlow {
     /// Resuming mid-flow after a relaunch: answers come back from the
     /// profile; late steps only need their derived values recomputed.
     func resumeIfNeeded() {
-        if step.rawValue >= OnboardingStep.target.rawValue, !targetInitialized {
-            targetWeightKg = weightKg
-            targetInitialized = true
+        if step.rawValue >= OnboardingStep.target.rawValue {
+            prepareTargetWeight()
         }
         if step.rawValue >= OnboardingStep.pace.rawValue, weeklyPaceKg == nil,
            effectiveGoal != .maintain {

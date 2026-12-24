@@ -108,13 +108,13 @@ extension OnboardingFlow {
                         Group {
                             if useImperial {
                                 Picker("Weight", selection: weightLbsSelection) {
-                                    ForEach(77...440, id: \.self) { value in
+                                    ForEach(GoalRules.wheelRangeLbs, id: \.self) { value in
                                         Text("\(value) lbs").tag(value)
                                     }
                                 }
                             } else {
                                 Picker("Weight", selection: weightKgSelection) {
-                                    ForEach(35...200, id: \.self) { value in
+                                    ForEach(GoalRules.wheelRangeKg, id: \.self) { value in
                                         Text("\(value) kg").tag(value)
                                     }
                                 }

@@ -37,6 +37,9 @@ struct OnboardingFlow: View {
     @State var activity: CalcActivity?
     @State var targetWeightKg: Double
     @State var targetInitialized: Bool
+    /// The target this session put on the wheel itself (`prepareTargetWeight`);
+    /// while the wheel still shows it, it follows corrected answers.
+    @State var autoTargetKg: Double?
     @State var useImperial: Bool
 
     // Quiz answers (onboarding v2).
@@ -89,6 +92,21 @@ struct OnboardingFlow: View {
         _focuses = State(initialValue: settings.focuses)
         _lunchMinutes = State(initialValue: settings.lunchReminderMinutes)
         _dinnerMinutes = State(initialValue: settings.dinnerReminderMinutes)
+        #if DEBUG
+        // `-onboardingStep target -onboardingGoal lose …` (OnboardingDebugLaunch).
+        if let debug = OnboardingDebugLaunch.current {
+            _step = State(initialValue: debug.step)
+            _goal = State(initialValue: debug.goal ?? settings.profileGoal)
+            _age = State(initialValue: debug.age ?? settings.profileAge ?? 25)
+            _heightCm = State(initialValue: debug.heightCm ?? settings.profileHeightCm ?? 170)
+            _weightKg = State(initialValue: debug.weightKg ?? weight)
+            _useImperial = State(initialValue: debug.imperial ?? (settings.unitSystem == .us))
+            if let target = debug.targetKg {
+                _targetWeightKg = State(initialValue: target)
+                _targetInitialized = State(initialValue: true)
+            }
+        }
+        #endif
     }
 
     var body: some View {
