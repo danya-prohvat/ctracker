@@ -122,14 +122,7 @@ struct NewProductForm: View {
 
         switch mode {
         case .editing(let product):
-            product.name = trimmedName
-            product.basis = fields.basis
-            product.calories = v.cals
-            product.protein = v.p
-            product.fat = v.f
-            product.carbs = v.c
-            product.micros = micros
-            product.servingAmount = fields.perAmount
+            fields.apply(to: product, loaded: loadedFields)
             try? context.save()
             dismiss()
 

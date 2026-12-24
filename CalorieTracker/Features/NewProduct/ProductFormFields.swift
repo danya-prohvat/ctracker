@@ -51,6 +51,35 @@ struct ProductFormFields: Equatable {
          (Format.parse(carbsText) ?? 0) * per100Factor)
     }
 
+    // MARK: - Saving an edit
+
+    /// Writes an edit back to the product. The fields show one decimal, so a
+    /// value the user left alone keeps the stored number instead of being
+    /// re-parsed: 0.049 mg would come back as "0" and disappear. `loaded` is
+    /// the state right after `load(product:)`; a changed "Per" amount or
+    /// basis gives every field a new meaning, so then all of them are parsed.
+    func apply(to product: Product, loaded: ProductFormFields) {
+        let sameBase = perAmount == loaded.perAmount && basis == loaded.basis
+        func isUntouched(_ field: KeyPath<ProductFormFields, String>) -> Bool {
+            sameBase && self[keyPath: field] == loaded[keyPath: field]
+        }
+        let v = macroValues()
+        if !isUntouched(\.caloriesText) { product.calories = v.cals }
+        if !isUntouched(\.proteinText) { product.protein = v.p }
+        if !isUntouched(\.fatText) { product.fat = v.f }
+        if !isUntouched(\.carbsText) { product.carbs = v.c }
+
+        var micros = parsedMicros()
+        for (id, stored) in product.micros
+        where sameBase && (microTexts[id] ?? "") == (loaded.microTexts[id] ?? "") {
+            micros[id] = stored
+        }
+        product.micros = micros
+        product.name = trimmedName
+        product.basis = basis
+        product.servingAmount = perAmount
+    }
+
     // MARK: - Loading
 
     /// 0 → empty text: fields are never pre-filled with zeros (spec §5).
