@@ -34,10 +34,12 @@ struct CalendarStatsRow: View {
                 statCard(values[0])
                 statCard(values[1])
             }
+            .fixedSize(horizontal: false, vertical: true)
             HStack(spacing: 12) {
                 statCard(values[2])
                 statCard(values[3])
             }
+            .fixedSize(horizontal: false, vertical: true)
         }
     }
 
@@ -91,8 +93,10 @@ struct CalendarStatsRow: View {
     private func statCard(_ item: StatValue) -> some View {
         VStack(alignment: .leading, spacing: 0) {
             header(item)
-            valueLine(item)
-                .padding(.top, 10)
+            // Takes up the slack of a pair where one title wraps, so values
+            // and bars stay level across the two cards.
+            Spacer(minLength: 10)
+            CalendarStatValueLine(value: item.value, goal: item.goal, unit: item.unit)
             if let progress = item.progress {
                 progressBar(fraction: progress, color: item.barColor)
                     .padding(.top, 12)
@@ -100,7 +104,7 @@ struct CalendarStatsRow: View {
             CalendarStatFooter(period: caption, activityBonus: item.activityBonus)
                 .padding(.top, 10)
         }
-        .frame(maxWidth: .infinity, alignment: .leading)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .leading)
         .padding(.vertical, 16)
         .padding(.horizontal, 18)
         .glassCard(cornerRadius: 18)
@@ -120,31 +124,6 @@ struct CalendarStatsRow: View {
                 .foregroundStyle(Theme.textSecondary)
             Spacer(minLength: 0)
         }
-    }
-
-    /// "1 728 / 2 000 g" — neutral average, muted "/ goal" and unit. Shrinks to
-    /// fit the half-width card rather than truncating.
-    private func valueLine(_ item: StatValue) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 3) {
-            Text(verbatim: item.value)
-                .font(.stat(.title))
-                .foregroundStyle(Theme.textPrimary)
-                .contentTransition(.numericText())
-            if let goal = item.goal {
-                Text(verbatim: "/ \(goal)")
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textTertiary)
-                    // Read "of 2 000", not "slash 2 000".
-                    .accessibilityLabel(Text("of \(goal)"))
-            }
-            if let unit = item.unit {
-                Text(unit)
-                    .font(.subheadline)
-                    .foregroundStyle(Theme.textTertiary)
-            }
-        }
-        .lineLimit(1)
-        .minimumScaleFactor(0.6)
     }
 
     /// Thin capsule filled to `fraction` in the status color; fills from the

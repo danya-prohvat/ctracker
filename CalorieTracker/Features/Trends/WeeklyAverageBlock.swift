@@ -21,7 +21,12 @@ struct WeeklyAverageBlock: View {
                     .contentTransition(.numericText(value: average))
                 if let budget = report.period.averageBudget {
                     let goal = Format.kcal(budget.rounded())
-                    Text(verbatim: "/ \(goal)")
+                    // Its own text, so it stays before the goal in RTL.
+                    Text(verbatim: "/")
+                        .font(.subheadline)
+                        .foregroundStyle(Theme.textTertiary)
+                        .accessibilityHidden(true)
+                    Text(verbatim: goal)
                         .font(.subheadline)
                         .foregroundStyle(Theme.textTertiary)
                         // Read "of 2 300", not "slash 2 300".

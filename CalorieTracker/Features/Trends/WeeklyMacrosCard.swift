@@ -42,7 +42,10 @@ struct WeeklyMacrosCard: View {
                         .minimumScaleFactor(0.8)
                 }
                 if let goal, goal > 0 {
-                    MacroShareBar(fraction: consumed / goal, color: tint)
+                    // Status colour of a retrospective surface, as in Trends
+                    // and the calendar's averages; the tile names the macro.
+                    MacroShareBar(fraction: consumed / goal,
+                                  color: CalendarRingState(consumed: consumed, target: goal).color)
                 }
             }
         }

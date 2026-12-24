@@ -21,6 +21,8 @@ struct CalendarActivityNote: View {
                     .font(.stat(.caption, .semibold))
                     .contentTransition(.numericText(value: bonus))
             }
+            // The stack would mirror the plus to the wrong side as well.
+            .environment(\.layoutDirection, .leftToRight)
         }
         .foregroundStyle(Theme.activity)
         .lineLimit(1)
