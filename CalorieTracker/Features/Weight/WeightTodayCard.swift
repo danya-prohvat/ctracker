@@ -59,6 +59,7 @@ struct WeightTodayCard: View {
         .adaptiveSheet(item: $logRequest) { request in
             WeightLogSheet(request: request)
         }
+        .preference(key: WeightLogOpenKey.self, value: logRequest != nil)
         .onPossibleDayChange { todayKey = DayKey.today }
         .weightCardDebugHooks(logRequest: $logRequest)
     }
