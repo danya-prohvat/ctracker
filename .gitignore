@@ -23,3 +23,6 @@ DerivedData/
 
 ## Not part of this app
 outputs/
+
+## Agent worktrees (nested checkouts)
+.claude/worktrees/
