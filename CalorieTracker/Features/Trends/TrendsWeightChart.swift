@@ -41,7 +41,7 @@ struct TrendsWeightChart: View {
             Chart {
                 ForEach(points) { point in
                     AreaMark(x: .value("Day", moment(point)),
-                             yStart: .value("Floor", domain.lowerBound),
+                             yStart: .value(TrendsPlotAnchor.floor, domain.lowerBound),
                              yEnd: .value("Weight", value(point)))
                         .interpolationMethod(.monotone)
                         .foregroundStyle(LinearGradient(

@@ -65,3 +65,13 @@ enum TrendsChartAxis {
         return result
     }
 }
+
+/// Names of plot dimensions that only anchor a mark (where a bar starts, the
+/// floor of an area). They are never shown or read out, so they are plain
+/// strings: a literal here would be extracted into the String Catalog.
+enum TrendsPlotAnchor {
+    static let start = String("Start")
+    static let end = String("End")
+    static let base = String("Base")
+    static let floor = String("Floor")
+}

@@ -25,14 +25,14 @@ struct TrendsCaloriesChart: View {
         Chart(bars) { bar in
             let span = TrendsChartAxis.inset(bar, range: range)
             if let budget = bar.budget {
-                RectangleMark(xStart: .value("Start", span.lowerBound), xEnd: .value("End", span.upperBound),
-                              yStart: .value("Base", 0), yEnd: .value("Goal", budget))
+                RectangleMark(xStart: .value(TrendsPlotAnchor.start, span.lowerBound), xEnd: .value(TrendsPlotAnchor.end, span.upperBound),
+                              yStart: .value(TrendsPlotAnchor.base, 0), yEnd: .value("Goal", budget))
                     .foregroundStyle(Theme.ringTrack)
                     .clipShape(barShape)
                     .accessibilityHidden(true)
             }
-            RectangleMark(xStart: .value("Start", span.lowerBound), xEnd: .value("End", span.upperBound),
-                          yStart: .value("Base", 0), yEnd: .value("Calories", grown ? bar.calories : 0))
+            RectangleMark(xStart: .value(TrendsPlotAnchor.start, span.lowerBound), xEnd: .value(TrendsPlotAnchor.end, span.upperBound),
+                          yStart: .value(TrendsPlotAnchor.base, 0), yEnd: .value("Calories", grown ? bar.calories : 0))
                 .foregroundStyle(bar.state.color)
                 .clipShape(barShape)
                 .accessibilityLabel(Text(bar.start, format: .dateTime.day().month().locale(locale)))
