@@ -47,6 +47,8 @@ private struct WeeklyReportCardHost: View {
     /// The week's entries — a change signal only; the numbers come from
     /// `TrendsMath` (via `WeeklyReport.load`).
     @Query private var entries: [DiaryEntry]
+    /// Same for the week's activity: it can arrive late (iCloud, Health).
+    @Query private var activity: [DayActivity]
     @State private var report: WeeklyReport?
     @State private var showReport = false
     @State private var showPaywall = false
@@ -62,6 +64,9 @@ private struct WeeklyReportCardHost: View {
         self.todayKey = todayKey
         self.settings = settings
         _entries = Query(filter: #Predicate<DiaryEntry> { $0.dayKey >= startKey && $0.dayKey <= endKey })
+        // Sorted, so `signature` doesn't depend on the fetch order.
+        _activity = Query(filter: #Predicate<DayActivity> { $0.dayKey >= startKey && $0.dayKey <= endKey },
+                          sort: \.updatedAt)
     }
 
     var body: some View {
@@ -93,6 +98,8 @@ private struct WeeklyReportCardHost: View {
         .adaptiveSheet(isPresented: $showPaywall) {
             PaywallView()
         }
+        // Until `reportDismissed` has run when it still has a tab to switch.
+        .preference(key: CardModalOpenKey.self, value: showReport || showPaywall || opensTrendsOnDismiss)
         #if DEBUG
         // `-weeklyDebugReminders 1`: the Reminders screen without a tap.
         .fullScreenCover(isPresented: $debugShowsReminders) {
@@ -102,12 +109,16 @@ private struct WeeklyReportCardHost: View {
         #endif
     }
 
-    /// Everything the summary depends on: the week's entries and the goals,
-    /// tier and tracked nutrients it is judged against.
+    /// Everything the summary depends on: the week's entries and activity and
+    /// the goals, tier and tracked nutrients it is judged against.
     private var signature: Int {
         var hasher = Hasher()
         hasher.combine(entries.count)
         hasher.combine(entries.reduce(0) { $0 + $1.calories + $1.protein }.rounded())
+        for record in activity {
+            hasher.combine(record.id)
+            hasher.combine(record.activeKcal)
+        }
         hasher.combine(settings.calorieGoal)
         hasher.combine(settings.proteinGoal)
         hasher.combine(settings.fatGoal)
@@ -133,7 +144,7 @@ private struct WeeklyReportCardHost: View {
     }
 
     private func openReport() {
-        // Weigh-ins and activity of that week are not part of `signature`
+        // Weigh-ins of that week are not part of `signature`
         // (a late sync is rare) — the report is re-read when it is opened.
         load()
         WeeklyReportWindow.markSeen(weekStartKey: startKey, on: todayKey)

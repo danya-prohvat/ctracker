@@ -40,8 +40,8 @@ struct TrendsNutrientsCard: View {
                 }
             } else if hasData {
                 message(icon: "checkmark.seal.fill", tint: Theme.accent, fill: Theme.accentSoft,
-                        title: "All on track",
-                        text: "Every nutrient you track stayed close to its goal. Nice work!")
+                        title: "Nothing running low",
+                        text: "No nutrient you track fell short of its goal. Nice work!")
             } else {
                 message(icon: "leaf.fill", tint: Theme.emptyCircleRingMuted, fill: Theme.emptyCircleFillMuted,
                         title: "Nothing to show yet",

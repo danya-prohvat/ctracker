@@ -54,6 +54,7 @@ struct PreviousDayCard: View {
         .adaptiveSheet(isPresented: $showingPaywall) {
             PaywallView()
         }
+        .preference(key: CardModalOpenKey.self, value: showingPaywall)
     }
 
     private var card: some View {

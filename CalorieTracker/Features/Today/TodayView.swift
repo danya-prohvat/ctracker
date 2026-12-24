@@ -7,13 +7,13 @@ import SwiftData
 /// The day key is state, not a one-shot computation: an app left open (or
 /// resumed from suspension) across midnight must start logging into the new
 /// day, so the key refreshes via `onPossibleDayChange`. While an add/edit
-/// modal is open the refresh is deferred (fix 2026-09-08): applying `.id`
+/// modal — or a sheet of one of the cards — is open the refresh is deferred (fix 2026-09-08): applying `.id`
 /// immediately would recreate `DayView` and tear the flow down mid-typing.
 /// The deferred entry still lands on the day the flow was opened for — that
 /// day-stamping is intended and unchanged.
 struct TodayView: View {
     @State private var dayKey = DayKey.today
-    /// Mirrors `DayView`'s add/edit modal state (reported via binding).
+    /// Mirrors `DayView`'s modal state (reported via binding).
     @State private var modalFlowActive = false
     /// Day refresh captured while a modal flow was open; applied on close.
     @State private var pendingDayKey: String?

@@ -103,12 +103,13 @@ struct TrendsCaloriesLegend: View {
 
     var body: some View {
         VStack(alignment: .leading, spacing: 8) {
-            FlowLayout(spacing: 14) {
-                ForEach(Self.states.filter { counts[$0] > 0 }, id: \.self) { state in
-                    item(swatch: Circle().fill(state.color).frame(width: 8, height: 8),
-                         count: counts[state], label: Text(state.name))
-                }
-                if showsGoal {
+            // Without a goal there is nothing to judge the days by.
+            if showsGoal {
+                FlowLayout(spacing: 14) {
+                    ForEach(Self.states.filter { counts[$0] > 0 }, id: \.self) { state in
+                        item(swatch: Circle().fill(state.color).frame(width: 8, height: 8),
+                             count: counts[state], label: Text(state.name))
+                    }
                     item(swatch: RoundedRectangle(cornerRadius: 2, style: .continuous)
                             .fill(Theme.ringTrack).frame(width: 8, height: 12),
                          count: nil, label: Text("Goal"))

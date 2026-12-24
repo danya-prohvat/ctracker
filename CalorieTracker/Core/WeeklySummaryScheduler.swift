@@ -19,6 +19,13 @@ enum WeeklySummaryScheduler {
     /// Fire time on the first day of the week, minutes from midnight.
     static let fireMinutes = 9 * 60
 
+    /// UserDefaults, per device: request id → the absolute moment it was
+    /// planned for (see `apply`).
+    private static let plannedKey = "weeklyReport.plannedFire"
+
+    /// A request and the moment it fires in the time zone it was planned in.
+    private typealias Planned = (request: UNNotificationRequest, fire: Date)
+
     /// Passes run one after another, so the last call always wins.
     @MainActor private static var lastPass: Task<Void, Never>?
 
@@ -60,7 +67,7 @@ enum WeeklySummaryScheduler {
     /// fire time on the first morning) and the running one (fires next week).
     @MainActor
     private static func requests(now: Date, in context: ModelContext,
-                                 settings: UserSettings) -> [UNNotificationRequest] {
+                                 settings: UserSettings) -> [Planned] {
         let calendar = Calendar.current
         guard let nextWeekDay = calendar.date(byAdding: .day, value: 7, to: now) else { return [] }
         let weeks = [DayKey.string(from: now), DayKey.string(from: nextWeekDay)]
@@ -75,8 +82,8 @@ enum WeeklySummaryScheduler {
             let period = TrendsMath.period(endingOn: week.endKey, days: 7, in: context, settings: settings)
             guard period.days.count >= WeeklyReport.minLoggedDays,
                   let average = period.averages?.avgCalories else { return nil }
-            return request(id: idPrefix + week.startKey, fire: fire, calendar: calendar,
-                           days: period.days.count, average: average, languageCode: settings.languageCode)
+            return (request(id: idPrefix + week.startKey, fire: fire, calendar: calendar,
+                            days: period.days.count, average: average, languageCode: settings.languageCode), fire)
         }
     }
 
@@ -107,7 +114,7 @@ enum WeeklySummaryScheduler {
     // MARK: - Applying
 
     @MainActor
-    private static func enqueue(_ requests: [UNNotificationRequest]) {
+    private static func enqueue(_ requests: [Planned]) {
         let previous = lastPass
         lastPass = Task { @MainActor in
             await previous?.value
@@ -116,21 +123,46 @@ enum WeeklySummaryScheduler {
     }
 
     @MainActor
-    private static func replacePending(with requests: [UNNotificationRequest]) async {
+    private static func replacePending(with requests: [Planned]) async {
         let center = UNUserNotificationCenter.current()
         #if DEBUG
         await WeeklySummaryDebug.authorizeIfRequested(center)
         #endif
-        let stale = await center.pendingNotificationRequests().map(\.identifier)
-            .filter { $0.hasPrefix(idPrefix) }
-        center.removePendingNotificationRequests(withIdentifiers: stale)
+        // Everything that has to be awaited comes first: the pass also runs
+        // on the way to the background, and a suspension between removing
+        // and adding would leave nothing planned.
         let status = await center.notificationSettings().authorizationStatus
-        if status == .authorized || status == .provisional {
-            for request in requests { try? await center.add(request) }
-        }
+        let pending = await center.pendingNotificationRequests().map(\.identifier)
+            .filter { $0.hasPrefix(idPrefix) }
+        let allowed = status == .authorized || status == .provisional
+        apply(allowed ? requests : [], pending: pending, center: center)
         #if DEBUG
         await WeeklySummaryDebug.printPending(center, prefix: idPrefix, planned: requests.count, status: status)
         #endif
+    }
+
+    /// Swaps the pending requests for `requests` in one go (synchronous on
+    /// purpose). A week whose planned moment has passed was delivered and is
+    /// never planned again — after a flight west 9:00 lies ahead once more.
+    /// Still pending past that moment means the opposite: the trigger follows
+    /// the local clock, so it moved with the traveller and stays plannable.
+    @MainActor
+    private static func apply(_ requests: [Planned], pending: [String], center: UNUserNotificationCenter) {
+        let now = Date().timeIntervalSince1970
+        let stored = UserDefaults.standard.dictionary(forKey: plannedKey) as? [String: Double] ?? [:]
+        // Two weeks back is more than any time zone can bring up again.
+        var planned = stored.filter { id, fire in
+            fire <= now && fire > now - 14 * 86_400 && !pending.contains(id)
+        }
+        let new = requests.filter { planned[$0.request.identifier] == nil }
+        let newIDs = Set(new.map(\.request.identifier))
+        center.removePendingNotificationRequests(withIdentifiers: pending.filter { !newIDs.contains($0) })
+        for item in new {
+            // Same id = replaces the pending one.
+            center.add(item.request, withCompletionHandler: nil)
+            planned[item.request.identifier] = item.fire.timeIntervalSince1970
+        }
+        UserDefaults.standard.set(planned, forKey: plannedKey)
     }
 }
 

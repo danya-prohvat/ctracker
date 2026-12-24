@@ -53,11 +53,15 @@ struct TrendsSections: View {
                         TrendsMacrosCard(averages: averages, goals: macroGoals)
                             .id(TrendsSection.macros)
                     }
-                    weightCard
-                    TrendsNutrientsCard(shortfalls: period.shortfalls,
-                                        hasData: snapshot.hasNutrientData,
-                                        onLockedTap: onUnlock)
-                        .id(TrendsSection.nutrients)
+                    // Locked, a card without data would blur a placeholder
+                    // (and make free weight tracking look paid): leave it out.
+                    if !locked || !snapshot.weights.isEmpty { weightCard }
+                    if !locked || !period.shortfalls.isEmpty {
+                        TrendsNutrientsCard(shortfalls: period.shortfalls,
+                                            hasData: snapshot.hasNutrientData,
+                                            onLockedTap: onUnlock)
+                            .id(TrendsSection.nutrients)
+                    }
                 }
                 .environment(\.trendsUnlock, locked ? onUnlock : nil)
 

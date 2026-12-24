@@ -68,8 +68,10 @@ struct DayView: View {
     private var daySubtitle: String {
         dayDate.formatted(.dateTime.weekday(.wide).month(.wide).day().locale(locale))
     }
-    /// True while any add/edit modal of this screen is up.
-    private var hasModalFlow: Bool { showingAdd || editing != nil }
+    /// A sheet or paywall presented by one of the cards is up.
+    @State private var cardModalOpen = false
+    /// True while any modal of this screen is up.
+    private var hasModalFlow: Bool { showingAdd || editing != nil || cardModalOpen }
 
     /// The Today root shows the floating "+"; the pushed day-detail doesn't.
     private var showsAddButton: Bool { isToday && !isPresented }
@@ -135,6 +137,7 @@ struct DayView: View {
             QuantityEditSheet(entry: wrapper.entry)
         }
         .confirmDeleteEntry($pendingDelete, onConfirm: delete)
+        .onPreferenceChange(CardModalOpenKey.self) { cardModalOpen = $0 }
         .onChange(of: hasModalFlow) { _, active in modalFlowActive?.wrappedValue = active }
         .onChange(of: showingAdd) { _, active in
             if active { heldEntryIDs = Set(entries.map(\.persistentModelID)) }
