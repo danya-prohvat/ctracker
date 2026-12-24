@@ -1,0 +1,14 @@
+# Foods whose energy is legitimately far from 4P + 9F + 4C. food id<TAB>reason
+usda-168746	alcohol: 7 kcal per gram of ethanol (Beer)
+usda-173190	alcohol: 7 kcal per gram of ethanol (Red wine)
+usda-174837	alcohol: 7 kcal per gram of ethanol (White wine)
+usda-168749	alcohol: 7 kcal per gram of ethanol (Beer, light)
+usda-174818	alcohol: 7 kcal per gram of ethanol (Vodka)
+usda-174819	alcohol: 7 kcal per gram of ethanol (Whiskey)
+usda-173176	alcohol: 7 kcal per gram of ethanol (Dessert wine)
+usda-174817	alcohol: 7 kcal per gram of ethanol (Rum)
+usda-171920	alcohol: 7 kcal per gram of ethanol (Gin)
+usda-169593	cocoa: USDA applies specific energy factors (protein 1.83, carbohydrate 1.33 kcal/g)
+usda-172237	vinegar: energy comes from acetic acid, which is not in the macros
+usda-173469	vinegar: energy comes from acetic acid, which is not in the macros
+usda-172241	vinegar: energy comes from acetic acid, which is not in the macros
