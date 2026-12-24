@@ -13,6 +13,7 @@ struct SettingsHomeView: View {
 
     @State private var showPaywall = false
     @State private var debugShowGoals = false
+    @State private var debugShowHealth = false
 
     init() {}
 
@@ -30,6 +31,9 @@ struct SettingsHomeView: View {
             .background(AppBackground())
             .largeTitleScreen("Settings")
             .navigationDestination(isPresented: $debugShowGoals) { GoalsView() }
+            .navigationDestination(isPresented: $debugShowHealth) {
+                if let settings { HealthSettingsView(settings: settings) }
+            }
         }
         .task {
             #if DEBUG
@@ -37,6 +41,8 @@ struct SettingsHomeView: View {
             if UserDefaults.standard.bool(forKey: "openGoals") { debugShowGoals = true }
             // `-openPaywall 1` opens the paywall sheet (screenshots on emulators).
             if UserDefaults.standard.bool(forKey: "openPaywall") { showPaywall = true }
+            // `-openHealth 1` jumps straight to Settings → Apple Health.
+            if UserDefaults.standard.bool(forKey: "openHealth") { debugShowHealth = true }
             #endif
         }
         .onAppear {
