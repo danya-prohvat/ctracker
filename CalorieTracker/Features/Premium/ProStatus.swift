@@ -21,6 +21,14 @@ enum ProStatus: Equatable {
         if case .free = self { return false }
         return true
     }
+
+    /// When what this status reports runs out; nil for free and Lifetime.
+    var endDate: Date? {
+        switch self {
+        case .trial(let date), .subscribed(_, let date), .cancelled(_, let date): return date
+        case .free, .lifetime: return nil
+        }
+    }
 }
 
 /// The billing backend's word on Pro — the fallback for Pro that no

@@ -698,7 +698,7 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Сегмент Units «US · oz, fl oz» (ar/ur/bn/ru, особливо на SE) не обрізаний
 - [ ] Чотири таби — Today / Calendar / Trends / Settings (de «Einstellungen», на SE) — в один рядок, не обрізані
 - [ ] «Avg carbs» у календарі (fi), «Carbs» (sl/hr) не обрізані
-- [ ] Кнопки пейвола (fr/pt-PT) не обрізані; бейджі «Try free» / «Unlock» рядка Pro і «BEST VALUE» в один рядок (⚠️ «Try free» 12–14 симв. у bn/hi/it/ms/nl/pt/sv, «Unlock» 12 у de, de/hr/sk/vi «BEST VALUE» 14 — перевірити)
+- [ ] Кнопки пейвола (fr/pt-PT) не обрізані; бейджі «Try free» / «Unlock» рядка Pro і «BEST VALUE» в один рядок (⚠️ найширші «Try free»: ms, es, sk, hu, fi, de, vi; «Unlock»: ro, es, pt, de; de/hr/sk/vi «BEST VALUE» 14 — перевірити; на iPhone 375 pt завширшки назва «Calorie Tracker Pro» поруч із широким бейджем переноситься на два рядки — це очікувано, на 390 pt і ширших має бути один рядок, крім малайської); «Try free» у кожній мові містить слово «безкоштовно», не лише «спробувати»
 - [ ] Алерт «Notifications are off» (de/fi/el) не наїжджає
 - [ ] Рядок перевищеного ліміту в Nutrients (de/pl/ru на SE/14) — §2.4
 - [ ] uk/ru/pl → 1, 2, 5, 11, 21 записів → «N items · X kcal» правильними формами; «%lld added», «%lld tracked», «about %lld weeks» — плоскі форми, оцінити прийнятність

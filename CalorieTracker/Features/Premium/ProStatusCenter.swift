@@ -65,6 +65,10 @@ final class ProStatusCenter {
         }
         switch lastAnswer {
         case .entitled(let status):
+            // An answer remembered from earlier in this run says nothing once
+            // its own date has passed and no fresh one came (offline): the
+            // row hides rather than read "Ends today" for a trial that ended.
+            if let end = status.endDate, end <= Date() { return nil }
             return status
         case .notEntitled where !PremiumGate.isPremium(settings: settings):
             return .free(trialAvailable: await trialAvailable(settings))

@@ -136576,7 +136576,7 @@
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyzkoušet"
+            "value" : "Test zdarma"
           }
         },
         "da" : {
@@ -136588,31 +136588,31 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Testen"
+            "value" : "Gratis testen"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Δοκιμάστε"
+            "value" : "Δωρεάν"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Probar"
+            "value" : "Prueba gratis"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kokeile"
+            "value" : "Ilmaiskokeilu"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Essayer"
+            "value" : "Essai gratuit"
           }
         },
         "he" : {
@@ -136630,13 +136630,13 @@
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Isprobaj"
+            "value" : "Besplatno"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kipróbálom"
+            "value" : "Ingyen próba"
           }
         },
         "id" : {
@@ -136684,7 +136684,7 @@
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Wypróbuj"
+            "value" : "Za darmo"
           }
         },
         "pt-BR" : {
@@ -136702,25 +136702,25 @@
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Încearcă"
+            "value" : "Test gratuit"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попробовать"
+            "value" : "Бесплатно"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vyskúšať"
+            "value" : "Test zadarmo"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Preizkusi"
+            "value" : "Brezplačno"
           }
         },
         "sv" : {
@@ -136744,7 +136744,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спробувати"
+            "value" : "Безплатно"
           }
         },
         "ur" : {
@@ -136756,7 +136756,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dùng thử"
+            "value" : "Thử miễn phí"
           }
         },
         "zh-Hans" : {
