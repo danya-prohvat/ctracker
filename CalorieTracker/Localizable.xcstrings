@@ -77524,7 +77524,7 @@
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Essayez Premium gratuitement pendant %@"
+            "value" : "Premium gratuit pendant %@"
           }
         },
         "he" : {
@@ -77602,13 +77602,13 @@
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Experimente o Premium grátis por %@"
+            "value" : "Premium grátis por %@"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Experimente o Premium grátis durante %@"
+            "value" : "Premium grátis durante %@"
           }
         },
         "ro" : {
@@ -77620,7 +77620,7 @@
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Попробуйте Премиум бесплатно %@"
+            "value" : "%@ Премиума бесплатно"
           }
         },
         "sk" : {
@@ -77656,7 +77656,7 @@
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Спробуйте Преміум безкоштовно %@"
+            "value" : "%@ Преміуму безкоштовно"
           }
         },
         "ur" : {
