@@ -101225,62 +101225,314 @@
         }
       }
     },
-    "%lld days" : {},
-    "%lld of %lld days logged" : {},
-    "%lld of 7 days logged" : {},
-    "Activity adds %@ kcal a day on average" : {},
-    "Add a weigh-in" : {},
-    "Add another weigh-in to see how your weight is changing." : {},
-    "Add it as a new product or scan its barcode." : {},
-    "All nutrients, trends & full history" : {},
-    "All on track" : {},
-    "Apple Health · active energy" : {},
-    "Avg per day" : {},
-    "Avg per day · goal %@ kcal" : {},
-    "Bars are weekly averages." : {},
-    "Budget" : {},
-    "Calories on target on %lld days" : {},
-    "Calories, macros and nutrients over time" : {},
-    "Daily averages for the week, against your goals." : {},
-    "Day" : {},
-    "Every nutrient you track stayed close to its goal. Nice work!" : {},
-    "Food database" : {},
-    "Go to Today" : {},
-    "Goal %@ plus activity %@ equals %@ kcal" : {},
-    "Last weigh-in of the week" : {},
-    "Log foods that list their nutrients, like scanned products, to see what you keep missing." : {},
-    "Log your meals for a few days and you'll see your calories, macros, weight and nutrients over time." : {},
-    "Long-term trends with Premium" : {},
-    "Macros" : {},
-    "No change" : {},
-    "No foods match “%@”." : {},
-    "Nothing to show yet" : {},
-    "Nutrients to watch" : {},
-    "Open Trends" : {},
-    "Popular foods" : {},
-    "Protein goal met on %lld days" : {},
-    "Save as many meals as you like" : {},
-    "Scan a barcode or search for a food to log your first meal." : {},
-    "Search foods" : {},
-    "See %lld and %lld days" : {},
-    "See how your weight moves along with your calories." : {},
-    "See the bigger picture with Premium: calories, macros, weight and nutrients over %lld and %lld days." : {},
-    "See your full food and weight history" : {},
-    "Show all %lld" : {},
-    "Show less" : {},
-    "Spot 90-day trends and nutrient gaps" : {},
-    "The goal includes activity calories." : {},
-    "Trends" : {},
-    "Unlock trends" : {},
-    "Your last %lld days" : {},
-    "Your trends start here" : {},
-    "Your week" : {},
-    "Your weekly summary is ready: %lld days logged, %@ kcal a day on average." : {},
-    "Your weekly summary, after a week with 3 or more logged days" : {},
-    "since %@" : {},
-    "%@ low %lld days out of %@" : {},
-    "Below goal %lld days out of %@" : {},
-    "Low %lld days out of %@" : {}
+    "%lld days" : {
+      "comment" : "Segment of a range switch on the Trends screen. The number is only ever 7, 30 or 90.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "%lld of %lld days logged" : {
+      "comment" : "Small text on the Trends screen: days on which the user logged food, out of the days in the period — '5 of 7 days logged'. The second number is only ever 7, 30 or 90. Word it so it is grammatical for every such pair without plural forms (a 'label: 5 of 7' pattern is fine)."
+    },
+    "%lld of 7 days logged" : {
+      "comment" : "On the weekly summary: on how many of the week's 7 days the user logged food — '6 of 7 days logged'. Word it so it needs no plural forms."
+    },
+    "Activity adds %@ kcal a day on average" : {
+      "comment" : "Read aloud by VoiceOver for a small '+317' note in the calendar's average-calories card. %@ is a number."
+    },
+    "Add a weigh-in" : {
+      "comment" : "Headline of the weight card on the Trends screen when the user has not recorded their weight yet. A 'weigh-in' is one recorded body weight — say 'record your weight' if the language has no noun for it."
+    },
+    "Add another weigh-in to see how your weight is changing." : {
+      "comment" : "Shown when the user has recorded their weight exactly once."
+    },
+    "Add it as a new product or scan its barcode." : {
+      "comment" : "Second line under 'No foods match …'; two buttons for those actions follow."
+    },
+    "All nutrients, trends & full history" : {
+      "comment" : "Subtitle on the Premium card in Settings, next to an 'Upgrade' badge. Three nouns, no verb. HARD LIMIT: about 30 characters."
+    },
+    "All on track" : {
+      "comment" : "Headline when no nutrient stayed below its goal."
+    },
+    "Apple Health · active energy" : {
+      "comment" : "Tells where the 'Activity' number comes from. Use the name of Apple's Health app exactly as iPhone shows it in this language (e.g. Santé, Здоровье, ヘルスケア — in several languages it stays 'Health'), then the name Apple's Health app gives the data type 'Active Energy' in this language."
+    },
+    "Avg per day" : {
+      "comment" : "Small caption: the number next to it is a daily average. Abbreviate 'average' the way the app's existing 'Avg calories' does."
+    },
+    "Avg per day · goal %@ kcal" : {
+      "comment" : "Small caption under a big daily-average calories number; %@ is the goal as a number."
+    },
+    "Bars are weekly averages." : {
+      "comment" : "Footnote under a bar chart that covers 90 days."
+    },
+    "Budget" : {
+      "comment" : "Caption over a number: the calories the user may eat today (calorie goal + calories burned through activity). It sits in the row 'Goal 2 000 + Activity 320 = Budget 2 320'. One short word, 9 characters at most if the language allows."
+    },
+    "Calories on target on %lld days" : {
+      "comment" : "One highlight line of the weekly summary, with a green check: on how many days calories were close to the goal. The number is 1 to 7.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Calories on target on %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Calories on target on %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Calories, macros and nutrients over time" : {
+      "comment" : "Subtitle of the 'Open Trends' row."
+    },
+    "Daily averages for the week, against your goals." : {
+      "comment" : "Footnote under the nutrients list of the weekly report."
+    },
+    "Day" : {
+      "comment" : "Name of a chart's time axis, read aloud by VoiceOver only."
+    },
+    "Every nutrient you track stayed close to its goal. Nice work!" : {
+      "comment" : "Line under 'All on track'. Warm, not gushing."
+    },
+    "Food database" : {
+      "comment" : "Small caption above search results that come from the app's built-in list of everyday foods (as opposed to the user's own products). Also read by VoiceOver for the small badge on such a row."
+    },
+    "Go to Today" : {
+      "comment" : "Button on the empty Trends screen. 'Today' is the name of the app's first tab — use its existing translation."
+    },
+    "Goal %@ plus activity %@ equals %@ kcal" : {
+      "comment" : "Read aloud by VoiceOver for the row 'Goal 2 000 + Activity 320 = Budget 2 320'. The three %@ are numbers."
+    },
+    "Last weigh-in of the week" : {
+      "comment" : "Caption under a body-weight value in the weekly report."
+    },
+    "Log foods that list their nutrients, like scanned products, to see what you keep missing." : {
+      "comment" : "Line under 'Nothing to show yet'."
+    },
+    "Log your meals for a few days and you'll see your calories, macros, weight and nutrients over time." : {
+      "comment" : "Text under 'Your trends start here'."
+    },
+    "Long-term trends with Premium" : {
+      "comment" : "Subtitle of that upsell row."
+    },
+    "Macros" : {
+      "comment" : "Card title: protein, fat and carbs. Use the short everyday word for macronutrients."
+    },
+    "No change" : {
+      "comment" : "Shown instead of a weight change when the weight stayed the same."
+    },
+    "No foods match “%@”." : {
+      "comment" : "Shown when the food search finds nothing. %@ is what the user typed."
+    },
+    "Nothing to show yet" : {
+      "comment" : "Headline when the foods the user logged carry no vitamin/mineral data."
+    },
+    "Nutrients to watch" : {
+      "comment" : "Card title: nutrients the user kept eating below their goal."
+    },
+    "Open Trends" : {
+      "comment" : "Row at the end of the weekly report that switches to the Trends tab. Use the same word as the tab name 'Trends'. Short."
+    },
+    "Popular foods" : {
+      "comment" : "Small caption above a list of suggested common foods on the Add food screen."
+    },
+    "Protein goal met on %lld days" : {
+      "comment" : "One highlight line of the weekly summary, with a green check. The number is 1 to 7.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Protein goal met on %lld day"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Protein goal met on %lld days"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Save as many meals as you like" : {
+      "comment" : "One-line Premium benefit on the paywall. 'Meals' are saved sets of foods (e.g. 'My breakfast') logged with one tap; the free tier allows three. HARD LIMIT: about 30 characters."
+    },
+    "Scan a barcode or search for a food to log your first meal." : {
+      "comment" : "Text on the card a brand-new user sees on the Today screen, above the buttons 'Scan a barcode' and 'Add food'."
+    },
+    "Search foods" : {
+      "comment" : "Placeholder of the search field on the Add food screen. It searches the user's own products and the built-in list of everyday foods. Keep it short."
+    },
+    "See %lld and %lld days" : {
+      "comment" : "Title of a small upsell row on the free 7-day Trends view. The numbers are always 30 and 90."
+    },
+    "See how your weight moves along with your calories." : {
+      "comment" : "Line under 'Add a weigh-in'."
+    },
+    "See the bigger picture with Premium: calories, macros, weight and nutrients over %lld and %lld days." : {
+      "comment" : "Description on the locked Trends card. The numbers are always 30 and 90."
+    },
+    "See your full food and weight history" : {
+      "comment" : "One-line Premium benefit on the paywall: history beyond the free 30 days. HARD LIMIT: about 30 characters, one line on a small iPhone."
+    },
+    "Show all %lld" : {
+      "comment" : "Button that expands a list; the number is how many rows there are. Short."
+    },
+    "Show less" : {
+      "comment" : "Button that collapses the list again."
+    },
+    "Spot 90-day trends and nutrient gaps" : {
+      "comment" : "One-line Premium benefit on the paywall. Imperative, plain, no hype. 'Nutrient gaps' = nutrients the user keeps eating below their goal, not a medical deficiency. HARD LIMIT: about 30 characters so it stays on one line on a small iPhone — shorten the idea rather than translate every word."
+    },
+    "The goal includes activity calories." : {
+      "comment" : "Footnote under the calories chart when the calorie goal was raised by calories burned through activity."
+    },
+    "Trends" : {
+      "comment" : "Name of the app's tab and screen with charts of calories, macros, weight and nutrients over 7/30/90 days. Tab bar label — one word, 10 characters at most if the language allows."
+    },
+    "Unlock trends" : {
+      "comment" : "Button on the locked Trends card; opens the paywall. 16 characters at most if the language allows."
+    },
+    "Your last %lld days" : {
+      "comment" : "Headline on a locked (Premium) card on the Trends screen. The number is only ever 30 or 90."
+    },
+    "Your trends start here" : {
+      "comment" : "Headline of the empty Trends screen, before the user has logged anything."
+    },
+    "Your week" : {
+      "comment" : "Header of a card on the Today screen and title of the report it opens: a summary of the user's last week."
+    },
+    "Your weekly summary is ready: %lld days logged, %@ kcal a day on average." : {
+      "comment" : "Body of the weekly notification. The first number is 3 to 7; %@ is a formatted number of kcal. Friendly and short — it must fit a notification banner.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Your weekly summary is ready: %lld day logged, %@ kcal a day on average."
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Your weekly summary is ready: %lld days logged, %@ kcal a day on average."
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Your weekly summary, after a week with 3 or more logged days" : {
+      "comment" : "Row in Settings → Reminders → 'How it works', next to a time and weekday ('9:00 Mon'). Explains when the weekly notification comes."
+    },
+    "since %@" : {
+      "comment" : "Under a weight change such as '−1.2 kg'; %@ is a short date ('since 17 Dec'). Starts lowercase."
+    },
+    "%@ low %lld days out of %@" : {
+      "comment" : "One highlight line of the weekly summary. The first %@ is a nutrient's name, then the number of days it was below goal, then the number of days counted: 'Iron low 4 days out of 6'. Plural follows the first number. The nutrient name comes in its dictionary form, so put it where the language does not need to inflect it.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ low %lld day out of %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "%@ low %lld days out of %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Below goal %lld days out of %@" : {
+      "comment" : "Under a nutrient's name: on how many days it stayed below its goal, out of the days it was counted — 'Below goal 4 days out of 6'. Plural follows the first number; %@ is the second number.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Below goal %lld day out of %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Below goal %lld days out of %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "Low %lld days out of %@" : {
+      "comment" : "Small caption under a nutrient's name in the weekly report: 'Low 4 days out of 6'. Plural follows the first number; %@ is the second number.",
+      "localizations" : {
+        "en" : {
+          "variations" : {
+            "plural" : {
+              "one" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Low %lld day out of %@"
+                }
+              },
+              "other" : {
+                "stringUnit" : {
+                  "state" : "translated",
+                  "value" : "Low %lld days out of %@"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
   },
   "version" : "1.1"
 }
