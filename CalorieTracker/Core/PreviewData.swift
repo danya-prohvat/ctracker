@@ -5,9 +5,10 @@ import SwiftData
 enum PreviewData {
     @MainActor static let container: ModelContainer = {
         let config = ModelConfiguration(isStoredInMemoryOnly: true)
+        // Every model of the app: screens query weigh-ins, activity and
+        // saved meals too, and a preview without them in the schema crashes.
         let container = try! ModelContainer(
-            for: Product.self, DiaryEntry.self, UserSettings.self,
-            configurations: config
+            for: Schema(AppSchemaV1.models), configurations: config
         )
         let context = container.mainContext
 
