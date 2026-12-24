@@ -56,23 +56,24 @@ struct ProductFormFields: Equatable {
     /// Writes an edit back to the product. The fields show one decimal, so a
     /// value the user left alone keeps the stored number instead of being
     /// re-parsed: 0.049 mg would come back as "0" and disappear. `loaded` is
-    /// the state right after `load(product:)`; a changed "Per" amount or
-    /// basis gives every field a new meaning, so then all of them are parsed.
+    /// the state right after `load(product:)`. A changed "Per" amount gives
+    /// an untouched field a new meaning — "20" under "Per 50 g" instead of
+    /// "Per 100 g" is 40 per 100 — so its stored number is rescaled, exactly.
     func apply(to product: Product, loaded: ProductFormFields) {
-        let sameBase = perAmount == loaded.perAmount && basis == loaded.basis
+        let rescale = (loaded.perAmount ?? 100) / (perAmount ?? 100)
+        func kept(_ stored: Double) -> Double { rescale == 1 ? stored : stored * rescale }
         func isUntouched(_ field: KeyPath<ProductFormFields, String>) -> Bool {
-            sameBase && self[keyPath: field] == loaded[keyPath: field]
+            self[keyPath: field] == loaded[keyPath: field]
         }
         let v = macroValues()
-        if !isUntouched(\.caloriesText) { product.calories = v.cals }
-        if !isUntouched(\.proteinText) { product.protein = v.p }
-        if !isUntouched(\.fatText) { product.fat = v.f }
-        if !isUntouched(\.carbsText) { product.carbs = v.c }
+        product.calories = isUntouched(\.caloriesText) ? kept(product.calories) : v.cals
+        product.protein = isUntouched(\.proteinText) ? kept(product.protein) : v.p
+        product.fat = isUntouched(\.fatText) ? kept(product.fat) : v.f
+        product.carbs = isUntouched(\.carbsText) ? kept(product.carbs) : v.c
 
         var micros = parsedMicros()
-        for (id, stored) in product.micros
-        where sameBase && (microTexts[id] ?? "") == (loaded.microTexts[id] ?? "") {
-            micros[id] = stored
+        for (id, stored) in product.micros where (microTexts[id] ?? "") == (loaded.microTexts[id] ?? "") {
+            micros[id] = kept(stored)
         }
         product.micros = micros
         product.name = trimmedName

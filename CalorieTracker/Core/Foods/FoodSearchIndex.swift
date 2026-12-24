@@ -102,16 +102,22 @@ struct FoodSearchIndex: Sendable {
         return hits.filter { $0.score == closest }
     }
 
-    /// How many trailing letters `token` loses before it starts one of `words`
-    /// (at least four letters and two thirds of it are kept, or "panda" would
-    /// find pancakes), or nil when that never happens.
+    /// The cost of fitting `token` to one of `words` by dropping up to three
+    /// trailing letters, or nil when it never fits. Two thirds of the token
+    /// and at least three letters are kept, or "panda" would find pancakes. A
+    /// three-letter stem only fits a word that is the stem plus a short ending
+    /// ("рибу" → "риба", "hams" → "ham"). The fewer letters the word adds to
+    /// the stem, the lower the cost: "воды" is water, not vodka.
     private static func droppedLetters(_ token: String, toFitIn words: [String]) -> Int? {
         let letters = Array(token)
-        let shortestStem = max(4, (letters.count * 2 + 2) / 3)
+        let shortestStem = max(3, (letters.count * 2 + 2) / 3)
         guard letters.count > shortestStem else { return nil }
         for count in 1...min(3, letters.count - shortestStem) {
             let stem = String(letters.dropLast(count))
-            if words.contains(where: { $0.hasPrefix(stem) }) { return count }
+            let longest = stem.count >= 4 ? Int.max : stem.count + 2
+            let added = words.filter { $0.hasPrefix(stem) && $0.count <= longest }
+                .map { $0.count - stem.count }.min()
+            if let added { return count * 4 + min(added, 3) }
         }
         return nil
     }
