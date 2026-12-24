@@ -33,8 +33,9 @@ final class UserSettings {
     /// The single reminders toggle (user decision 2026-07-21): covers both the
     /// smart meal reminders (`MealReminderScheduler`) and the re-engagement
     /// series (`ReengagementNotificationService`). ON by default (user
-    /// decision 2026-09-27); the system permission is asked at startup
-    /// (`NotificationStartupPrompt`), a refusal flips this off.
+    /// decision 2026-09-27); the system permission is asked on onboarding's
+    /// reminder-times step, or on the first activation after onboarding
+    /// (`NotificationStartupPrompt`); a refusal flips this off.
     var notificationsEnabled: Bool = true
     /// Smart-reminder times chosen in onboarding v2, minutes from midnight.
     /// nil = the original 14:00 / 20:00 (`MealReminderScheduler` defaults).
@@ -58,7 +59,7 @@ final class UserSettings {
     /// Resume point if onboarding is interrupted (spec §8): an
     /// `OnboardingStep` raw value written by flow `onboardingFlowVersion`.
     var onboardingStep: Int = 0
-    /// Which step numbering `onboardingStep` belongs to (onboarding v2 = 2).
+    /// Which step numbering `onboardingStep` belongs to (`OnboardingStep.flowVersion`).
     /// A stored step from an older flow restarts at Welcome, answers kept.
     var onboardingFlowVersion: Int = 0
 

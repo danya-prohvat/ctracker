@@ -116423,7 +116423,8 @@
     "Weigh-ins from a smart scale or other apps, and the active calories you burn each day." : {},
     "You choose what to share in the Health app, and can change it at any time. Nothing else is read." : {},
     "You're in control" : {},
-    "Your calorie goal already includes your usual activity level. If you're very active, you may prefer to turn this off." : {}
+    "Your calorie goal already includes your usual activity level. If you're very active, you may prefer to turn this off." : {},
+    "Any lower target would put you under a healthy weight (BMI 18.5). You can maintain your weight instead." : {}
   },
   "version" : "1.1"
 }

@@ -5,11 +5,13 @@ import SwiftData
 extension RootView {
     func handleScenePhase(_ phase: ScenePhase) {
         if phase == .active {
-            // Notification permission on first launch (user decision
-            // 2026-09-27): reminders are on by default, so it is asked here
-            // once, not from the Settings toggle. The system alert only
-            // appears while active, hence scenePhase and not .task. No ATT
-            // prompt: ads and tracking were removed (user decision 2026-12-20).
+            // Notification permission (user decision 2026-09-27): reminders
+            // are on by default. Onboarding asks on its reminder-times step;
+            // this call covers whoever left onboarding without that step
+            // (Skip, iCloud restore) and waits until onboarding is done. The
+            // system alert only appears while active, hence scenePhase and
+            // not .task. No ATT prompt: ads and tracking were removed (user
+            // decision 2026-12-20).
             Task {
                 await NotificationStartupPrompt.requestIfNeeded(in: context)
             }
