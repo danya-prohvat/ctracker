@@ -33,12 +33,17 @@ struct CalorieRingView: View {
                     .contentTransition(.numericText(value: consumed))
                     .animation(.snappy, value: consumed)
                 if let goal {
-                    Text(verbatim: "/ \(Format.kcal(goal))")
-                        .font(.caption2.weight(.semibold))
-                        .foregroundStyle(Theme.textSecondary)
-                        // Rolls when activity raises the budget mid-day.
-                        .contentTransition(.numericText(value: goal))
-                        .animation(.snappy, value: goal)
+                    // Two texts: in one string the slash lands on the wrong
+                    // side of the number in a right-to-left layout.
+                    HStack(spacing: 3) {
+                        Text(verbatim: "/")
+                        Text(verbatim: Format.kcal(goal))
+                            // Rolls when activity raises the budget mid-day.
+                            .contentTransition(.numericText(value: goal))
+                            .animation(.snappy, value: goal)
+                    }
+                    .font(.caption2.weight(.semibold))
+                    .foregroundStyle(Theme.textSecondary)
                 } else {
                     Text("kcal")
                         .font(.caption2.weight(.semibold))

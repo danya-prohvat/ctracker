@@ -92,13 +92,23 @@ struct RemindersSettingsView: View {
             .formatted(.dateTime.weekday(.abbreviated).locale(locale))
     }
 
+    private var scheduleTimes: [String] {
+        [settings.lunchReminderMinutes, settings.dinnerReminderMinutes, WeeklySummaryScheduler.fireMinutes]
+            .map { RemindersSchedule.time(minutes: $0, locale: locale) }
+    }
+
     /// `weekday` adds a small day caption under the time (weekly rows).
     private func scheduleRow(minutes: Int, weekday: String? = nil, text: LocalizedStringKey) -> some View {
         HStack(alignment: .firstTextBaseline, spacing: 12) {
             VStack(alignment: .leading, spacing: 1) {
-                Text(RemindersSchedule.time(minutes: minutes, locale: locale))
-                    .font(.callout.weight(.semibold).monospacedDigit())
-                    .foregroundStyle(Theme.textPrimary)
+                // The hidden times size the column to the widest one, so the
+                // texts line up in 12-hour locales ("9:00 AM" / "12:30 PM").
+                ZStack(alignment: .leading) {
+                    ForEach(scheduleTimes, id: \.self) { Text($0).hidden() }
+                    Text(RemindersSchedule.time(minutes: minutes, locale: locale))
+                }
+                .font(.callout.weight(.semibold).monospacedDigit())
+                .foregroundStyle(Theme.textPrimary)
                 if let weekday {
                     Text(verbatim: weekday)
                         .font(.caption)

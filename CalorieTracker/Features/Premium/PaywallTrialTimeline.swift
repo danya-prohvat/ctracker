@@ -7,7 +7,9 @@ struct PaywallTrialTimeline: View {
     let trialDays: Int
 
     var body: some View {
-        VStack(alignment: .leading, spacing: 14) {
+        // A grid, so the second column starts level even where one day label
+        // is wider than the rest ("Сьогодні" / "День 2").
+        Grid(alignment: .leadingFirstTextBaseline, horizontalSpacing: 12, verticalSpacing: 14) {
             row(icon: "lock.open.fill", when: Text("Today"), what: "Full access starts")
             if trialDays > 2 {
                 row(icon: "bell.fill", when: Text("Day \(trialDays - 1)"), what: "We'll remind you before it ends")
@@ -27,7 +29,7 @@ struct PaywallTrialTimeline: View {
     }
 
     private func row(icon: String, when: Text, what: LocalizedStringKey) -> some View {
-        HStack(alignment: .firstTextBaseline, spacing: 12) {
+        GridRow {
             Image(systemName: icon)
                 .font(.footnote.weight(.semibold))
                 .foregroundStyle(Theme.accentDeep)
@@ -39,7 +41,6 @@ struct PaywallTrialTimeline: View {
             Text(what)
                 .font(.subheadline)
                 .foregroundStyle(Theme.textSecondary)
-            Spacer(minLength: 0)
         }
     }
 }

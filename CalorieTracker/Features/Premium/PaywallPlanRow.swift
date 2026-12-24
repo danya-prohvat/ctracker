@@ -52,6 +52,7 @@ struct PaywallPlanRow: View {
                     priceDetail
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
+                        .multilineTextAlignment(.trailing)
                 }
             }
             .padding(.horizontal, 14)

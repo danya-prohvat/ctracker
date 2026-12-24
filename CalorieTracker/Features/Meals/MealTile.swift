@@ -54,11 +54,12 @@ struct MealTile: View {
                         .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
                         .lineLimit(1)
+                        .minimumScaleFactor(0.65)
                     Text("\(Format.kcal(kcal)) kcal")
                         .font(.stat(.subheadline))
                         .foregroundStyle(Theme.textPrimary)
                         .lineLimit(1)
-                        .minimumScaleFactor(0.8)
+                        .minimumScaleFactor(0.65)
                 }
                 Spacer(minLength: 4)
                 Image(systemName: "plus.circle.fill")

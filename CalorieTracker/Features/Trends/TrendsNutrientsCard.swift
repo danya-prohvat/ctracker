@@ -109,22 +109,23 @@ struct TrendsShortfallRow: View {
         HStack(alignment: .top, spacing: 12) {
             NutrientGlyphCircle(def: def)
             VStack(alignment: .leading, spacing: 7) {
-                HStack(alignment: .firstTextBaseline, spacing: 12) {
-                    VStack(alignment: .leading, spacing: 1) {
+                // The caption has the full width: beside the value it wrapped.
+                VStack(alignment: .leading, spacing: 1) {
+                    HStack(alignment: .firstTextBaseline, spacing: 12) {
                         Text(def.nameKey)
                             .font(.subheadline.weight(.semibold))
                             .foregroundStyle(Theme.textStrong)
                             .lineLimit(1)
-                        Text("Below goal \(shortfall.daysBelow) days out of \(String(shortfall.daysCounted))")
-                            .font(.caption)
+                        Spacer(minLength: 8)
+                        Text(verbatim: "\(Format.amount(shortfall.average)) / \(Format.nutrient(shortfall.goal, unit: def.unit))")
+                            .font(.stat(.footnote, .medium))
                             .foregroundStyle(Theme.textSecondary)
+                            .lineLimit(1)
+                            .minimumScaleFactor(0.8)
                     }
-                    Spacer(minLength: 8)
-                    Text(verbatim: "\(Format.amount(shortfall.average)) / \(Format.nutrient(shortfall.goal, unit: def.unit))")
-                        .font(.stat(.footnote, .medium))
+                    Text("Below goal \(shortfall.daysBelow) days out of \(String(shortfall.daysCounted))")
+                        .font(.caption)
                         .foregroundStyle(Theme.textSecondary)
-                        .lineLimit(1)
-                        .minimumScaleFactor(0.8)
                 }
                 Capsule()
                     .fill(Theme.barTrack)

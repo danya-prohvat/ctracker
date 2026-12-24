@@ -13,6 +13,8 @@ struct FloatingTabBar: View {
             tab(.trends, label: "Trends", symbol: "chart.bar")
             tab(.settings, label: "Settings", symbol: "gearshape")
         }
+        // Keeps the outer labels off the capsule's rounded ends ("Einstellungen").
+        .padding(.horizontal, 6)
         // iPad: keep the capsule compact instead of spanning the screen. The
         // cap sits above the widest iPhone layout (376 pt), so no-op there.
         // Not `.contentColumn` — the capsule background must wrap the capped
@@ -37,6 +39,7 @@ struct FloatingTabBar: View {
                 Text(label)
                     .font(.caption2.weight(isSelected ? .semibold : .medium))
                     .ctaFit()
+                    .padding(.horizontal, 2)
             }
             .foregroundStyle(isSelected ? Theme.accent : Theme.textSecondary)
             .frame(maxWidth: .infinity)
