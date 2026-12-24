@@ -32,6 +32,9 @@ struct RootView: View {
     }()
 
     var body: some View {
+        // A language that arrived through iCloud becomes this device's own
+        // before any child renders (see `AppLanguage.adoptSynced`).
+        let language = AppLanguage.adoptSynced(settingsList.first?.languageCode)
         ZStack(alignment: .bottom) {
             AppBackground()
 
@@ -43,6 +46,9 @@ struct RootView: View {
                 case .settings: SettingsHomeView()
                 }
             }
+            // Adopted mid-session (an iCloud import): the tab is rebuilt, or
+            // rows drawn before the switch keep units in the old language.
+            .id(AppLanguage.adoptions)
             .frame(maxWidth: .infinity, maxHeight: .infinity)
             // Tab switch crossfades (branches use the default opacity transition).
             .animation(.easeInOut(duration: 0.2), value: selectedTab)
@@ -96,6 +102,8 @@ struct RootView: View {
             if let pinned = UserDefaults.standard.string(forKey: "debugPremium") {
                 PremiumGate.applyEntitlement(pinned == "1", settings: settings)
             }
+            // `-debugSyncedLanguage uk`: the language arrives "from iCloud".
+            AppLanguageDebug.changeSyncedLanguageIfRequested(in: context.container)
             #endif
             decideOnboarding(settings)
         }
@@ -115,7 +123,7 @@ struct RootView: View {
         // AppleLanguages completes the switch on the next launch. Presented
         // covers/sheets inherit the locale but take `layoutDirection` from
         // UIKit, so each presentation root re-applies it (`presentationLanguage`).
-        .appLanguage(settingsList.first?.languageCode)
+        .appLanguage(language)
     }
 
     /// Finished or skipped — same exit (user decision 2026-07-21): Today

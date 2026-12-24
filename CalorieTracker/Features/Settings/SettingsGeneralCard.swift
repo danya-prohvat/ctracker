@@ -87,12 +87,10 @@ struct SettingsGeneralCard: View {
     // MARK: - Actions
 
     private func apply(_ language: SettingsLanguage) {
+        // The device's copy first: by the time the views re-render for the
+        // new setting, both already agree (see `AppLanguage.adoptSynced`).
+        AppLanguage.store(language.code)
         settings.languageCode = language.code
-        if let code = language.code {
-            UserDefaults.standard.set([code], forKey: "AppleLanguages")
-        } else {
-            UserDefaults.standard.removeObject(forKey: "AppleLanguages")
-        }
         try? context.save()
         // Pending notifications were baked in the previous language — replan
         // both series right away so they fire in the newly chosen one.

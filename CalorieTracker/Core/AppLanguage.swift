@@ -24,9 +24,10 @@ enum AppLanguage {
     /// `UserSettings` (unit symbols, enum state names, purchase errors —
     /// values baked as `String`, which the SwiftUI environment locale does
     /// not re-resolve). Reads the app-domain `AppleLanguages` override that
-    /// the language picker writes together with `settings.languageCode`, so
-    /// the two never diverge; System (no override) resolves the stale-process
-    /// case exactly like `effectiveOverride(nil)`.
+    /// the language picker writes together with `settings.languageCode`; a
+    /// choice that arrived through iCloud alone is copied into it by
+    /// `adoptSynced`, so the two do not diverge. System (no override)
+    /// resolves the stale-process case exactly like `effectiveOverride(nil)`.
     static var current: Bundle {
         bundle(for: pickedCode)
     }
@@ -59,16 +60,14 @@ enum AppLanguage {
         return current
     }
 
-    /// The in-app picker stores exactly `[code]` in the app's own domain;
-    /// iOS stores a region-qualified list (`["en-GB", "uk-GB"]`), and a launch
-    /// argument lives in the argument domain.
+    /// The in-app picker (and `adoptSynced`) stores exactly `[code]` in the
+    /// app's own domain; iOS stores a region-qualified list
+    /// (`["en-GB", "uk-GB"]`), and a launch argument lives in the argument
+    /// domain.
     private static func pickedInApp(_ code: String) -> Bool {
-        let defaults = UserDefaults.standard
-        guard defaults.volatileDomain(forName: UserDefaults.argumentDomain)["AppleLanguages"] == nil else { return false }
-        let stored = Bundle.main.bundleIdentifier
-            .flatMap { defaults.persistentDomain(forName: $0) }
-            .flatMap { $0["AppleLanguages"] as? [String] }
-        return stored == [code]
+        let arguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        guard arguments["AppleLanguages"] == nil else { return false }
+        return storedLanguages == [code]
     }
 
     /// The same locale with Western digits (0–9). Arabic and Bengali locales
@@ -86,7 +85,8 @@ enum AppLanguage {
 
     /// The app-domain `AppleLanguages` override, matched to one of the app's
     /// localizations (nil = none). Written by the in-app picker (`["ar"]`,
-    /// mirrored in `UserSettings.languageCode`) OR by iOS itself when the user
+    /// mirrored in `UserSettings.languageCode`; `adoptSynced` writes the same
+    /// when that setting arrives from another device) OR by iOS itself when the user
     /// sets a per-app language in Settings → Apps → Calorie Tracker → Language
     /// (`["ar-UA", "en-UA", …]`, no `languageCode`). Call sites without a model
     /// context and presentation roots re-apply it (see `presentationLanguage()`).
@@ -102,13 +102,8 @@ enum AppLanguage {
     /// (`-AppleLanguages (ar)` from a scheme or devicectl, DEBUG testing),
     /// then the persistent app domain (picker / iOS per-app language).
     private static var appDomainLanguages: [String]? {
-        let defaults = UserDefaults.standard
-        if let args = defaults.volatileDomain(forName: UserDefaults.argumentDomain)["AppleLanguages"] as? [String] {
-            return args
-        }
-        return Bundle.main.bundleIdentifier
-            .flatMap { defaults.persistentDomain(forName: $0) }
-            .flatMap { $0["AppleLanguages"] as? [String] }
+        let arguments = UserDefaults.standard.volatileDomain(forName: UserDefaults.argumentDomain)
+        return arguments["AppleLanguages"] as? [String] ?? storedLanguages
     }
 
     static func isRTL(_ code: String) -> Bool {
