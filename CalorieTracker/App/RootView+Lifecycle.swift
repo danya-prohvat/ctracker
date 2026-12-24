@@ -43,6 +43,9 @@ extension RootView {
                 // whenever the paywall opens (user decision 2026-08-03).
                 await PaywallQuotesCache.prefetch(settings: settings)
             }
+            // A cloud merge can leave two weigh-ins for one day; settle it
+            // before Apple Health compares its samples with the entries.
+            if CloudSync.activeThisLaunch { WeightStore.dedupeMerged(in: context) }
             // Apple Health: today's active energy and new weigh-ins.
             HealthSync.appBecameActive(in: context)
             // Open-day counter + rating request check (user decision 2026-12-20).

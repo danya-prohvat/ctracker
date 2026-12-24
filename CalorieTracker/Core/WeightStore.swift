@@ -63,6 +63,30 @@ enum WeightStore {
         return (try? context.fetch(descriptor)) ?? []
     }
 
+    /// Post-merge cleanup: CloudKit has no unique constraints, so two devices
+    /// that each logged (or imported from Apple Health) the same day leave two
+    /// entries for it after syncing. Keeps the newest `loggedAt` (lowest UUID
+    /// on a tie, so every device picks the same one) and deletes the rest
+    /// object by object, so the deletion syncs. Idempotent.
+    static func dedupeMerged(in context: ModelContext) {
+        let descriptor = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\.dayKey)])
+        guard let all = try? context.fetch(descriptor), all.count > 1 else { return }
+        var changed = false
+        for twins in Dictionary(grouping: all, by: \.dayKey).values where twins.count > 1 {
+            let winner = twins.max { a, b in
+                a.loggedAt == b.loggedAt ? a.id.uuidString > b.id.uuidString : a.loggedAt < b.loggedAt
+            }
+            for twin in twins where twin !== winner {
+                context.delete(twin)
+                changed = true
+            }
+        }
+        guard changed else { return }
+        try? context.save()
+        syncProfileWeight(in: context)
+        try? context.save()
+    }
+
     /// The profile's "current weight" follows the newest weigh-in, so the
     /// goals calculator and onboarding open with it.
     private static func syncProfileWeight(in context: ModelContext) {
