@@ -23,7 +23,7 @@ import xcstrings  # noqa: E402  (the catalog reader/writer next to this file)
 GLOSSARY = [
     "Today", "Calendar", "Settings", "Goal", "Calories", "Protein", "Fat", "Carbs",
     "Weight", "Reminders", "Nutrients", "Add food", "My products", "New product",
-    "Recent", "Upgrade", "on target", "under", "over", "kcal", "Activity", "Limit",
+    "Recent", "Unlock", "on target", "under", "over", "kcal", "Activity", "Limit",
     "Scan a barcode", "Avg calories", "daily goal", "Lunch", "Dinner",
     "Locked, available with Premium", "Unlock history", "Goals & nutrients",
     "Save", "Delete", "Edit", "Done", "Continue", "iCloud sync", "Language",

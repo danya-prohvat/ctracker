@@ -76,9 +76,9 @@ enum PurchaseFlowError: Error {
     #endif
 }
 
-/// What the paywall alert shows: a short title and a one-line message.
-/// Informational outcomes (pending, nothing to restore) are not "failures" and
-/// get their own titles; real errors are titled by phase.
+/// What the purchase alert shows: a short title and a one-line message.
+/// Informational outcomes (pending, nothing to restore, restored) are not
+/// "failures" and get their own titles; real errors are titled by phase.
 struct PurchaseFlowAlert: Identifiable {
     let id = UUID()
     let title: LocalizedStringKey
@@ -109,6 +109,18 @@ struct PurchaseFlowAlert: Identifiable {
 
     init(_ error: Error, phase: PurchaseFlowPhase) {
         self.init(PurchaseFlowError(error), phase: phase)
+    }
+
+    /// A restore that brought Pro back — said out loud where nothing else
+    /// would show it (the Settings link; the paywall simply closes).
+    static var restored: PurchaseFlowAlert {
+        PurchaseFlowAlert(title: "Purchases restored",
+                          message: Text("Your purchase is active on this device."))
+    }
+
+    private init(title: LocalizedStringKey, message: Text) {
+        self.title = title
+        self.message = message
     }
 
     private static func failureTitle(_ phase: PurchaseFlowPhase) -> LocalizedStringKey {

@@ -35,6 +35,13 @@ extension RevenueCatPurchaseService {
     ///   nutrients forward) only on the second strike, counted at most once
     ///   per process. Any positive verdict clears the strikes.
     func reconcile(_ info: CustomerInfo) async {
+        // Whatever the verdict, the Settings Pro row re-reads its status,
+        // with this customer info as the backend's answer.
+        defer {
+            ProStatusCenter.shared.refresh(
+                settings: settings, backend: Self.proAnswer(from: info, now: Date())
+            )
+        }
         reconcileTrialReminder(info)
         if isEntitled(info) {
             apply(true)

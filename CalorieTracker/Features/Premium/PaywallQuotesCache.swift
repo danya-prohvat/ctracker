@@ -9,16 +9,23 @@ import Foundation
 @MainActor
 enum PaywallQuotesCache {
     private(set) static var cached: [PaywallPlan: PaywallPlanQuote]?
-    private static var isFetching = false
+    private static var inFlight: Task<Void, Never>?
 
-    /// Fills a cold cache; no-op while a fetch is in flight or after quotes
-    /// have arrived. A failed fetch (offline) retries on the next activation.
+    /// Fills a cold cache; no-op after quotes have arrived. A call made
+    /// while a fetch is in flight waits for that fetch, so its caller reads
+    /// the cache the fetch filled (the Settings Pro row picks its badge from
+    /// it). A failed fetch (offline) retries on the next activation.
     static func prefetch(settings: UserSettings) async {
         if let mocked { cached = mocked; return }
-        guard cached == nil, !isFetching else { return }
-        isFetching = true
-        defer { isFetching = false }
-        store(await PurchaseServices.make(settings: settings).quotes())
+        guard cached == nil else { return }
+        if let inFlight {
+            await inFlight.value
+            return
+        }
+        let fetch = Task { store(await PurchaseServices.make(settings: settings).quotes()) }
+        inFlight = fetch
+        await fetch.value
+        inFlight = nil
     }
 
     /// The paywall's loader: fresh quotes when the store responds, otherwise

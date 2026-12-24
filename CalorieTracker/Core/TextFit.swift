@@ -4,7 +4,7 @@ import SwiftUI
 /// localizations degrade gracefully instead of wrapping inside pills or
 /// overflowing fixed-height CTAs.
 extension View {
-    /// Badge/capsule labels ("Upgrade", "BEST VALUE"): never wrap — the pill
+    /// Badge/capsule labels ("Try free", "BEST VALUE"): never wrap — the pill
     /// keeps one line and grows, neighboring flexible text wraps instead.
     func badgeFit() -> some View {
         self.lineLimit(1).fixedSize()
