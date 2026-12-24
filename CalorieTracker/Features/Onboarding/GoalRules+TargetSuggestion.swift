@@ -26,7 +26,7 @@ extension GoalRules {
 
     /// A valid, modest, round target for the goal, in kg — nil for maintain
     /// and when the wheel holds no valid value at all (lose at the edge of a
-    /// healthy weight, gain at the top of the wheel).
+    /// healthy weight or at the bottom of the wheel, gain at its top).
     ///
     /// Preference, first non-empty wins, closest to the aim inside it:
     /// multiples of 5 units in the preferred band → any whole unit in the
@@ -48,7 +48,12 @@ extension GoalRules {
             ? max(currentKg * (1 - shares.aim), cautionKg)
             : currentKg * (1 + shares.aim)
 
+        // The body wheel shows the current weight as a whole unit as well;
+        // after a units switch the stored value can sit a fraction away from
+        // it, so compare in shown units — never suggest that same number back.
+        let shownUnits = (currentKg * unitsPerKg).rounded()
         let valid = (imperial ? wheelRangeLbs : wheelRangeKg)
+            .filter { lose ? Double($0) < shownUnits : Double($0) > shownUnits }
             .map { (units: $0, kg: Double($0) / unitsPerKg) }
             .filter {
                 targetIssue(goal: goal, currentKg: currentKg,

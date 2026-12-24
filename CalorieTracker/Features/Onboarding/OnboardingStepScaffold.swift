@@ -81,14 +81,20 @@ extension OnboardingFlow {
     var targetKgSelection: Binding<Int> {
         Binding(
             get: { onboardingClamp(Int(targetWeightKg.rounded()), GoalRules.wheelRangeKg) },
-            set: { targetWeightKg = Double($0) }
+            set: {
+                targetWeightKg = Double($0)
+                targetInitialized = true
+            }
         )
     }
 
     var targetLbsSelection: Binding<Int> {
         Binding(
             get: { onboardingClamp(Int(BodyUnits.lbs(fromKg: targetWeightKg).rounded()), GoalRules.wheelRangeLbs) },
-            set: { targetWeightKg = BodyUnits.kg(fromLbs: Double($0)) }
+            set: {
+                targetWeightKg = BodyUnits.kg(fromLbs: Double($0))
+                targetInitialized = true
+            }
         )
     }
 }

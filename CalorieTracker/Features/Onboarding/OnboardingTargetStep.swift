@@ -14,7 +14,7 @@ extension OnboardingFlow {
         let issue = GoalRules.targetIssue(
             goal: effectiveGoal, currentKg: weightKg, targetKg: targetWeightKg, heightCm: heightCm
         )
-        let noRoom = issue != nil && hasNoRoomToLose
+        let noRoom = issue != nil && hasNoRoom
         return stepScaffold(title: "What's your target weight?") {
             VStack(spacing: 12) {
                 Group {
@@ -42,10 +42,18 @@ extension OnboardingFlow {
             if noRoom {
                 OnboardingPrimaryButton(title: "Maintain weight") { maintainInstead() }
             } else {
-                OnboardingPrimaryButton(title: "Continue", isEnabled: issue == nil) { advance() }
+                OnboardingPrimaryButton(title: "Continue", isEnabled: issue == nil) {
+                    continueFromTarget()
+                }
             }
         }
         .onAppear(perform: prepareTargetWeight)
+    }
+
+    /// Continue is what turns the value on the wheel into an answer.
+    func continueFromTarget() {
+        targetInitialized = true
+        advance()
     }
 
     /// Puts a usable target on the wheel before the step shows (called from
@@ -57,31 +65,48 @@ extension OnboardingFlow {
     ///   stays while `GoalRules.targetIssue` accepts it for the goal; one the
     ///   goal rejects is replaced by the suggestion, like the goals
     ///   calculator replaces a stored target when the direction changes.
-    /// - Maintain (the step is skipped; resume only) keeps the old default,
-    ///   the current weight, and never touches a saved target.
+    /// - Maintain (chosen, or forced for a minor; the step is skipped) has
+    ///   no target: the wheel rests on the current weight and nothing is
+    ///   stored — a leftover target would read as "lose" in the calculator.
+    ///
+    /// A suggestion is not an answer: `targetInitialized` stays false — so
+    /// `saveProfile` stores no target — until Continue or a move of the
+    /// wheel. Backing out of the step leaves no target nobody picked.
     func prepareTargetWeight() {
+        // Goal not answered yet (old-flow answers restarting from Welcome):
+        // a saved target waits untouched for the goal step.
+        guard self.goal != nil else { return }
         let goal = effectiveGoal
         let untouched = !targetInitialized || targetWeightKg == autoTargetKg
         let rejected = GoalRules.targetIssue(
             goal: goal, currentKg: weightKg, targetKg: targetWeightKg, heightCm: heightCm
         ) != nil
-        guard untouched || rejected else { return }
+        guard goal == .maintain || untouched || rejected else { return }
         // No suggestion: maintain, or no valid value on the wheel — then the
         // wheel rests on the current weight and the step explains itself.
         targetWeightKg = GoalRules.suggestedTargetKg(
             goal: goal, currentKg: weightKg, heightCm: heightCm, imperial: useImperial
         ) ?? weightKg
         autoTargetKg = targetWeightKg
-        targetInitialized = true
+        targetInitialized = false
     }
 
-    /// Lose with no valid value on the wheel: the person is already at the
-    /// edge of a healthy weight. The step then says so and offers the
-    /// maintain plan instead of a wheel that rejects every value.
-    private var hasNoRoomToLose: Bool {
-        effectiveGoal == .lose && GoalRules.suggestedTargetKg(
-            goal: .lose, currentKg: weightKg, heightCm: heightCm, imperial: useImperial
+    /// No valid value on the wheel for the goal: lose at the edge of a
+    /// healthy weight (or at the bottom of the wheel), gain at its top. The
+    /// step then offers the maintain plan instead of a wheel that rejects
+    /// every value.
+    private var hasNoRoom: Bool {
+        effectiveGoal != .maintain && GoalRules.suggestedTargetKg(
+            goal: effectiveGoal, currentKg: weightKg, heightCm: heightCm, imperial: useImperial
         ) == nil
+    }
+
+    /// The reason there is no room to lose is BMI 18.5 — one whole unit
+    /// under the shown weight is already underweight — not the wheel's end.
+    private var oneUnitLowerIsUnderweight: Bool {
+        let unitsPerKg = useImperial ? BodyUnits.lbsPerKg : 1
+        let lowerKg = ((weightKg * unitsPerKg).rounded() - 1) / unitsPerKg
+        return GoalRules.bmi(weightKg: lowerKg, heightCm: heightCm) < GoalRules.minimumBMI
     }
 
     /// The way out of the no-room state: same plan as picking "Maintain
@@ -90,12 +115,13 @@ extension OnboardingFlow {
         goal = .maintain
         targetWeightKg = weightKg
         autoTargetKg = weightKg
+        targetInitialized = false
         advance()
     }
 
     private func targetFeedback(issue: GoalRules.TargetWeightIssue?, noRoom: Bool) -> some View {
         Group {
-            if noRoom {
+            if noRoom, effectiveGoal == .lose, oneUnitLowerIsUnderweight {
                 Text("Any lower target would put you under a healthy weight (BMI 18.5). You can maintain your weight instead.")
                     .foregroundStyle(Theme.warning)
             } else if let issue {
