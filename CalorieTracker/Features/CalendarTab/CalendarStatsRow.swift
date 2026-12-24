@@ -1,22 +1,5 @@
 import SwiftUI
 
-/// Per-day averages over a period, computed only across days that have entries.
-struct CalendarPeriodStats {
-    var avgCalories: Double
-    var avgProtein: Double
-    var avgFat: Double
-    var avgCarbs: Double
-}
-
-/// Daily targets the averages are compared against — drives the "avg / goal"
-/// line and the progress bar. Any goal may be absent.
-struct CalendarStatGoals {
-    var calories: Double?
-    var protein: Double?
-    var fat: Double?
-    var carbs: Double?
-}
-
 /// A 2×2 grid of stat cards under the grid: average calories, protein, fat and
 /// carbs for the shown period. Each card has a macro-colored icon (identity), a
 /// neutral "avg / goal" value and a progress bar toward the goal. The *bar*
@@ -41,6 +24,8 @@ struct CalendarStatsRow: View {
         /// avg / goal clamped to 0…1; `nil` when no goal (bar hidden).
         let progress: Double?
         let barColor: Color
+        /// Mean activity bonus inside the calorie target; 0 = no note.
+        var activityBonus = 0.0
     }
 
     var body: some View {
@@ -57,9 +42,13 @@ struct CalendarStatsRow: View {
     }
 
     private var values: [StatValue] {
-        [
-            makeValue("Avg calories", icon: "flame.fill", tint: Theme.accent,
-                      avg: stats?.avgCalories, goal: goals.calories, unit: nil, isCalorie: true),
+        var calories = makeValue("Avg calories", icon: "flame.fill", tint: Theme.accent,
+                                 avg: stats?.avgCalories, goal: goals.calories, unit: nil,
+                                 isCalorie: true)
+        // Only where there is a target to explain.
+        if goals.calories != nil { calories.activityBonus = goals.activityBonus }
+        return [
+            calories,
             makeValue("Avg protein", icon: "fork.knife", tint: Theme.protein,
                       avg: stats?.avgProtein, goal: goals.protein, unit: "g"),
             makeValue("Avg fat", icon: "drop.fill", tint: Theme.fat,
@@ -90,7 +79,9 @@ struct CalendarStatsRow: View {
             icon: icon,
             tint: tint,
             value: format(consumed),
-            goal: goal.map(format),
+            // An average budget (goal + mean activity) is rarely whole — show
+            // whole kcal, the line is tight enough.
+            goal: goal.map { format(isCalorie ? $0.rounded() : $0) },
             unit: unit,
             progress: progress,
             barColor: CalendarRingState(consumed: consumed, target: goal).color
@@ -106,9 +97,7 @@ struct CalendarStatsRow: View {
                 progressBar(fraction: progress, color: item.barColor)
                     .padding(.top, 12)
             }
-            caption
-                .font(.caption)
-                .foregroundStyle(Theme.textTertiary)
+            CalendarStatFooter(period: caption, activityBonus: item.activityBonus)
                 .padding(.top, 10)
         }
         .frame(maxWidth: .infinity, alignment: .leading)
@@ -187,7 +176,8 @@ struct CalendarStatsRow: View {
             CalendarStatsRow(
                 stats: CalendarPeriodStats(avgCalories: 2450, avgProtein: 96,
                                            avgFat: 60, avgCarbs: 210),
-                goals: CalendarStatGoals(calories: 2000, protein: 150, fat: 67, carbs: nil),
+                goals: CalendarStatGoals(calories: 2285, protein: 150, fat: 67, carbs: nil,
+                                         activityBonus: 285),
                 caption: Text(verbatim: "Jul 6 – 12")
             )
         }

@@ -6,7 +6,10 @@ import SwiftData
 /// counters start from the real diary history, the open-day counter from
 /// zero, and every threshold already passed is marked used — so an update
 /// never fires a request at once. On a fresh install the history is empty
-/// and all counters start at zero.
+/// and all counters start at zero. Green days are judged like everywhere
+/// else since release 1.1: against each day's budget — the current goal plus
+/// the activity stored for that day (none on an update from 1.0.x; present
+/// after a reinstall that restored the base from iCloud).
 @MainActor
 enum ReviewPromptMigration {
     private static let doneKey = "review.v2.migrated"
@@ -22,11 +25,18 @@ enum ReviewPromptMigration {
         defaults.removeObject(forKey: "review.consumedTriggers")
 
         let totals = dailyCalories(in: context)
-        // Past goals are not stored: the current goal judges the whole history.
-        let goal = UserSettings.current(in: context).calorieGoal ?? 0
-        let green = goal > 0
-            ? totals.filter { ReviewPromptService.greenZone.contains($0.value / goal) }.map(\.key)
-            : []
+        // Past goals are not stored: the current goal judges the whole
+        // history, raised by each day's own stored activity.
+        let settings = UserSettings.current(in: context)
+        let activity = totals.keys.min().map {
+            ActivityStore.activeKcalByDay(from: $0, to: totals.keys.max() ?? $0, in: context)
+        } ?? [:]
+        let green = totals.filter { day in
+            let budget = CalorieBudget.total(goal: settings.calorieGoal,
+                                             activeKcal: activity[day.key] ?? 0, settings: settings)
+            guard let budget, budget > 0 else { return false }
+            return ReviewPromptService.greenZone.contains(day.value / budget)
+        }.map(\.key)
         ReviewCounter.loggedDays.seed(days: Array(totals.keys))
         ReviewCounter.greenDays.seed(days: green)
         ReviewCounter.allCases.forEach { $0.consumeReached() }

@@ -4,15 +4,63 @@ import SwiftData
 /// Prototype "variant B" summary card: big calorie ring with a "remaining"
 /// column, a hairline, three macro mini-rings, and the vitamins & minerals
 /// expander inside the same glass card.
+///
+/// Calories are judged against the day's budget — the goal plus that day's
+/// stored activity (`CalorieBudget`, release 1.1) — and a day with a bonus
+/// shows the sum as `CalorieBudgetRow`. Without a bonus (Health not connected,
+/// no activity, or the preference off) the card is exactly the pre-1.1 one.
 struct DaySummaryCard: View {
     let entries: [DiaryEntry]
     let settings: UserSettings?
     let isToday: Bool
     /// Local day key of the shown day — scopes the tracked-nutrient list to what
-    /// was enabled on that day (spec §2.1).
+    /// was enabled on that day (spec §2.1) and picks that day's own activity.
     let dayKey: String
 
+    #if DEBUG
+    @Environment(\.modelContext) private var context
+    #endif
+    /// The day's stored activity (`DayActivity`, written by the Health sync).
+    /// A live query, so a sync that lands while the screen is open moves the
+    /// ring.
+    @Query private var activity: [DayActivity]
+    /// The activity the card draws: seeded from the query on appear, then
+    /// follows it inside `withAnimation`, so the budget row fades in, the
+    /// numbers roll and the cards below move in one motion.
+    @State private var shownActiveKcal: Double?
     @State private var showPercents = false
+
+    init(entries: [DiaryEntry], settings: UserSettings?, isToday: Bool, dayKey: String) {
+        self.entries = entries
+        self.settings = settings
+        self.isToday = isToday
+        self.dayKey = dayKey
+        // Same pick as `ActivityStore.activeKcal(on:)`: the day's newest record.
+        var descriptor = FetchDescriptor<DayActivity>(
+            predicate: #Predicate { $0.dayKey == dayKey },
+            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
+        )
+        descriptor.fetchLimit = 1
+        _activity = Query(descriptor)
+    }
+
+    private var storedActiveKcal: Double { activity.first?.activeKcal ?? 0 }
+    private var activeKcal: Double { shownActiveKcal ?? storedActiveKcal }
+    /// Calories the day's activity adds — zero when the preference is off.
+    private var bonus: Double { CalorieBudget.bonus(activeKcal: activeKcal, settings: settings) }
+    /// Goal + bonus: what the ring and the "remaining" number count against.
+    private var budget: Double? {
+        CalorieBudget.total(goal: settings?.calorieGoal, activeKcal: activeKcal, settings: settings)
+    }
+
+    /// The row fades in once the rings below have moved out of its place
+    /// and is gone before they move back — a plain fade showed it through
+    /// the macro rings for a few frames.
+    private static let budgetRowTransition = AnyTransition.asymmetric(
+        insertion: .opacity.combined(with: .offset(y: -8))
+            .animation(.easeOut(duration: 0.24).delay(0.16)),
+        removal: .opacity.animation(.easeOut(duration: 0.1))
+    )
 
     private var calories: Double { entries.reduce(0) { $0 + $1.calories } }
     private var protein: Double { entries.reduce(0) { $0 + $1.protein } }
@@ -40,9 +88,14 @@ struct DaySummaryCard: View {
     var body: some View {
         VStack(alignment: .leading, spacing: 18) {
             HStack(spacing: 18) {
-                CalorieRingView(consumed: calories, goal: settings?.calorieGoal)
-                remainingColumn
+                CalorieRingView(consumed: calories, goal: budget)
+                DayRemainingColumn(consumed: calories, budget: budget, isToday: isToday)
                     .frame(maxWidth: .infinity, alignment: .leading)
+            }
+
+            if let goal = settings?.calorieGoal, let budget, bonus > 0 {
+                CalorieBudgetRow(goal: goal, bonus: bonus, budget: budget)
+                    .transition(Self.budgetRowTransition)
             }
 
             Rectangle()
@@ -93,52 +146,14 @@ struct DaySummaryCard: View {
         }
         .padding(22)
         .glassCard()
-    }
-
-    @ViewBuilder
-    private var remainingColumn: some View {
-        VStack(alignment: .leading, spacing: 3) {
-            Text("Calories")
-                .font(.footnote.weight(.semibold))
-                .foregroundStyle(Theme.textSecondary)
-            if let goal = settings?.calorieGoal {
-                let remaining = goal - calories
-                Text(Format.kcal(abs(remaining)))
-                    .font(.stat(.title))
-                    .foregroundStyle(remaining >= 0 ? Theme.textPrimary : Theme.destructive)
-                    .contentTransition(.numericText())
-                Group {
-                    if remaining >= 0 {
-                        if isToday {
-                            Text("remaining today")
-                        } else {
-                            Text("remaining that day")
-                        }
-                    } else {
-                        if isToday {
-                            Text("over today")
-                        } else {
-                            Text("over that day")
-                        }
-                    }
-                }
-                .font(.footnote.weight(.medium))
-                .foregroundStyle(Theme.textSecondary)
-            } else {
-                Text(Format.kcal(calories))
-                    .font(.stat(.title))
-                    .foregroundStyle(Theme.textPrimary)
-                if isToday {
-                    Text("eaten today")
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(Theme.textSecondary)
-                } else {
-                    Text("eaten that day")
-                        .font(.footnote.weight(.medium))
-                        .foregroundStyle(Theme.textSecondary)
-                }
-            }
+        .onAppear { shownActiveKcal = storedActiveKcal }
+        .onChange(of: storedActiveKcal) { _, stored in
+            withAnimation(.snappy(duration: 0.4)) { shownActiveKcal = stored }
         }
+        #if DEBUG
+        // `-debugActivityKcal <n>` / `-debugActivityCycle 1`: see ActivityDebugOverride.
+        .task { if isToday { await ActivityDebugOverride.run(dayKey: dayKey, in: context) } }
+        #endif
     }
 }
 

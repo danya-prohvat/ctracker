@@ -6,6 +6,9 @@ import SwiftUI
 /// from `TodayRingStyle` (user decision 2026-07-21).
 struct CalorieRingView: View {
     let consumed: Double
+    /// What the ring fills toward: the day's calorie budget — the goal plus
+    /// that day's activity bonus (`CalorieBudget`, release 1.1) — never the
+    /// bare goal. Nil = no calorie goal set.
     let goal: Double?
 
     private var progress: Double {
@@ -33,6 +36,9 @@ struct CalorieRingView: View {
                     Text(verbatim: "/ \(Format.kcal(goal))")
                         .font(.caption2.weight(.semibold))
                         .foregroundStyle(Theme.textSecondary)
+                        // Rolls when activity raises the budget mid-day.
+                        .contentTransition(.numericText(value: goal))
+                        .animation(.snappy, value: goal)
                 } else {
                     Text("kcal")
                         .font(.caption2.weight(.semibold))

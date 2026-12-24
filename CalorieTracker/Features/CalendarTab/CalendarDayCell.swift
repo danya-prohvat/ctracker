@@ -19,7 +19,9 @@ struct CalendarDayCell: View {
     let date: Date
     /// Total kcal logged that day; `nil` when nothing was logged.
     let kcal: Double?
-    let calorieGoal: Double?
+    /// This day's calorie target: the goal plus the day's own activity bonus
+    /// (`CalorieBudget`, release 1.1); nil when no calorie goal is set.
+    let calorieBudget: Double?
     let isToday: Bool
     let isFuture: Bool
     /// Free-tier day older than the 30-day history window (spec §9): keeps its
@@ -35,14 +37,14 @@ struct CalendarDayCell: View {
     private var hasData: Bool { kcal != nil }
 
     private var ringState: CalendarRingState {
-        CalendarRingState(consumed: kcal ?? 0, target: calorieGoal)
+        CalendarRingState(consumed: kcal ?? 0, target: calorieBudget)
     }
 
     /// Actual percentage of target (capped at 100% visually). With no target,
     /// a full neutral ring marks the day as logged without any judgment.
     private var progress: Double {
         guard let kcal else { return 0 }
-        guard let goal = calorieGoal, goal > 0 else { return 1 }
+        guard let goal = calorieBudget, goal > 0 else { return 1 }
         return min(1, kcal / goal)
     }
 
@@ -131,7 +133,7 @@ struct CalendarDayCell: View {
     private var accessibilityLabel: Text {
         let day = Text(date, format: .dateTime.month(.wide).day())
         if isLocked {
-            guard let kcal, let goal = calorieGoal, goal > 0 else {
+            guard let kcal, let goal = calorieBudget, goal > 0 else {
                 return Text("\(day), locked. Upgrade to view older history.")
             }
             return Text("\(day), \(Format.kcal(kcal)) of \(Format.kcal(goal)) calories, \(ringState.name), locked. Upgrade to view older history.")
@@ -139,13 +141,13 @@ struct CalendarDayCell: View {
         if isToday {
             let today = String(localized: "today, in progress", bundle: AppLanguage.current)
             guard let kcal else { return Text("\(day), \(today)") }
-            guard let goal = calorieGoal, goal > 0 else {
+            guard let goal = calorieBudget, goal > 0 else {
                 return Text("\(day), \(Format.kcal(kcal)) calories so far, \(today)")
             }
             return Text("\(day), \(Format.kcal(kcal)) of \(Format.kcal(goal)) calories so far, \(ringState.name), \(today)")
         }
         guard let kcal else { return day }
-        guard let goal = calorieGoal, goal > 0 else {
+        guard let goal = calorieBudget, goal > 0 else {
             return Text("\(day), \(Format.kcal(kcal)) calories")
         }
         return Text("\(day), \(Format.kcal(kcal)) of \(Format.kcal(goal)) calories, \(ringState.name)")
@@ -158,22 +160,22 @@ struct CalendarDayCell: View {
         HStack(spacing: 0) {
             // Today, in progress: soft tinted disc + bold green number, with a
             // ring scored live (here 85% → green) as the day fills.
-            CalendarDayCell(date: Date(), kcal: 1700, calorieGoal: 2000,
+            CalendarDayCell(date: Date(), kcal: 1700, calorieBudget: 2000,
                             isToday: true, isFuture: false, isLocked: false) {}
             // On target (80–105%): green, filled to actual percentage.
-            CalendarDayCell(date: Date(), kcal: 1900, calorieGoal: 2000,
+            CalendarDayCell(date: Date(), kcal: 1900, calorieBudget: 2000,
                             isToday: false, isFuture: false, isLocked: false) {}
             // Under (< 80%): muted gray, partial fill.
-            CalendarDayCell(date: Date(), kcal: 900, calorieGoal: 2000,
+            CalendarDayCell(date: Date(), kcal: 900, calorieBudget: 2000,
                             isToday: false, isFuture: false, isLocked: false) {}
             // Over (> 105%): amber, fully filled.
-            CalendarDayCell(date: Date(), kcal: 2600, calorieGoal: 2000,
+            CalendarDayCell(date: Date(), kcal: 2600, calorieBudget: 2000,
                             isToday: false, isFuture: false, isLocked: false) {}
             // Locked (free tier, older than 30 days): scored ring + lock badge.
-            CalendarDayCell(date: Date(), kcal: 1500, calorieGoal: 2000,
+            CalendarDayCell(date: Date(), kcal: 1500, calorieBudget: 2000,
                             isToday: false, isFuture: false, isLocked: true) {}
             // Future / empty: no ring.
-            CalendarDayCell(date: Date(), kcal: nil, calorieGoal: 2000,
+            CalendarDayCell(date: Date(), kcal: nil, calorieBudget: 2000,
                             isToday: false, isFuture: true, isLocked: false) {}
         }
         .padding(16)

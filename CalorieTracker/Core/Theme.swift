@@ -61,6 +61,12 @@ enum Theme {
     static let fat = Color(light: 0xC99B5A, dark: 0xD9AC6B)
     static let carbs = Color(light: 0x558CB9, dark: 0x6DA2CF)
     static let microBar = Color(light: 0x57A6B4, dark: 0x68B9C7)
+    // Activity calories from Apple Health (release 1.1): the "+ Activity" part
+    // of the day's budget on Today and the calendar's average. An identity
+    // color like the macros, not a status ("over" stays amber, `warning`):
+    // a fuchsia that nods to the Fitness Move pink but sits well away from
+    // the protein coral and from red. Soft fills use it at ~14% opacity.
+    static let activity = Color(light: 0xCC5CB0, dark: 0xDD7EC5)
 
     // Floating add button gradient. Dark: the same gradient, muted to match
     // the dark accents (the light one glowed on black).
