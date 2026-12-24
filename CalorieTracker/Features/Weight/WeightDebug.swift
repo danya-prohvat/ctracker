@@ -12,7 +12,12 @@ import SwiftData
 /// `-weightSelect 1` shows the chart with a weigh-in picked, as after a tap;
 /// `-weightState legacy|notarget|reached|single|gain|regain|none` rewrites the
 /// store into one of the card's states before the first frame (destructive —
-/// simulator data only).
+/// simulator data only);
+/// `-weightSeedImported 1` adds Apple Health readings (`ImportedWeighIn`, in
+/// the device's `HealthDeviceData` file) on up to six recent days that have
+/// no weigh-in — HealthKit cannot be driven on the simulator, and this shows
+/// the two kinds as one list. With `-seedSample 1` they land on the days the
+/// sample data skips.
 enum WeightDebug {
     private static let defaults = UserDefaults.standard
 
@@ -38,16 +43,16 @@ enum WeightDebug {
         guard !didApplyState, let state = defaults.string(forKey: "weightState") else { return }
         didApplyState = true
         let settings = UserSettings.current(in: context)
-        let entries = (try? context.fetch(FetchDescriptor<WeightEntry>(
-            sortBy: [SortDescriptor(\.dayKey, order: .reverse)]))) ?? []
+        // Newest first, both kinds.
+        let entries = Array(WeightStore.entries(since: DayKey.beginning, in: context).reversed())
         let current = entries.first?.weightKg ?? settings.profileWeightKg ?? 80
         switch state {
         case "legacy":
-            entries.forEach(context.delete)
+            WeightStore.deleteAll(in: context)
         case "single":
-            entries.dropFirst().forEach(context.delete)
+            entries.dropFirst().forEach { WeightStore.delete($0, in: context) }
         case "none":
-            entries.forEach(context.delete)
+            WeightStore.deleteAll(in: context)
             settings.clearBodyProfile()
         case "notarget":
             settings.profileTargetWeightKg = nil
@@ -66,6 +71,28 @@ enum WeightDebug {
             break
         }
         try? context.save()
+    }
+
+    /// `-weightSeedImported 1`; called from `RootView` right after the
+    /// sample data is seeded. Idempotent: a day that has a weigh-in is skipped.
+    @MainActor
+    static func seedImportedIfRequested(in context: ModelContext) {
+        guard defaults.bool(forKey: "weightSeedImported") else { return }
+        let calendar = Calendar.current
+        let today = calendar.startOfDay(for: Date())
+        var added = 0
+        for offset in 1..<30 where added < 6 {
+            guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
+            let dayKey = DayKey.string(from: day)
+            guard WeightStore.weighIn(on: dayKey, in: context) == nil else { continue }
+            // A little above the weigh-in before it, so the rows stand out.
+            let before = WeightStore.weighIn(before: dayKey, in: context)?.weightKg
+            let kg = Format.round1((before ?? UserSettings.current(in: context).profileWeightKg ?? 80) + 0.2)
+            let morning = calendar.date(bySettingHour: 7, minute: 10, second: 0, of: day) ?? day
+            WeightStore.logImported(kg: kg, dayKey: dayKey, date: morning,
+                                    sampleID: "debug-\(dayKey)")
+            added += 1
+        }
     }
 }
 

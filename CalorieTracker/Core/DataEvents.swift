@@ -10,7 +10,10 @@ enum DataEvents {
         /// The entry's quantity changed (its per-100 snapshot never does).
         case entryChanged(DiaryEntry)
         case entryDeleted(id: UUID, dayKey: String)
+        /// A weigh-in typed in the app was logged or corrected. A reading
+        /// taken from Apple Health (`ImportedWeighIn`) posts nothing.
         case weightLogged(WeightEntry)
+        /// A weigh-in typed in the app was deleted.
         case weightDeleted(id: UUID)
         /// "Delete all data" ran.
         case allDataDeleted

@@ -60,7 +60,7 @@ enum MealReminderScheduler {
             todayCalories: todayCalories(in: context),
             todayBudget: CalorieBudget.total(
                 goal: settings.calorieGoal,
-                activeKcal: ActivityStore.activeKcal(on: DayKey.today, in: context),
+                activeKcal: ActivityStore.activeKcal(on: DayKey.today),
                 settings: settings
             ),
             lunchMinutes: settings.lunchReminderMinutes,

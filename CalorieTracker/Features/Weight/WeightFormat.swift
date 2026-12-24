@@ -67,17 +67,3 @@ enum WeightFormat {
         return date.formatted(style.locale(locale))
     }
 }
-
-extension Array where Element == WeightEntry {
-    /// One weigh-in per day (the newest log wins), oldest day first.
-    /// `WeightStore` keeps days unique on one device; an iCloud merge can
-    /// still bring a twin for the same day, and a chart must not zig-zag on it.
-    var onePerDay: [WeightEntry] {
-        var newest: [String: WeightEntry] = [:]
-        for entry in self {
-            if let kept = newest[entry.dayKey], kept.loggedAt >= entry.loggedAt { continue }
-            newest[entry.dayKey] = entry
-        }
-        return newest.values.sorted { $0.dayKey < $1.dayKey }
-    }
-}

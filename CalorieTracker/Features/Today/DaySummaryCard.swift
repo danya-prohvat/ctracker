@@ -20,13 +20,9 @@ struct DaySummaryCard: View {
     #if DEBUG
     @Environment(\.modelContext) private var context
     #endif
-    /// The day's stored activity (`DayActivity`, written by the Health sync).
-    /// A live query, so a sync that lands while the screen is open moves the
-    /// ring.
-    @Query private var activity: [DayActivity]
-    /// The activity the card draws: seeded from the query on appear, then
-    /// follows it inside `withAnimation`, so the budget row fades in, the
-    /// numbers roll and the cards below move in one motion.
+    /// The activity the card draws: seeded from the stored value on appear,
+    /// then follows it inside `withAnimation`, so the budget row fades in,
+    /// the numbers roll and the cards below move in one motion.
     @State private var shownActiveKcal: Double?
     @State private var showPercents = false
 
@@ -35,16 +31,11 @@ struct DaySummaryCard: View {
         self.settings = settings
         self.isToday = isToday
         self.dayKey = dayKey
-        // Same pick as `ActivityStore.activeKcal(on:)`: the day's newest record.
-        var descriptor = FetchDescriptor<DayActivity>(
-            predicate: #Predicate { $0.dayKey == dayKey },
-            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
-        )
-        descriptor.fetchLimit = 1
-        _activity = Query(descriptor)
     }
 
-    private var storedActiveKcal: Double { activity.first?.activeKcal ?? 0 }
+    /// The day's stored activity (written by the Health sync). Read live:
+    /// a sync that lands while the screen is open moves the ring.
+    private var storedActiveKcal: Double { ActivityStore.activeKcal(on: dayKey) }
     private var activeKcal: Double { shownActiveKcal ?? storedActiveKcal }
     /// Calories the day's activity adds — zero when the preference is off.
     private var bonus: Double { CalorieBudget.bonus(activeKcal: activeKcal, settings: settings) }

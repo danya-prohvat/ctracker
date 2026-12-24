@@ -3,8 +3,10 @@ import Foundation
 import SwiftData
 
 /// Sample data for the 1.1 features, added by `-seedSample 1` together with
-/// the diary: a body profile with a weight goal, ~3 months of weigh-ins on a
-/// gentle downward trend, stored activity for every day, and two saved meals.
+/// the diary: a body profile with a weight goal, ~3 months of typed weigh-ins
+/// on a gentle downward trend, stored activity for every day (in this
+/// device's own file, `HealthDeviceData`) and two saved meals. Apple Health
+/// readings on the skipped days: `-weightSeedImported 1` (`WeightDebug`).
 extension Seeder {
     @MainActor
     static func seedRelease11(_ context: ModelContext, products: [Product], now: Date) {
@@ -23,7 +25,7 @@ extension Seeder {
             let dayKey = DayKey.string(from: date)
             // 180…520 kcal, repeating over two weeks; weekends are busier.
             let active = Double(180 + (offset * 53) % 260 + (offset % 7 < 2 ? 80 : 0))
-            context.insert(DayActivity(dayKey: dayKey, activeKcal: active))
+            ActivityStore.set(activeKcal: active, dayKey: dayKey)
             // A weigh-in most days: 86.9 kg three months ago → 82.4 kg today.
             guard offset % 5 != 3 else { continue }
             let wobble = Double((offset * 37) % 9 - 4) / 10

@@ -26,8 +26,6 @@ struct CalendarTabView: View {
     /// activity for the rings, the averages behind the stat cards, the
     /// fully-locked flag. One fetch per period (`CalendarPeriodData`).
     @State private var snapshot = CalendarPeriodSnapshot()
-    /// Newest activity record: a write by the Health sync refreshes the period.
-    @Query(CalendarPeriodData.latestActivity) private var latestActivity: [DayActivity]
     /// Pushed day detail. Initial value honours `-calendarOpenDaysAgo` (DEBUG).
     @State private var selectedDayKey: String? = CalendarAnchorMath.initialOpenDayKey()
     @State private var showingPaywall = false
@@ -93,7 +91,9 @@ struct CalendarTabView: View {
                 // of leaving stale locked-state @State until the next refetch.
                 refetch()
             }
-            .onChange(of: latestActivity.first?.updatedAt) { refetch() }
+            // Activity stored by the Health sync while the calendar is on
+            // screen (today's energy, or late data for past days).
+            .onChange(of: HealthDeviceData.shared.revision) { refetch() }
             .onChange(of: mode) { oldMode, newMode in
                 // Scale change is not a step — crossfade, don't slide.
                 stepDirection = 0

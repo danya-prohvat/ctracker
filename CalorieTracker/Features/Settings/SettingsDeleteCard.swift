@@ -63,14 +63,14 @@ struct SettingsDeleteCard: View {
         for entry in (try? context.fetch(FetchDescriptor<DiaryEntry>())) ?? [] {
             context.delete(entry)
         }
-        // Release 1.1 data: weigh-ins, saved meals, stored activity.
-        for weight in (try? context.fetch(FetchDescriptor<WeightEntry>())) ?? [] {
-            context.delete(weight)
-        }
+        // Release 1.1 data: saved meals, weigh-ins of both kinds (typed and
+        // read from Apple Health) and the stored activity — the last two
+        // are in this device's own file (`HealthDeviceData`).
         for meal in (try? context.fetch(FetchDescriptor<SavedMeal>())) ?? [] {
             context.delete(meal)
         }
-        ActivityStore.deleteAll(in: context)
+        WeightStore.deleteAll(in: context)
+        ActivityStore.deleteAll()
 
         settings.calorieGoal = 2000
         settings.proteinGoal = 150

@@ -4,8 +4,11 @@ import Foundation
 /// onboarding v2 2026-11-12): the single writers, shared by the onboarding
 /// flow and the goals calculator.
 extension UserSettings {
-    /// The single writer of the body profile. `targetWeightKg` nil = not chosen yet.
-    func updateBodyProfile(sex: CalcSex?, age: Int, heightCm: Double, weightKg: Double,
+    /// The single writer of the body profile. `targetWeightKg` nil = not
+    /// chosen yet. `weightKg` is what the person answered, typed or confirmed
+    /// in a form: the profile syncs through iCloud, so a reading from Apple
+    /// Health never lands here on its own.
+    func updateBodyProfile(sex: CalcSex?, age: Int, heightCm: Double, weightKg: Double?,
                            activity: CalcActivity?, targetWeightKg: Double?) {
         profileSex = sex
         profileAge = age

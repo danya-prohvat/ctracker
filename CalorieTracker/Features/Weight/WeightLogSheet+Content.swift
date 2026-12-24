@@ -16,8 +16,7 @@ extension WeightLogSheet {
 
     /// Where a stepper starts while the field is empty (no weight known yet).
     private var fallbackValue: Double {
-        WeightFormat.display(previous?.weightKg ?? settings?.profileWeightKg ?? 70,
-                             unitSystem: unitSystem)
+        WeightFormat.display(previous?.weightKg ?? knownKg ?? 70, unitSystem: unitSystem)
     }
 
     @ViewBuilder

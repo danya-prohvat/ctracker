@@ -6,9 +6,9 @@ import SwiftUI
 struct WeightHistoryRow: View {
     @Environment(\.locale) private var locale
 
-    let entry: WeightEntry
+    let entry: WeighIn
     /// The weigh-in before this one; nil = nothing to compare with.
-    let previous: WeightEntry?
+    let previous: WeighIn?
     let unitSystem: UnitSystem
     var onTap: () -> Void
     var onDelete: () -> Void

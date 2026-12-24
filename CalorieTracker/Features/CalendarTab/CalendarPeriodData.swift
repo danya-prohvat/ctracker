@@ -48,7 +48,7 @@ enum CalendarPeriodData {
         let entries = allEntries.filter { isDayUnlocked($0.dayKey) }
         let newestKey = DayKey.string(from: interval.end.addingTimeInterval(-1))
         let activity = ActivityStore.activeKcalByDay(
-            from: DayKey.string(from: interval.start), to: newestKey, in: context
+            from: DayKey.string(from: interval.start), to: newestKey
         )
         let averagedDays = Set(entries.map(\.dayKey))
         let activeSum = averagedDays.reduce(0) { $0 + (activity[$1] ?? 0) }
@@ -60,17 +60,6 @@ enum CalendarPeriodData {
             nutrientAverages: settings.map { nutrientAverages(of: entries, settings: $0) } ?? [],
             fullyLocked: !isDayUnlocked(newestKey)
         )
-    }
-
-    /// The most recently written activity record — a one-row "activity
-    /// changed" signal for the tab's `@Query`: the Health sync may store
-    /// today's energy (or backfill past days) while the calendar is on screen.
-    static var latestActivity: FetchDescriptor<DayActivity> {
-        var descriptor = FetchDescriptor<DayActivity>(
-            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
-        )
-        descriptor.fetchLimit = 1
-        return descriptor
     }
 
     /// Entries whose `dayKey` falls in `interval`. "yyyy-MM-dd" strings sort

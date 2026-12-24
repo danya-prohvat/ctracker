@@ -8,8 +8,9 @@ import SwiftData
 /// never fires a request at once. On a fresh install the history is empty
 /// and all counters start at zero. Green days are judged like everywhere
 /// else since release 1.1: against each day's budget — the current goal plus
-/// the activity stored for that day (none on an update from 1.0.x; present
-/// after a reinstall that restored the base from iCloud).
+/// the activity stored for that day on this device (none on an update from
+/// 1.0.x or after a reinstall: stored activity is device-only and does not
+/// come back with the iCloud data).
 @MainActor
 enum ReviewPromptMigration {
     private static let doneKey = "review.v2.migrated"
@@ -29,7 +30,7 @@ enum ReviewPromptMigration {
         // history, raised by each day's own stored activity.
         let settings = UserSettings.current(in: context)
         let activity = totals.keys.min().map {
-            ActivityStore.activeKcalByDay(from: $0, to: totals.keys.max() ?? $0, in: context)
+            ActivityStore.activeKcalByDay(from: $0, to: totals.keys.max() ?? $0)
         } ?? [:]
         let green = totals.filter { day in
             let budget = CalorieBudget.total(goal: settings.calorieGoal,

@@ -77,6 +77,8 @@ struct RootView: View {
             Seeder.seedIfRequested(context)
             HealthSync.start()
             #if DEBUG
+            // `-weightSeedImported 1`: Apple Health readings between the weigh-ins.
+            WeightDebug.seedImportedIfRequested(in: context)
             // Launch with `-seedScreenshotDay 1` to rebuild today as the fixed
             // App Store screenshot day (see ScreenshotSeeder).
             ScreenshotSeeder.seedIfRequested(context)

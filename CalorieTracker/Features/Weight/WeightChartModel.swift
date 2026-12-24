@@ -38,7 +38,7 @@ struct WeightChartModel: Equatable {
         points.min { abs($0.date.timeIntervalSince(date)) < abs($1.date.timeIntervalSince(date)) }
     }
 
-    static func make(entries: [WeightEntry], progress: WeightProgress?, range: WeightRange,
+    static func make(entries: [WeighIn], progress: WeightProgress?, range: WeightRange,
                      unitSystem: UnitSystem, today: Date = Date(),
                      calendar: Calendar = .current) -> WeightChartModel {
         let startOfToday = calendar.startOfDay(for: today)
@@ -50,7 +50,8 @@ struct WeightChartModel: Equatable {
             calendar.date(byAdding: .day, value: count, to: date) ?? date
         }
 
-        let points = entries.onePerDay.compactMap { entry -> WeightChartPoint? in
+        // `entries`: one per day, oldest first (`WeighIn.merged`).
+        let points = entries.compactMap { entry -> WeightChartPoint? in
             guard let day = DayKey.date(from: entry.dayKey) else { return nil }
             return WeightChartPoint(date: noon(day), value: shown(entry.weightKg))
         }

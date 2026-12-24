@@ -4,7 +4,8 @@ import SwiftData
 /// Log, correct or delete the weight of one day: the number prefilled with
 /// the last known weight, steppers of one tenth, Save. One weigh-in per day —
 /// saving a day that has one replaces its value (`WeightStore`, the single
-/// writer). No Close button: swipe down closes (user decision 2026-09-27).
+/// writer); a corrected Apple Health reading becomes a weigh-in typed in the
+/// app. No Close button: swipe down closes (user decision 2026-09-27).
 struct WeightLogSheet: View {
     @Environment(\.modelContext) private var context
     @Environment(\.dismiss) private var dismiss
@@ -19,10 +20,13 @@ struct WeightLogSheet: View {
     /// What the field was filled with for an existing weigh-in: saving it
     /// untouched rewrites nothing (a lbs round trip would drift the kilograms).
     @State private var loadedText: String?
-    @State var existing: WeightEntry?
+    @State var existing: WeighIn?
     /// The newest weigh-in before the chosen day — the "since last" line.
-    @State var previous: WeightEntry?
-    @State var pendingDelete: WeightEntry?
+    @State var previous: WeighIn?
+    /// The newest weigh-in, else the profile weight: where the field and the
+    /// steppers start when nothing precedes the chosen day.
+    @State var knownKg: Double?
+    @State var pendingDelete: WeighIn?
     @State private var detent: PresentationDetent
     @FocusState var fieldFocused: Bool
 
@@ -92,8 +96,10 @@ struct WeightLogSheet: View {
     /// first load prefills the last known weight.
     private func load(initial: Bool) {
         let key = dayKey
-        existing = WeightStore.entry(on: key, in: context)
-        previous = Self.entry(before: key, in: context)
+        existing = WeightStore.weighIn(on: key, in: context)
+        previous = WeightStore.weighIn(before: key, in: context)
+        knownKg = WeightStore.latest(in: context)?.weightKg
+            ?? UserSettings.current(in: context).profileWeightKg
         if let existing {
             let filled = Format.editable(WeightFormat.display(existing.weightKg, unitSystem: unitSystem))
             text = filled
@@ -102,24 +108,12 @@ struct WeightLogSheet: View {
         }
         loadedText = nil
         guard initial else { return }
-        let known = previous?.weightKg ?? WeightStore.latest(in: context)?.weightKg
-            ?? UserSettings.current(in: context).profileWeightKg
-        if let known {
+        if let known = previous?.weightKg ?? knownKg {
             text = Format.editable(WeightFormat.display(known, unitSystem: unitSystem))
         } else {
             // Nothing to start from: go straight to typing.
             fieldFocused = true
         }
-    }
-
-    private static func entry(before dayKey: String, in context: ModelContext) -> WeightEntry? {
-        var descriptor = FetchDescriptor<WeightEntry>(
-            predicate: #Predicate { $0.dayKey < dayKey },
-            sortBy: [SortDescriptor(\.dayKey, order: .reverse),
-                     SortDescriptor(\.loggedAt, order: .reverse)]
-        )
-        descriptor.fetchLimit = 1
-        return try? context.fetch(descriptor).first
     }
 
     private func save() {
@@ -132,14 +126,16 @@ struct WeightLogSheet: View {
     }
 
     /// Today is stamped with the moment of logging; a back-filled day keeps
-    /// its earlier stamp, or gets noon of that day.
+    /// the stamp of its typed weigh-in, or gets noon of that day. The time of
+    /// an Apple Health reading is not reused: the typed entry that replaces
+    /// the reading syncs, and that time was read from Health.
     private var logDate: Date {
         if dayKey == DayKey.today { return Date() }
-        return existing?.loggedAt
-            ?? Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
+        if let existing, !existing.isImported { return existing.loggedAt }
+        return Calendar.current.date(bySettingHour: 12, minute: 0, second: 0, of: day) ?? day
     }
 
-    private func delete(_ entry: WeightEntry) {
+    private func delete(_ entry: WeighIn) {
         existing = nil
         WeightStore.delete(entry, in: context)
         dismiss()

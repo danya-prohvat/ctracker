@@ -6,9 +6,9 @@ extension View {
     /// can't be undone, so a mis-swipe never drops a weigh-in silently. Bind
     /// `entry` to the pending deletion; `onConfirm` performs it.
     func confirmDeleteWeighIn(
-        _ entry: Binding<WeightEntry?>,
+        _ entry: Binding<WeighIn?>,
         unitSystem: UnitSystem,
-        onConfirm: @escaping (WeightEntry) -> Void
+        onConfirm: @escaping (WeighIn) -> Void
     ) -> some View {
         modifier(ConfirmDeleteWeighIn(entry: entry, unitSystem: unitSystem, onConfirm: onConfirm))
     }
@@ -16,9 +16,9 @@ extension View {
 
 private struct ConfirmDeleteWeighIn: ViewModifier {
     @Environment(\.locale) private var locale
-    @Binding var entry: WeightEntry?
+    @Binding var entry: WeighIn?
     let unitSystem: UnitSystem
-    let onConfirm: (WeightEntry) -> Void
+    let onConfirm: (WeighIn) -> Void
 
     func body(content: Content) -> some View {
         content.alert(
@@ -41,7 +41,7 @@ private struct ConfirmDeleteWeighIn: ViewModifier {
         }
     }
 
-    private func dateText(_ item: WeightEntry) -> String {
+    private func dateText(_ item: WeighIn) -> String {
         let date = DayKey.date(from: item.dayKey) ?? item.loggedAt
         return WeightFormat.shortDate(date, locale: locale)
     }

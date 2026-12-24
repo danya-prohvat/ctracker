@@ -62,7 +62,7 @@ enum TrendsMath {
             predicate: #Predicate { $0.dayKey >= startKey && $0.dayKey <= endKey }
         )
         let entries = (try? context.fetch(descriptor)) ?? []
-        let activity = ActivityStore.activeKcalByDay(from: startKey, to: endKey, in: context)
+        let activity = ActivityStore.activeKcalByDay(from: startKey, to: endKey)
 
         var byKey: [String: TrendDay] = [:]
         for entry in entries {

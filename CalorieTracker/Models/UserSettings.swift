@@ -66,7 +66,10 @@ final class UserSettings {
     // Body profile — the last answers given in onboarding or the goals
     // calculator (user decision 2026-09-28, overrides spec §8 "raw answers
     // are never stored"): both screens reopen prefilled from here. nil =
-    // never answered. Written only via `updateBodyProfile`.
+    // never answered. Written only via `updateBodyProfile`. The weight also
+    // follows the newest weigh-in typed in the app — never one read from
+    // Apple Health (`WeightStore`); the forms that open with "the current
+    // weight" ask `WeightStore.currentKg`.
     private var profileSexRaw: String? = nil
     var profileAge: Int? = nil
     var profileHeightCm: Double? = nil

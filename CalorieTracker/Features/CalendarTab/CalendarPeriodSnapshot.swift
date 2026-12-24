@@ -4,7 +4,7 @@ import Foundation
 /// (`CalendarPeriodData.snapshot`).
 struct CalendarPeriodSnapshot {
     var kcalByDay: [String: Double] = [:]
-    /// Stored active kcal per day (`DayActivity`) for EVERY day of the period:
+    /// Stored active kcal per day (`ActivityStore`) for EVERY day of the period:
     /// each ring compares its day with that day's own budget (release 1.1).
     var activeKcalByDay: [String: Double] = [:]
     var stats: CalendarPeriodStats?

@@ -51,10 +51,16 @@ extension OnboardingFlow {
     /// answers are never stored"): written on every advance so a resumed or
     /// re-run onboarding — and the goals calculator — start from them. The
     /// target is stored only once its step initialised it; otherwise that
-    /// step could no longer default to the current weight.
+    /// step could no longer default to the current weight. The weight wheel
+    /// can open on an Apple Health reading (device only): it becomes the
+    /// person's answer — and may sync with the profile — only once they have
+    /// passed the body step with it or moved the wheel.
     func saveProfile() {
+        let weightAnswered = step.rawValue > OnboardingStep.body.rawValue
+            || weightKg != unconfirmedWeightKg
         settings.updateBodyProfile(
-            sex: sex, age: age, heightCm: heightCm, weightKg: weightKg,
+            sex: sex, age: age, heightCm: heightCm,
+            weightKg: weightAnswered ? weightKg : settings.profileWeightKg,
             activity: activity,
             targetWeightKg: targetInitialized ? targetWeightKg : nil
         )
@@ -87,7 +93,7 @@ extension OnboardingFlow {
         // Skip — and never over a weigh-in already logged today. Older
         // weigh-ins (onboarding finished after an iCloud restore) do not
         // block it: the card must show the weight the plan was just built on.
-        if weightKg > 0, WeightStore.entry(on: DayKey.today, in: context) == nil {
+        if weightKg > 0, WeightStore.weighIn(on: DayKey.today, in: context) == nil {
             WeightStore.log(kg: weightKg, in: context)
         }
         // Focuses → key nutrients, and the tier's share of them switched on

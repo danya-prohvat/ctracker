@@ -17,7 +17,9 @@ struct CalculatorInputs {
 
     let isImperial: Bool
 
-    init(settings: UserSettings?, unitSystem: UnitSystem) {
+    /// `currentWeightKg`: the weight this device knows
+    /// (`WeightStore.currentKg` — the profile, or a newer Health reading).
+    init(settings: UserSettings?, currentWeightKg: Double?, unitSystem: UnitSystem) {
         isImperial = unitSystem == .us
         guard let settings else { return }
         sex = settings.profileSex ?? .unspecified
@@ -32,13 +34,13 @@ struct CalculatorInputs {
                 heightText = Format.editable(cm)
             }
         }
-        if let kg = settings.profileWeightKg {
+        if let kg = currentWeightKg {
             weightText = Format.editable(isImperial ? BodyUnits.lbs(fromKg: kg) : kg)
             if let target = settings.profileTargetWeightKg {
                 direction = GoalCalculator.direction(currentKg: kg, targetKg: target)
             }
         }
-        // The profile weight follows the newest weigh-in, so the pair flips
+        // The current weight follows the newest weigh-in, so the pair flips
         // once a goal is passed. A stated goal the pair no longer agrees with
         // (reached, or "maintain" all along) opens as maintain — never as the
         // opposite goal.

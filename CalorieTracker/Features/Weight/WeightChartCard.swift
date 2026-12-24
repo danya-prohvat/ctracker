@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftData
 
 /// Chart card of the progress screen: range picker (30 days free; 90 days
 /// and "All" are Premium history), a caption with the change over the shown
@@ -35,7 +34,7 @@ struct WeightChartCard: View {
 /// The part that owns the fetch: weigh-ins of one span, oldest first.
 private struct WeightChartPanel: View {
     @Environment(\.locale) private var locale
-    @Query private var entries: [WeightEntry]
+    @WeighInQuery private var entries: [WeighIn]
     @State private var selection: WeightChartPoint?
 
     let range: WeightRange
@@ -46,8 +45,7 @@ private struct WeightChartPanel: View {
 
     init(sinceKey: String, range: WeightRange, progress: WeightProgress?, unitSystem: UnitSystem,
          isLocked: Bool, onUnlock: @escaping () -> Void) {
-        _entries = Query(filter: #Predicate<WeightEntry> { $0.dayKey >= sinceKey },
-                         sort: \.dayKey)
+        _entries = WeighInQuery(since: sinceKey)
         self.range = range
         self.progress = progress
         self.unitSystem = unitSystem

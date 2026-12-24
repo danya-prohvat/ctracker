@@ -117,7 +117,7 @@ enum ReviewPromptService {
         let settings = UserSettings.current(in: context)
         let budget = CalorieBudget.total(
             goal: settings.calorieGoal,
-            activeKcal: ActivityStore.activeKcal(on: dayKey, in: context),
+            activeKcal: ActivityStore.activeKcal(on: dayKey),
             settings: settings
         )
         guard let budget, budget > 0 else { return false }

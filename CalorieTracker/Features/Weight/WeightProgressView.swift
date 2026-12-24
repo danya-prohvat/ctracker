@@ -12,25 +12,14 @@ struct WeightProgressView: View {
     @Environment(\.dismiss) private var dismiss
     @Query private var settingsList: [UserSettings]
     /// The newest and the very first weigh-in — the headline numbers.
-    @Query private var newest: [WeightEntry]
-    @Query private var oldest: [WeightEntry]
+    @WeighInQuery(newestFirst: true, limit: 1) private var newest: [WeighIn]
+    @WeighInQuery(limit: 1) private var oldest: [WeighIn]
 
     @State private var todayKey = DayKey.today
     /// Nil until the user picks: Premium opens on 90 days, free on 30.
     @State private var pickedRange: WeightRange?
     @State private var logRequest: WeightLogRequest?
     @State private var showPaywall = false
-
-    init() {
-        var newest = FetchDescriptor<WeightEntry>(sortBy: [
-            SortDescriptor(\.dayKey, order: .reverse), SortDescriptor(\.loggedAt, order: .reverse),
-        ])
-        newest.fetchLimit = 1
-        _newest = Query(newest)
-        var oldest = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\.dayKey, order: .forward)])
-        oldest.fetchLimit = 1
-        _oldest = Query(oldest)
-    }
 
     private var settings: UserSettings? { settingsList.first }
     private var unitSystem: UnitSystem { settings?.unitSystem ?? .metric }

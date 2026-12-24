@@ -1,5 +1,4 @@
 import Foundation
-import HealthKit
 import UIKit
 
 /// Per-device state of the Apple Health sync. Lives in UserDefaults, not in
@@ -9,7 +8,6 @@ import UIKit
 enum HealthSyncPrefs {
     /// Read by the Settings UI through `@AppStorage`.
     static let enabledKey = "health.syncEnabled"
-    private static let weightAnchorKey = "health.weightAnchor"
     private static let versionKey = "health.lastSyncVersion"
     private static let installKey = "health.installID"
     /// The device the stamp and the anchor were made on.
@@ -37,7 +35,8 @@ enum HealthSyncPrefs {
         return id
     }
 
-    /// Makes sure the stamp and the weight anchor are this device's own
+    /// Makes sure the stamp and the weight import anchor
+    /// (`HealthDeviceData.weightAnchor`) are this device's own
     /// (`HealthDeviceClaim`). Runs before any Health work of an activation,
     /// so the stamp always exists by the time a job reads it.
     @MainActor
@@ -51,31 +50,12 @@ enum HealthSyncPrefs {
         case .recordDevice:
             defaults.set(device, forKey: deviceKey)
         case .startOver:
-            weightAnchor = nil
+            HealthDeviceData.shared.weightAnchor = nil
             makeInstallID()
             // Last: interrupted before this line, the next launch starts over again.
             defaults.set(device, forKey: deviceKey)
         }
         if defaults.string(forKey: installKey) == nil { makeInstallID() }
-    }
-
-    /// Where the last body-mass import stopped (`HKAnchoredObjectQuery`).
-    /// Kept across off/on, so weigh-ins taken while sync was off still arrive.
-    static var weightAnchor: HKQueryAnchor? {
-        get {
-            guard let data = defaults.data(forKey: weightAnchorKey) else { return nil }
-            return try? NSKeyedUnarchiver.unarchivedObject(ofClass: HKQueryAnchor.self, from: data)
-        }
-        set {
-            guard let newValue,
-                  let data = try? NSKeyedArchiver.archivedData(
-                    withRootObject: newValue, requiringSecureCoding: true
-                  ) else {
-                defaults.removeObject(forKey: weightAnchorKey)
-                return
-            }
-            defaults.set(data, forKey: weightAnchorKey)
-        }
     }
 
     /// `HKMetadataKeySyncVersion` for the next write: wall-clock milliseconds,

@@ -26,7 +26,9 @@ struct GoalsCalculatorSheet: View {
         self.settings = settings
         self.unitSystem = unitSystem
         self.onApply = onApply
-        _inputs = State(initialValue: CalculatorInputs(settings: settings, unitSystem: unitSystem))
+        let currentKg = settings.flatMap { WeightStore.currentKg(settings: $0) }
+        _inputs = State(initialValue: CalculatorInputs(settings: settings, currentWeightKg: currentKg,
+                                                       unitSystem: unitSystem))
     }
 
     private var isImperial: Bool { inputs.isImperial }

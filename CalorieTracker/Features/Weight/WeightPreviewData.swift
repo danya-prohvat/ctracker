@@ -3,8 +3,9 @@ import Foundation
 import SwiftData
 
 /// In-memory store for the weight previews: a body profile with a "lose"
-/// goal and two months of weigh-ins. (`PreviewData.container` has no
-/// `WeightEntry` in its schema.)
+/// goal and two months of weigh-ins — typed ones, and an Apple Health
+/// reading on every fifth day (kept in memory: Xcode previews never write
+/// the `HealthDeviceData` file).
 enum WeightPreviewData {
     @MainActor
     static func container(unitSystem: UnitSystem = .metric, premium: Bool = false,
@@ -26,12 +27,17 @@ enum WeightPreviewData {
 
         let calendar = Calendar.current
         let today = calendar.startOfDay(for: Date())
-        for offset in 0..<weighIns where offset % 5 != 3 {
+        for offset in 0..<weighIns {
             guard let day = calendar.date(byAdding: .day, value: -offset, to: today) else { continue }
+            let dayKey = DayKey.string(from: day)
             let wobble = Double((offset * 37) % 9 - 4) / 10
-            let kg = 82.4 + Double(offset) * 0.05 + (offset == 0 ? 0 : wobble)
-            context.insert(WeightEntry(dayKey: DayKey.string(from: day), loggedAt: day,
-                                       weightKg: Format.round1(kg)))
+            let kg = Format.round1(82.4 + Double(offset) * 0.05 + (offset == 0 ? 0 : wobble))
+            if offset % 5 == 3 {
+                WeightStore.logImported(kg: kg, dayKey: dayKey, date: day,
+                                        sampleID: "preview-\(dayKey)")
+            } else {
+                context.insert(WeightEntry(dayKey: dayKey, loggedAt: day, weightKg: kg))
+            }
         }
         return container
     }

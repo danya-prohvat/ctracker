@@ -1,57 +1,33 @@
 import Foundation
-import SwiftData
 
-/// Stored active calories per day (written by the Apple Health sync) and the
-/// day's calorie budget built from them (release 1.1).
+/// Active calories per day, as read from Apple Health, and the day's calorie
+/// budget built from them (release 1.1). The single writer of the activity
+/// and the API everything else reads it through.
+///
+/// The values are kept on this device only (`HealthDeviceData`), not in the
+/// SwiftData store: what is read from Health never reaches iCloud (user
+/// decision 2026-12-24). They are stored so past days keep the budget they
+/// had — history is never recomputed. A view that reads here inside `body`
+/// is re-rendered when the value changes.
 @MainActor
 enum ActivityStore {
-    /// Upserts the day's active energy; one record per day.
-    static func set(activeKcal: Double, dayKey: String, in context: ModelContext) {
-        let value = max(0, activeKcal.rounded())
-        if let existing = record(on: dayKey, in: context) {
-            guard existing.activeKcal != value else { return }
-            existing.activeKcal = value
-            existing.updatedAt = Date()
-        } else {
-            guard value > 0 else { return }
-            context.insert(DayActivity(dayKey: dayKey, activeKcal: value))
-        }
-        try? context.save()
+    /// The day's active energy, in whole calories; zero removes it.
+    static func set(activeKcal: Double, dayKey: String) {
+        HealthDeviceData.shared.setActiveKcal(max(0, activeKcal.rounded()), on: dayKey)
     }
 
-    static func activeKcal(on dayKey: String, in context: ModelContext) -> Double {
-        record(on: dayKey, in: context)?.activeKcal ?? 0
+    static func activeKcal(on dayKey: String) -> Double {
+        HealthDeviceData.shared.activeKcal(on: dayKey)
     }
 
     /// Active calories keyed by day for an inclusive day-key range.
-    static func activeKcalByDay(from startKey: String, to endKey: String,
-                                in context: ModelContext) -> [String: Double] {
-        let descriptor = FetchDescriptor<DayActivity>(
-            predicate: #Predicate { $0.dayKey >= startKey && $0.dayKey <= endKey }
-        )
-        // Twin records of one day (two devices syncing): the newest wins,
-        // the same rule as `record(on:in:)`.
-        var newest: [String: DayActivity] = [:]
-        for record in (try? context.fetch(descriptor)) ?? [] {
-            if let kept = newest[record.dayKey], kept.updatedAt >= record.updatedAt { continue }
-            newest[record.dayKey] = record
-        }
-        return newest.mapValues(\.activeKcal)
+    static func activeKcalByDay(from startKey: String, to endKey: String) -> [String: Double] {
+        HealthDeviceData.shared.activeKcalByDay(from: startKey, to: endKey)
     }
 
-    static func deleteAll(in context: ModelContext) {
-        for record in (try? context.fetch(FetchDescriptor<DayActivity>())) ?? [] {
-            context.delete(record)
-        }
-    }
-
-    private static func record(on dayKey: String, in context: ModelContext) -> DayActivity? {
-        var descriptor = FetchDescriptor<DayActivity>(
-            predicate: #Predicate { $0.dayKey == dayKey },
-            sortBy: [SortDescriptor(\.updatedAt, order: .reverse)]
-        )
-        descriptor.fetchLimit = 1
-        return try? context.fetch(descriptor).first
+    /// "Delete all data".
+    static func deleteAll() {
+        HealthDeviceData.shared.removeAllActivity()
     }
 }
 

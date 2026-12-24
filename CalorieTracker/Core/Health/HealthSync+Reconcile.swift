@@ -59,8 +59,9 @@ extension HealthSync {
 
     // MARK: - Weight
 
-    /// The same for weigh-ins made in the app. Imported ones are never sent
-    /// back (`healthSampleID`), which is what keeps a reading from looping.
+    /// The same for weigh-ins typed in the app (`WeightEntry`). Readings
+    /// that came from Health are a different type (`ImportedWeighIn`) and
+    /// are never looked at here, which is what keeps a reading from looping.
     static func reconcileWeights(days: Int) async {
         guard isOn, let context, HealthClient.canWrite(HealthClient.bodyMassType),
               let window = MirrorWindow(days: days),
@@ -70,9 +71,8 @@ extension HealthSync {
 
         var held: Set<UUID> = []
         var pending: [HealthWeightSnapshot] = []
-        for entry in WeightStore.entries(since: window.firstKey, in: context) {
+        for entry in WeightStore.typedEntries(since: window.firstKey, in: context) {
             held.insert(entry.id)
-            guard entry.healthSampleID == nil else { continue }
             let plan = HealthMirror.plan(
                 wanted: [.bodyMass: entry.weightKg], written: written[entry.id] ?? [:],
                 tolerance: [.bodyMass: 0.005]

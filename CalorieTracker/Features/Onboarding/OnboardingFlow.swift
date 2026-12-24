@@ -28,6 +28,9 @@ struct OnboardingFlow: View {
     var onStarted: () -> Void = {}
     /// Finished or skipped; the context personalises the paywall (nil on skip).
     let onFinish: (PaywallContext?) -> Void
+    /// Set when the weight wheel opens on a weigh-in that is not the profile's
+    /// weight — an Apple Health reading (see `saveProfile`).
+    let unconfirmedWeightKg: Double?
 
     // Body answers — seeded from the remembered profile in init.
     @State var sex: CalcSex?
@@ -80,7 +83,10 @@ struct OnboardingFlow: View {
         _sex = State(initialValue: settings.profileSex)
         _age = State(initialValue: settings.profileAge ?? 25)
         _heightCm = State(initialValue: settings.profileHeightCm ?? 170)
-        let weight = settings.profileWeightKg ?? 70
+        // The weight this device knows: the profile, or a newer Health reading.
+        let known = WeightStore.currentKg(settings: settings)
+        unconfirmedWeightKg = known == settings.profileWeightKg ? nil : known
+        let weight = known ?? 70
         _weightKg = State(initialValue: weight)
         _activity = State(initialValue: settings.profileActivity)
         _targetWeightKg = State(initialValue: settings.profileTargetWeightKg ?? weight)

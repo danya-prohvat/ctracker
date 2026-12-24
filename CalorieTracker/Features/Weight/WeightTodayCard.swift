@@ -11,22 +11,10 @@ struct WeightTodayCard: View {
     let settings: UserSettings?
 
     /// The newest and the very first weigh-in — everything the card shows.
-    @Query private var newest: [WeightEntry]
-    @Query private var oldest: [WeightEntry]
+    @WeighInQuery(newestFirst: true, limit: 1) private var newest: [WeighIn]
+    @WeighInQuery(limit: 1) private var oldest: [WeighIn]
     @State private var todayKey = DayKey.today
     @State private var logRequest: WeightLogRequest?
-
-    init(settings: UserSettings?) {
-        self.settings = settings
-        var newest = FetchDescriptor<WeightEntry>(sortBy: [
-            SortDescriptor(\.dayKey, order: .reverse), SortDescriptor(\.loggedAt, order: .reverse),
-        ])
-        newest.fetchLimit = 1
-        _newest = Query(newest)
-        var oldest = FetchDescriptor<WeightEntry>(sortBy: [SortDescriptor(\.dayKey, order: .forward)])
-        oldest.fetchLimit = 1
-        _oldest = Query(oldest)
-    }
 
     private var unitSystem: UnitSystem { settings?.unitSystem ?? .metric }
     private var progress: WeightProgress? {

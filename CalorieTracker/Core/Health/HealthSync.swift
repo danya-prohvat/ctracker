@@ -8,6 +8,10 @@ import SwiftData
 /// energy Health holds for recent days is stored through `ActivityStore`,
 /// where `CalorieBudget` adds it to the day's budget.
 ///
+/// What is read from Health — active energy and other sources' weigh-ins —
+/// is kept on this device only, outside SwiftData (`HealthDeviceData`), and
+/// never reaches iCloud (user decision 2026-12-24).
+///
 /// The app's writers know nothing about Health — they post `DataEvents`, and
 /// this type listens. Everything here is a silent no-op while the switch is
 /// off or Health does not exist on the device. The SwiftData side runs on the
@@ -24,7 +28,7 @@ enum HealthSync {
 
     static let queue = HealthQueue()
     /// The main context, handed over on every activation; the jobs that
-    /// write SwiftData (imports, activity) use it.
+    /// read or write SwiftData use it.
     static var context: ModelContext?
     private static var started = false
 
@@ -101,8 +105,9 @@ enum HealthSync {
         case .entryDeleted(let id, _):
             queue.run { await HealthClient.deleteFood(entryID: id) }
         case .weightLogged(let entry):
-            // An entry that came from Health is never sent back.
-            guard entry.healthSampleID == nil else { return }
+            // Always a weigh-in typed in the app: a reading that came from
+            // Health is another type (`ImportedWeighIn`), posts no event
+            // and so is never sent back.
             let snapshot = HealthWeightSnapshot(entry: entry)
             queue.run { await HealthClient.saveWeight([snapshot]) }
         case .weightDeleted(let id):

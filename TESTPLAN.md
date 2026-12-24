@@ -88,6 +88,8 @@
 - [ ] Пройти онбординг з відповідями → Goals → «Calculate for me» відкрився з цими відповідями
 - [ ] У калькуляторі змінити вагу → Apply → `-resetOnboarding 1` → онбординг стартує з Welcome, далі кроки йдуть із профілю: картки цілі, статі й активності підсвічені (тап по підсвіченій веде далі), колеса на збережених значеннях, вага — та, що застосував калькулятор; цільова вага — збережена, якщо вона досі підходить до цілі (інакше — нова пропозиція)
 - [ ] Delete all data → калькулятор порожній, фокусів і блоку «Key nutrients» немає, онбординг не повертається
+- [ ] Без Health: зважування 80 → у калькуляторі вага 85 → Apply → відкрити калькулятор знову → 85 (вага профілю, а не останнє зважування); нове зважування 81 → калькулятор відкривається з 81
+- [ ] Найновіше зважування — показ із Health (емулятор: `-weightSeedImported 1` і видалити введені зважування новіші за нього; iPhone — §17.4) → «Calculate for me» і `-resetOnboarding 1` відкриваються з цією вагою; закрити калькулятор свайпом / вийти з онбордингу до кроку ваги → вага профілю не змінилась (`ZPROFILEWEIGHTKG` у `ZUSERSETTINGS`, `default.store`); Apply або Continue на кроці ваги → змінилась на підтверджене число
 
 ### 1.7 Холодний старт
 
@@ -548,7 +550,8 @@
 - [ ] Premium override лишився ON (видалення даних не скасовує підписку)
 - [ ] Units лишились US (вибір юзера, не дефолт пристрою)
 - [ ] Apple Health ON → в алерті додаткове речення, дані застосунку зникають і з Health (§17.6)
-- [ ] Повторити з iCloud ON → текст алерта інший; на другому пристрої дані теж зникли і не повернулись
+- [ ] Повторити з iCloud ON → текст алерта інший; на другому пристрої введені дані (продукти, щоденник, зважування, страви, цілі) теж зникли і не повернулись; прочитане з Health на другому пристрої (рядок «Activity», покази ваг у History) лишається у його файлі, доки Delete all data не зробити й там
+- [ ] Емулятор: Тестові дані + `-weightSeedImported 1` → Delete all data → `sqlite3` по `default.store`: 0 рядків у `ZWEIGHTENTRY`, `ZSAVEDMEAL`, `ZPRODUCT`, `ZDIARYENTRY`; у файлі пристрою `DeviceOnly/HealthDeviceData.json` (§17.8) `activeKcalByDay` і `weighIns` порожні, а `weightAnchor`, якщо був, лишився
 
 ---
 
@@ -857,6 +860,9 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Кілька зважувань одного дня в Health, у застосунку за цей день нічого не вводили → у застосунку одне, найпізніше
 - [ ] Перше ввімкнення з історією розумних ваг → у «Weight» зважування за останній рік, по одному на день
 - [ ] Застосунок відкритий на Today → стати на розумні ваги (вага прийшла в Health) → за кілька секунд картка оновилась без перезапуску
+- [ ] День із показом із Health → History → тап по ньому → змінити число → Save → рядок один, нове число; у Health від Calorie Tracker з'явився запис цього дня з полуднем (не з часом показу ваг), сам показ ваг у Health на місці
+- [ ] День із показом із Health → свайп → Delete → рядок зник із застосунку; у Health показ ваг лишився (застосунок чужих даних не видаляє); згорнути й розгорнути застосунок → рядок не повернувся
+- [ ] Останнє зважування — показ із Health, новіший за всі введені → картка ваги, екран ваги й «Calculate for me» показують його; після синку на другому пристрої (§17.7) вага профілю там — остання ВВЕДЕНА
 
 ### 17.5 Активність (реальний пристрій)
 
@@ -878,6 +884,25 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Синк ON на обох → залогати на A → дочекатись появи на B → розгорнути B → у Health сума за день рахує запис один раз
 - [ ] Синк ON на обох → на A змінити кількість запису → на B (після приходу зміни з iCloud) розгорнути застосунок → у Health запис один, із новою кількістю; B не перезаписує й не видаляє записи, зроблені A
 - [ ] На A ввести вагу вручну, на B того ж дня приходить вага з розумних ваг → після синку iCloud на обох лишається введена вручну
+- [ ] Синк Health ON лише на A, ваги й годинник пишуть у Health на A → на B (Health OFF) показів із Health у History немає, рядка «Activity» на Today немає, бюджети минулих днів = ціль; введені на A зважування і їжа на B є
+- [ ] Те саме, але на A найновіше зважування — показ із Health → на B поточна вага = остання введена (вага профілю з iCloud), а не показ із Health
+- [ ] icloud.developer.apple.com → Development/Production → Records приватної бази: записів типу `CD_DayActivity` і `CD_ImportedWeighIn` немає, у `CD_WeightEntry` немає поля `CD_healthSampleID` (акаунт, на який ставились збірки 1.1 до 2026-12-24, перевіряти після Reset Development Environment — старі записи самі не зникають)
+
+### 17.8 Прочитане з Health лишається на пристрої (емулятор)
+
+Файли: `xcrun simctl get_app_container <id> com.prxfitness.calorietracker data` → `Library/Application Support/default.store` (єдина база, синкається) і `Library/Application Support/DeviceOnly/HealthDeviceData.json` (лише на пристрої: активність по днях, покази ваги з Health, якір імпорту ваги). Робити на «CT Agent» і на «CT Upgrade Test 17» (iOS 17.5).
+
+- [ ] Чиста інсталяція з `-seedSample 1 -skipOnboarding 1 -skipNotificationPrompt 1`, п'ять разів поспіль → застосунок щоразу живий через 15 с (на iOS 17.5 теж), нових звітів про падіння немає; `default.store`: `ZPRODUCT` 14, `ZDIARYENTRY` 501, `ZUSERSETTINGS` 1 (вага профілю 82,4, онбординг пройдено), `ZWEIGHTENTRY` 72, `ZSAVEDMEAL` 2
+- [ ] У `Library/Application Support` один файл `.store`; `.tables` у ньому → таблиць `ZDAYACTIVITY` і `ZIMPORTEDWEIGHIN` немає; `pragma table_info(ZWEIGHTENTRY)` → колонки про семпл Health немає (`ZID`, `ZDAYKEY`, `ZLOGGEDAT`, `ZWEIGHTKG`)
+- [ ] `HealthDeviceData.json` після сіду: ключ `activeKcalByDay` — 90 днів (`"yyyy-MM-dd": ккал`), `weighIns` порожній або відсутній; `weightAnchor` з'являється лише після справжнього імпорту ваги з Health (реальний пристрій, §17.4)
+- [ ] `xattr -l` на файлі й на папці `DeviceOnly` → `com.apple.metadata:com_apple_backup_excludeItem: com.apple.MobileBackup`; повторити після будь-якої зміни (наступний пункт) — позначка на файлі лишилась
+- [ ] Перезапуск із `-weightSeedImported 1` → у файлі `weighIns` 6 записів (`dayKey`, `id`, `loggedAt`, `sampleID` = `debug-<день>`, `weightKg`), по одному на день без введеного зважування; `default.store`: `ZWEIGHTENTRY` 72, `ZPROFILEWEIGHTKG` 82,4
+- [ ] Завершити застосунок і запустити без `-weightSeedImported` → рядок «Goal + Activity = Budget» на Today і покази «з Health» в History на місці (дані читаються з файлу)
+- [ ] `-weightScreen 1 -weightScroll 1` → History: покази «з Health» стоять між введеними по одному на день (21, 16, 11 грудня від сьогодні 24-го), без повторів; екран не білий і не гріє процесор
+- [ ] Today: рядок «Goal + Activity = Budget» і картка ваги на місці; Trends → графік калорій із треками бюджету й підписом про активність; Calendar → кільця днів і примітка «+N» у «Avg calories»; `-weeklyReportForce 1` → у картці тижня ціль із активністю
+- [ ] Ввести вагу на день із показом із Health (History → тап → інше число → Save) → у файлі `weighIns` на 1 менше, `ZWEIGHTENTRY` на 1 більше; вага профілю не змінилась, якщо це не найновіше введене
+- [ ] Видалити файл `HealthDeviceData.json` (або записати в нього сміття) при закритому застосунку → запуск без падіння, рядка «Activity» й показів «з Health» немає, введені зважування, щоденник і вага профілю на місці
+- [ ] У `default.store` є таблиці `ANSCK…` (стор відкрито з CloudKit)
 
 ---
 
@@ -923,6 +948,7 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Графік: «30 days» / «90 days» / «All»; Преміум ON відкривається на 90, Преміум OFF — на 30; тап по точці → підпис показує вагу й дату цього дня; легенда Weight / Forecast / Goal
 - [ ] «Log» на цьому екрані → у шиті рядок «Date»: майбутнє вибрати не можна; Преміум OFF — лише останні 30 днів; Преміум ON — до 5 років назад
 - [ ] History: нові зверху; тап → редагування; свайп вліво → Delete → алерт → рядок зник, графік і картки перерахувались
+- [ ] `-weightSeedImported 1` → покази «з Health» у History, на графіку й спарклайні картки стоять поруч із введеними, по одному на день; тап і свайп на такому рядку працюють так само (§17.4, §17.8)
 - [ ] Преміум ON, понад 30 зважувань → внизу «Show earlier» додає ще 30; коли більше нема — кнопка зникає
 - [ ] Зважувань і ваги в профілі немає (`-weightState none`) → «Track your weight» і кнопка «Log weight»
 
@@ -1042,6 +1068,7 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 ### 21.1 Скрипт (емулятор)
 
 - [ ] `Tools/upgrade-test.sh` після Debug-збірки → `PASS` для «CT Upgrade Test» і «CT Upgrade Test 17», код виходу 0: продукти, записи й налаштування бази 1.0.2 порахувались однаково до й після (потрібен `build/upgrade-baseline/CalorieTracker-1.0.2.app`)
+- [ ] Після скрипта в `Library/Application Support` обох симуляторів файл бази один — `default.store` (другого `.store` немає); у ньому 14 / 501 / 1, `ZWEIGHTENTRY` і `ZSAVEDMEAL` порожні, таблиць `ZDAYACTIVITY` і `ZIMPORTEDWEIGHIN` немає
 
 ### 21.2 Реальний пристрій: App Store → TestFlight
 
@@ -1124,8 +1151,8 @@ Google Mobile Ads, ATT і всі рекламні конфіги видален�
 - [ ] Entitlement `Calorie Tracker Pro` збігається з `PurchasesConfig.premiumEntitlementID`
 - [ ] Product ID в ASC: `com.calorietracker.pro.weekly` / `.monthly` / `.yearly` / `.lifetime`; продукти прив'язані до entitlement і пакетів `$rc_*` в Offering
 - [ ] Restore працює на реальному sandbox-акаунті; пейвол закривається після покупки
-- [ ] CloudKit-схема в Production збігається з `AppSchemaV1`: Debug-запуск із `-initializeCloudKitSchema 1` → у консолі з'явились типи `CD_WeightEntry`, `CD_DayActivity`, `CD_SavedMeal` і нові поля `CD_Product` / `CD_UserSettings` → Deploy Schema Changes. Без цього синк нових даних 1.1 у релізній збірці не працює
-- [ ] App Privacy в ASC: декларацію AdMob прибрано (tracking = no, Device ID не збирається). Дані Apple Health (їжа, вага, активна енергія) на сервери розробника не потрапляють — лишаються на пристрої, в Apple Health і в приватному iCloud користувача, — тож окремий тип «Health & Fitness» для них не декларується; для реклами й трекінгу не використовуються
+- [ ] CloudKit-схема в Production збігається з `AppSchemaV1`: Debug-запуск із `-initializeCloudKitSchema 1` → у консолі з'явились типи `CD_WeightEntry`, `CD_SavedMeal` і нові поля `CD_Product` / `CD_UserSettings`; типів `CD_DayActivity` і `CD_ImportedWeighIn` та поля `CD_WeightEntry.CD_healthSampleID` там НЕМАЄ (якщо лишились у Development від ранніх збірок 1.1 — прибрати або скинути Development до деплою, інакше вони поїдуть у Production) → Deploy Schema Changes. Без цього синк нових даних 1.1 у релізній збірці не працює
+- [ ] App Privacy в ASC: декларацію AdMob прибрано (tracking = no, Device ID не збирається). Дані Apple Health на сервери розробника не потрапляють: прочитане з Health (активна енергія, покази ваг) лишається лише на пристрої (файл `DeviceOnly/HealthDeviceData.json` поза базою, без iCloud і без бекапу, §17.8), а введене в застосунку (їжа, зважування) — на пристрої, в Apple Health і в приватному iCloud користувача, — тож окремий тип «Health & Fitness» для них не декларується; для реклами й трекінгу не використовуються
 - [ ] HealthKit: capability ввімкнена для App ID `com.prxfitness.calorietracker` на developer.apple.com і в Xcode → Signing & Capabilities; provisioning profile оновлено; на реальному iPhone тумблер Apple Health показує системний аркуш дозволів (§17)
 - [ ] Опис в App Store: сканер безкоштовний для всіх, реклами немає; згадано Apple Health, базу продуктів, вагу, тренди; у «App Review notes» — навіщо застосунку HealthKit
 - [ ] Проєкт збирається без RevenueCat SDK (умовна компіляція не зламана)

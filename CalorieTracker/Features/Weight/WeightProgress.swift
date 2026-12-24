@@ -20,8 +20,9 @@ struct WeightGoalProgress {
 }
 
 /// The numbers behind the Today card and the progress screen, derived from
-/// the first and the newest weigh-in plus the body profile. Nil = no weight
-/// is known at all (no weigh-ins, no profile).
+/// the first and the newest weigh-in (typed or read from Apple Health —
+/// `WeighIn`) plus the body profile. Nil = no weight is known at all (no
+/// weigh-ins, no profile).
 struct WeightProgress {
     /// Newest weigh-in, or the profile weight while nothing was logged yet.
     let currentKg: Double
@@ -41,7 +42,7 @@ struct WeightProgress {
         return goal.direction == .lose ? changeKg < 0 : changeKg > 0
     }
 
-    static func make(first: WeightEntry?, latest: WeightEntry?, settings: UserSettings?,
+    static func make(first: WeighIn?, latest: WeighIn?, settings: UserSettings?,
                      today: Date = Date(), calendar: Calendar = .current) -> WeightProgress? {
         guard let currentKg = latest?.weightKg ?? settings?.profileWeightKg, currentKg > 0
         else { return nil }
@@ -75,7 +76,7 @@ struct WeightProgress {
                              today: Date, calendar: Calendar) -> WeightGoalProgress? {
         guard let targetKg = settings.profileTargetWeightKg, targetKg > 0 else { return nil }
         // The explicit answer wins; older profiles carry only the target. The
-        // weight/target pair cannot replace it: the profile weight follows the
+        // weight/target pair cannot replace it: the current weight follows the
         // newest weigh-in (`WeightStore`), so the pair flips once the goal is passed.
         var direction = settings.profileGoal
             ?? GoalCalculator.direction(currentKg: startKg, targetKg: targetKg)

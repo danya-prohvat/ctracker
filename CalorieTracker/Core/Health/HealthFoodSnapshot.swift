@@ -94,7 +94,7 @@ struct HealthFoodRepair: Sendable {
     let types: Set<HKQuantityTypeIdentifier>
 }
 
-/// A manual weigh-in headed for Apple Health.
+/// A weigh-in typed in the app, headed for Apple Health.
 struct HealthWeightSnapshot: Sendable {
     let entryID: UUID
     let kg: Double

@@ -7,19 +7,10 @@ import SwiftData
 /// whether read access was granted.
 struct HealthActivityCard: View {
     @Environment(\.modelContext) private var context
-    @Query private var records: [DayActivity]
 
     let settings: UserSettings
     let syncOn: Bool
-
-    init(settings: UserSettings, syncOn: Bool, dayKey: String) {
-        self.settings = settings
-        self.syncOn = syncOn
-        // Newest first: among twins of one day (two devices) the newest wins,
-        // the same record `ActivityStore` hands to the budget.
-        _records = Query(filter: #Predicate<DayActivity> { $0.dayKey == dayKey },
-                         sort: \.updatedAt, order: .reverse)
-    }
+    let dayKey: String
 
     var body: some View {
         VStack(spacing: 0) {
@@ -48,12 +39,13 @@ struct HealthActivityCard: View {
         .glassCard(cornerRadius: Theme.cornerRadius)
     }
 
-    private var activeKcal: Double { records.first?.activeKcal ?? 0 }
+    /// The value the budget gets, live.
+    private var activeKcal: Double { ActivityStore.activeKcal(on: dayKey) }
 
     /// The budget counts whatever activity is stored for the day — also
-    /// activity another device read and iCloud brought here. So the switch
-    /// is live while this device syncs or today already has activity, and
-    /// only dims when there is nothing it could add.
+    /// what was read before Apple Health sync was switched off. So the
+    /// switch is live while this device syncs or today already has activity,
+    /// and only dims when there is nothing it could add.
     private var hasEffect: Bool { syncOn || activeKcal > 0 }
 
     /// Always the stored preference: the budget reads the same field
@@ -69,10 +61,9 @@ struct HealthActivityCard: View {
     }
 }
 
-/// "Active today · 324 kcal" — the day's `DayActivity`, live.
+/// "Active today · 324 kcal" — the day's stored activity.
 private struct HealthActiveTodayRow: View {
     let activeKcal: Double
-
 
     var body: some View {
         HStack(alignment: .firstTextBaseline, spacing: 4) {

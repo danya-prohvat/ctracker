@@ -1,5 +1,4 @@
 import SwiftUI
-import SwiftData
 
 /// The last 30 days of weigh-ins as a tiny trend line on the Today card —
 /// a hint of the chart behind it. Lightly smoothed (daily weight is noisy and
@@ -7,17 +6,15 @@ import SwiftData
 /// days. Time runs with the reading direction, like the weight chart and
 /// the onboarding forecast: mirrored in right-to-left layouts.
 struct WeightSparkline: View {
-    @Query private var entries: [WeightEntry]
+    /// One per day, oldest first.
+    @WeighInQuery private var entries: [WeighIn]
 
     init(sinceKey: String) {
-        _entries = Query(
-            filter: #Predicate<WeightEntry> { $0.dayKey >= sinceKey },
-            sort: \.dayKey, order: .forward
-        )
+        _entries = WeighInQuery(since: sinceKey)
     }
 
     var body: some View {
-        let points = Self.unitPoints(entries.onePerDay)
+        let points = Self.unitPoints(entries)
         if points.count > 1 {
             ZStack {
                 SparklineShape(points: points, closed: true)
@@ -36,7 +33,7 @@ struct WeightSparkline: View {
 
     /// Days along x and weight along y, both scaled to 0…1 (heavier = higher,
     /// so y is already flipped for drawing). A flat series sits mid-height.
-    static func unitPoints(_ entries: [WeightEntry]) -> [CGPoint] {
+    static func unitPoints(_ entries: [WeighIn]) -> [CGPoint] {
         let days = entries.compactMap { entry -> (time: Double, kg: Double)? in
             guard let date = DayKey.date(from: entry.dayKey) else { return nil }
             return (date.timeIntervalSinceReferenceDate, entry.weightKg)
