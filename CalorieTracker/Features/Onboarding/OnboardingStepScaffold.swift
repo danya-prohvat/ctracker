@@ -52,47 +52,53 @@ extension OnboardingFlow {
 
     var heightCmSelection: Binding<Int> {
         Binding(
-            get: { onboardingClamp(Int(heightCm.rounded()), 120, 220) },
+            get: { onboardingClamp(Int(heightCm.rounded()), 120...220) },
             set: { heightCm = Double($0) }
         )
     }
 
     var heightInchesSelection: Binding<Int> {
         Binding(
-            get: { onboardingClamp(Int(BodyUnits.inches(fromCm: heightCm).rounded()), 48, 84) },
+            get: { onboardingClamp(Int(BodyUnits.inches(fromCm: heightCm).rounded()), 48...84) },
             set: { heightCm = BodyUnits.cm(fromInches: Double($0)) }
         )
     }
 
     var weightKgSelection: Binding<Int> {
         Binding(
-            get: { onboardingClamp(Int(weightKg.rounded()), 35, 200) },
+            get: { onboardingClamp(Int(weightKg.rounded()), GoalRules.wheelRangeKg) },
             set: { weightKg = Double($0) }
         )
     }
 
     var weightLbsSelection: Binding<Int> {
         Binding(
-            get: { onboardingClamp(Int(BodyUnits.lbs(fromKg: weightKg).rounded()), 77, 440) },
+            get: { onboardingClamp(Int(BodyUnits.lbs(fromKg: weightKg).rounded()), GoalRules.wheelRangeLbs) },
             set: { weightKg = BodyUnits.kg(fromLbs: Double($0)) }
         )
     }
 
     var targetKgSelection: Binding<Int> {
         Binding(
-            get: { onboardingClamp(Int(targetWeightKg.rounded()), 35, 200) },
-            set: { targetWeightKg = Double($0) }
+            get: { onboardingClamp(Int(targetWeightKg.rounded()), GoalRules.wheelRangeKg) },
+            set: {
+                targetWeightKg = Double($0)
+                targetInitialized = true
+            }
         )
     }
 
     var targetLbsSelection: Binding<Int> {
         Binding(
-            get: { onboardingClamp(Int(BodyUnits.lbs(fromKg: targetWeightKg).rounded()), 77, 440) },
-            set: { targetWeightKg = BodyUnits.kg(fromLbs: Double($0)) }
+            get: { onboardingClamp(Int(BodyUnits.lbs(fromKg: targetWeightKg).rounded()), GoalRules.wheelRangeLbs) },
+            set: {
+                targetWeightKg = BodyUnits.kg(fromLbs: Double($0))
+                targetInitialized = true
+            }
         )
     }
 }
 
-fileprivate func onboardingClamp(_ value: Int, _ lo: Int, _ hi: Int) -> Int {
-    min(max(value, lo), hi)
+fileprivate func onboardingClamp(_ value: Int, _ range: ClosedRange<Int>) -> Int {
+    min(max(value, range.lowerBound), range.upperBound)
 }
