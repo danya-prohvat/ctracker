@@ -62,7 +62,7 @@ private struct SwitchTrack: View {
             VStack(spacing: 20) {
                 Toggle("On", isOn: $on).labelsHidden()
                 Toggle("Off", isOn: $off).labelsHidden()
-                Toggle("Disabled", isOn: $on).labelsHidden().disabled(true)
+                Toggle(String("Disabled"), isOn: $on).labelsHidden().disabled(true)
             }
             .toggleStyle(.appSwitch)
             .tint(Theme.accent)
