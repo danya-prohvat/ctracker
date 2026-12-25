@@ -22,6 +22,9 @@ enum MealReminderScheduler {
     private static let idPrefix = "smartReminder."
     /// Pre-2026-07-19 user-configured meal reminders — cleaned up on every pass.
     private static let legacyIDPrefix = "settings.mealReminder."
+    /// The "trial ends tomorrow" reminder was removed (owner, 2026-12-25);
+    /// a 1.1 test build may still have one pending.
+    private static let retiredID = "trial.reminder"
 
     /// Default fire times, minutes from midnight — used when the user never
     /// picked their own in onboarding.
@@ -71,7 +74,7 @@ enum MealReminderScheduler {
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { pending in
             let stale = pending.map(\.identifier)
-                .filter { $0.hasPrefix(idPrefix) || $0.hasPrefix(legacyIDPrefix) }
+                .filter { $0.hasPrefix(idPrefix) || $0.hasPrefix(legacyIDPrefix) || $0 == retiredID }
             center.removePendingNotificationRequests(withIdentifiers: stale)
             requests.forEach { center.add($0) }
         }
@@ -82,7 +85,7 @@ enum MealReminderScheduler {
         let center = UNUserNotificationCenter.current()
         center.getPendingNotificationRequests { pending in
             let ids = pending.map(\.identifier)
-                .filter { $0.hasPrefix(idPrefix) || $0.hasPrefix(legacyIDPrefix) }
+                .filter { $0.hasPrefix(idPrefix) || $0.hasPrefix(legacyIDPrefix) || $0 == retiredID }
             center.removePendingNotificationRequests(withIdentifiers: ids)
         }
     }

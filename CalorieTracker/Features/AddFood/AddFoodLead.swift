@@ -37,7 +37,9 @@ extension AddFoodSheet {
     /// New-product form as the lead step (a lead scan found a product that
     /// is not saved yet). Save lands on the list, where the product is logged
     /// by tapping it (user decision 2026-07-14 stays); log-once closes the
-    /// whole flow; Back dismisses to the day screen.
+    /// whole flow; Back dismisses to the day screen. A scan past the free
+    /// daily one opens the paywall from both buttons; the form stays as it
+    /// is under it, whatever the paywall ends with.
     func leadForm(_ route: NewProductRoute) -> some View {
         NewProductForm(mode: .logging,
                        prefill: route.prefill,
@@ -47,7 +49,10 @@ extension AddFoodSheet {
                            NewProductLogSheet.logOnce(food, dayKey: dayKey, in: context)
                            logFinished()
                        },
-                       onSaved: showList)
+                       onSaved: showList,
+                       scanLocked: ScanAllowance.isLocked(barcode: route.barcode,
+                                                          settings: settingsList.first),
+                       onScanLocked: { showingScanPaywall = true })
     }
 
     /// Scanner outcome while the scanner is the lead step: a new product

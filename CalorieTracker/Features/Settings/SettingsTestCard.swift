@@ -74,13 +74,18 @@ struct SettingsTestCard: View {
                 ReviewPromptService.debugResetAll()
                 reviewRefresh += 1
             }
+            SettingsRowDivider()
+            actionRow("Scans: reset today", note: "Found today: \(ScanAllowance.foundToday.count)") {
+                ScanAllowance.reset()
+                reviewRefresh += 1
+            }
         }
         .glassCard(cornerRadius: Theme.cornerRadius)
         .adaptiveSheet(isPresented: $showScheduled) {
             PendingNotificationsSheet()
         }
         .fullScreenCover(isPresented: $showSamplePaywall) {
-            PaywallView(showsCloseButton: true, context: .sample).presentationLanguage()
+            PaywallView(placement: nil, context: .sample).presentationLanguage()
         }
     }
 

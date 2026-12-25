@@ -52,7 +52,7 @@ struct PreviousDayCard: View {
             }
         }
         .adaptiveSheet(isPresented: $showingPaywall) {
-            PaywallView()
+            PaywallView(placement: .previousDay)
         }
         .preference(key: CardModalOpenKey.self, value: showingPaywall)
     }

@@ -26,6 +26,9 @@ struct AddSheet: Identifiable {
 /// user decision 2026-07-14); only the secondary log-once button continues here.
 struct NewProductLogSheet: View {
     @Environment(\.modelContext) private var context
+    @Query private var settingsList: [UserSettings]
+    /// A scan past the free daily one: the paywall over this form.
+    @State private var showingScanPaywall = false
 
     let route: NewProductRoute
     let dayKey: String
@@ -41,7 +44,13 @@ struct NewProductLogSheet: View {
                            onContinue: { food in
                                Self.logOnce(food, dayKey: dayKey, in: context)
                                onLogged()
-                           })
+                           },
+                           scanLocked: ScanAllowance.isLocked(barcode: route.barcode,
+                                                              settings: settingsList.first),
+                           onScanLocked: { showingScanPaywall = true })
+        }
+        .adaptiveSheet(isPresented: $showingScanPaywall) {
+            PaywallView(placement: .scanLimit, scannerFirst: true)
         }
     }
 

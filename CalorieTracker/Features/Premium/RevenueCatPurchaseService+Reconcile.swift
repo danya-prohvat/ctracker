@@ -42,7 +42,6 @@ extension RevenueCatPurchaseService {
                 settings: settings, backend: Self.proAnswer(from: info, now: Date())
             )
         }
-        reconcileTrialReminder(info)
         if isEntitled(info) {
             apply(true)
             Self.clearStrikes()
@@ -69,17 +68,6 @@ extension RevenueCatPurchaseService {
 
     func isEntitled(_ info: CustomerInfo) -> Bool {
         info.entitlements[PurchasesConfig.premiumEntitlementID]?.isActive == true
-    }
-
-    /// The "trial ends tomorrow" reminder (Stage 3) lives only while the
-    /// entitlement is an active, still-renewing trial; a paid period, a
-    /// cancelled trial or no entitlement cancels it (best-effort).
-    private func reconcileTrialReminder(_ info: CustomerInfo) {
-        let entitlement = info.entitlements[PurchasesConfig.premiumEntitlementID]
-        let renewingTrial = entitlement?.isActive == true
-            && entitlement?.periodType == .trial
-            && entitlement?.willRenew == true
-        if !renewingTrial { TrialReminderService.cancel() }
     }
 
     /// Records one strike per process; true when this is the second strike.

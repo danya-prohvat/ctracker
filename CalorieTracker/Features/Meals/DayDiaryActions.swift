@@ -56,7 +56,7 @@ struct DayDiaryActions: View {
             SaveMealSheet(draft: draft, onSaved: showSaved)
         }
         .adaptiveSheet(isPresented: $showingPaywall, onDismiss: presentDraftIfAllowed) {
-            PaywallView()
+            PaywallView(placement: .mealsDay)
         }
         .alert("Copy to today?", isPresented: $confirmingCopy) {
             Button("Copy", action: copyToToday)

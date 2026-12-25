@@ -30,7 +30,7 @@ extension OnboardingFlow {
         .dismissesKeyboardOnTap()
         .onboardingFloatingFooter { planFooter }
         .adaptiveSheet(isPresented: $showPlanPaywall) {
-            PaywallView(context: paywallContext)
+            PaywallView(placement: .onboardingPlan, context: paywallContext)
         }
     }
 

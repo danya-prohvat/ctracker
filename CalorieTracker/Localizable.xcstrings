@@ -98650,1504 +98650,6 @@
         }
       }
     },
-    "Tomorrow" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "غدًا"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আগামীকাল"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zítra"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I morgen"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Morgen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Αύριο"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mañana"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Huomenna"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Demain"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "מחר"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "कल"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sutra"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Holnap"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Besok"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Domani"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "明日"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "내일"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Esok"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "I morgen"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Morgen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jutro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amanhã"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Amanhã"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mâine"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завтра"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zajtra"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jutri"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Imorgon"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "พรุ่งนี้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Yarın"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Завтра"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "کل"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ngày mai"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "明天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "明天"
-          }
-        }
-      }
-    },
-    "Day %lld" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "اليوم %lld"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "দিন %lld"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Den %lld"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dag %lld"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tag %lld"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ημέρα %lld"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Día %lld"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Päivä %lld"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Jour %lld"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "יום %lld"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "दिन %lld"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dan %lld"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. nap"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hari ke-%lld"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giorno %lld"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld日目"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld일째"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Hari ke-%lld"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dag %lld"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dag %lld"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dzień %lld"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dia %lld"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dia %lld"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ziua %lld"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "День %lld"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deň %lld"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dan %lld"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dag %lld"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "วันที่ %lld"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "%lld. Gün"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "День %lld"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "دن %lld"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ngày %lld"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 天"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "第 %lld 天"
-          }
-        }
-      }
-    },
-    "Full access starts" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يبدأ الوصول الكامل"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "পূর্ণ অ্যাক্সেস শুরু হয়"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začíná plný přístup"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fuld adgang begynder"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voller Zugriff beginnt"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ξεκινά η πλήρης πρόσβαση"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empieza el acceso completo"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Täysi käyttöoikeus alkaa"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Début de l’accès complet"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "הגישה המלאה מתחילה"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "पूरा एक्सेस शुरू होता है"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Počinje puni pristup"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Teljes hozzáférés indul"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akses penuh dimulai"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia l’accesso completo"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "フルアクセス開始"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "전체 이용 시작"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Akses penuh bermula"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Full tilgang starter"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Volledige toegang begint"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Start pełnego dostępu"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Começa o acesso completo"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Começa o acesso completo"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Începe accesul complet"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начинается полный доступ"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začína sa plný prístup"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začetek polnega dostopa"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Full åtkomst börjar"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เริ่มเข้าถึงได้เต็มรูปแบบ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tam erişim başlar"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Починається повний доступ"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "مکمل رسائی شروع ہوتی ہے"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bắt đầu truy cập đầy đủ"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "开始享有完整权限"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "開始享有完整權限"
-          }
-        }
-      }
-    },
-    "We'll remind you before it ends" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سنذكّرك قبل انتهائها"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "শেষ হওয়ার আগে আমরা আপনাকে মনে করিয়ে দেব"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Připomeneme vám to před koncem"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vi minder dig om det, inden den slutter"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wir erinnern dich vor dem Ende"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Θα σας υπενθυμίσουμε πριν λήξει"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Te avisaremos antes de que termine"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Muistutamme sinua ennen sen päättymistä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Nous vous préviendrons avant la fin"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "נזכיר לך לפני שהניסיון מסתיים"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ख़त्म होने से पहले हम आपको याद दिलाएँगे"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Podsjetit ćemo vas prije kraja"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Emlékeztetünk, mielőtt lejár"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kami akan mengingatkan Anda sebelum berakhir"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ti avviseremo prima della scadenza"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "終了前にお知らせします"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "종료 전에 미리 알려드려요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kami akan mengingatkan anda sebelum tamat"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vi minner deg på det før den slutter"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "We herinneren je eraan voordat het afloopt"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Przypomnimy Ci przed końcem"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vamos lembrar você antes do fim"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Enviamos um lembrete antes do fim"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Îți reamintim înainte de final"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Напомним вам перед окончанием"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pripomenieme vám to pred koncom"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pred koncem vas bomo opomnili"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vi påminner dig innan den tar slut"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เราจะเตือนคุณก่อนหมดช่วงทดลอง"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bitmeden önce size hatırlatacağız"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Нагадаємо вам перед завершенням"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ختم ہونے سے پہلے ہم آپ کو یاد دلائیں گے"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Chúng tôi sẽ nhắc bạn trước khi kết thúc"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "结束前我们会提醒你"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "結束前我們會提醒你"
-          }
-        }
-      }
-    },
-    "Subscription starts, cancel anytime before" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "يبدأ الاشتراك، ويمكنك الإلغاء في أي وقت قبل ذلك"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "সাবস্ক্রিপশন শুরু হয়, এর আগে যেকোনো সময় বাতিল করতে পারেন"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začíná předplatné, do té doby můžete kdykoli zrušit"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abonnementet starter – opsig når som helst inden"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abo beginnt – vorher jederzeit kündbar"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ξεκινά η συνδρομή, ακυρώστε όποτε θέλετε πριν"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Empieza la suscripción, cancela antes cuando quieras"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tilaus alkaa – peru milloin tahansa ennen sitä"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Début de l’abonnement, annulez à tout moment avant"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "המנוי מתחיל, אפשר לבטל בכל עת לפני כן"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "सब्सक्रिप्शन शुरू होता है, इससे पहले कभी भी रद्द कर सकते हैं"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Počinje pretplata, do tada možete otkazati u bilo kojem trenutku"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az előfizetés indul – előtte bármikor lemondható"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Langganan dimulai, batalkan kapan saja sebelumnya"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Inizia l’abbonamento, annulla quando vuoi prima"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "サブスクリプション開始。それまではいつでも解約できます"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "구독 시작, 그전까지 언제든 해지 가능"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Langganan bermula, batalkan bila-bila masa sebelum itu"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abonnementet starter – si opp når som helst før"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abonnement start – tot dan altijd opzegbaar"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zaczyna się subskrypcja, do tego czasu możesz anulować w każdej chwili"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A assinatura começa, cancele antes quando quiser"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A subscrição começa, cancele antes quando quiser"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Începe abonamentul, poți anula oricând înainte"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Начинается подписка, отменить можно в любой момент до этого"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začína sa predplatné, dovtedy môžete kedykoľvek zrušiť"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Začne se naročnina, do takrat lahko kadar koli prekličete"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prenumerationen börjar – säg upp när som helst innan"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "เริ่มสมัครสมาชิก ยกเลิกได้ทุกเมื่อก่อนหน้านี้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abonelik başlar, öncesinde istediğiniz zaman iptal edebilirsiniz"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Починається підписка, скасувати можна будь-коли до цього"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "سبسکرپشن شروع ہوتی ہے، اس سے پہلے کسی بھی وقت منسوخ کر سکتے ہیں"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gói đăng ký bắt đầu, hủy bất cứ lúc nào trước đó"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "订阅开始，此前可随时取消"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "訂閱開始，在此之前可隨時取消"
-          }
-        }
-      }
-    },
-    "Your free trial ends tomorrow" : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "تنتهي تجربتك المجانية غدًا"
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "আপনার ফ্রি ট্রায়াল আগামীকাল শেষ হচ্ছে"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vaše bezplatné zkušební období končí zítra"
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din gratis prøveperiode slutter i morgen"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Deine Gratis-Testphase endet morgen"
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Η δωρεάν δοκιμή σας λήγει αύριο"
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu prueba gratis termina mañana"
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ilmainen kokeilusi päättyy huomenna"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre essai gratuit se termine demain"
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "תקופת הניסיון החינמית שלך מסתיימת מחר"
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "आपका मुफ़्त ट्रायल कल ख़त्म हो रहा है"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vaše besplatno probno razdoblje završava sutra"
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Az ingyenes próbaidőszakod holnap lejár"
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uji coba gratis Anda berakhir besok"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "La tua prova gratuita termina domani"
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "無料トライアルは明日で終了します"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "무료 체험이 내일 종료돼요"
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Percubaan percuma anda tamat esok"
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Den gratis prøveperioden din slutter i morgen"
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je gratis proefperiode eindigt morgen"
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Twój darmowy okres próbny kończy się jutro"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seu teste grátis termina amanhã"
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "O seu teste gratuito termina amanhã"
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Perioada de probă gratuită se încheie mâine"
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш бесплатный пробный период заканчивается завтра"
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vaše bezplatné skúšobné obdobie končí zajtra"
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Vaše brezplačno preizkusno obdobje se konča jutri"
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Din gratis provperiod tar slut imorgon"
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ช่วงทดลองใช้ฟรีของคุณจะสิ้นสุดพรุ่งนี้"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ücretsiz denemeniz yarın bitiyor"
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ваш безкоштовний пробний період завершується завтра"
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "آپ کی مفت آزمائش کل ختم ہو رہی ہے"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bản dùng thử miễn phí của bạn kết thúc vào ngày mai"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的免费试用明天结束"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "你的免費試用明天結束"
-          }
-        }
-      }
-    },
-    "Keep Premium, or cancel in your subscription settings before it renews." : {
-      "localizations" : {
-        "ar" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "احتفظ ببريميوم، أو ألغِ من إعدادات الاشتراك قبل التجديد."
-          }
-        },
-        "bn" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "প্রিমিয়াম রাখুন, অথবা রিনিউ হওয়ার আগে সাবস্ক্রিপশন সেটিংসে বাতিল করুন।"
-          }
-        },
-        "cs" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponechte si Premium, nebo ho před obnovením zrušte v nastavení předplatného."
-          }
-        },
-        "da" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behold Premium, eller opsig i dine abonnementsindstillinger, inden det fornyes."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behalte Premium oder kündige in deinen Abo-Einstellungen, bevor es sich verlängert."
-          }
-        },
-        "el" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Διατηρήστε το Premium ή ακυρώστε στις ρυθμίσεις της συνδρομής σας πριν ανανεωθεί."
-          }
-        },
-        "es-ES" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conserva Premium o cancela en los ajustes de tu suscripción antes de que se renueve."
-          }
-        },
-        "fi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pidä Premium tai peru tilaus tilausasetuksista ennen sen uusiutumista."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Gardez Premium, ou annulez dans les réglages de votre abonnement avant le renouvellement."
-          }
-        },
-        "he" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "אפשר להשאיר את פרימיום, או לבטל בהגדרות המנוי לפני החידוש."
-          }
-        },
-        "hi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "प्रीमियम रखें, या रिन्यू होने से पहले सब्सक्रिप्शन सेटिंग्स में रद्द करें।"
-          }
-        },
-        "hr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zadržite Premium ili ga otkažite u postavkama pretplate prije obnove."
-          }
-        },
-        "hu" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tartsd meg a Prémiumot, vagy mondd le az előfizetési beállításokban, mielőtt megújul."
-          }
-        },
-        "id" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lanjutkan Premium, atau batalkan di pengaturan langganan sebelum diperpanjang."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantieni Premium oppure annulla nelle impostazioni dell’abbonamento prima del rinnovo."
-          }
-        },
-        "ja" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "プレミアムを続けるか、更新前にサブスクリプションの設定から解約してください。"
-          }
-        },
-        "ko" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "프리미엄을 계속 이용하거나, 갱신 전에 구독 설정에서 해지하세요."
-          }
-        },
-        "ms" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Kekalkan Premium, atau batalkan dalam tetapan langganan anda sebelum diperbaharui."
-          }
-        },
-        "nb" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behold Premium, eller si opp i abonnementsinnstillingene dine før det fornyes."
-          }
-        },
-        "nl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Houd Premium, of zeg op in je abonnementsinstellingen voordat het wordt verlengd."
-          }
-        },
-        "pl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Zachowaj Premium albo anuluj w ustawieniach subskrypcji, zanim się odnowi."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantenha o Premium ou cancele nos ajustes da sua assinatura antes da renovação."
-          }
-        },
-        "pt-PT" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mantenha o Premium ou cancele nas definições da sua subscrição antes da renovação."
-          }
-        },
-        "ro" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Păstrează Premium sau anulează din setările abonamentului înainte de reînnoire."
-          }
-        },
-        "ru" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Оставьте Премиум или отмените в настройках подписки до продления."
-          }
-        },
-        "sk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ponechajte si Premium alebo ho pred obnovením zrušte v nastaveniach predplatného."
-          }
-        },
-        "sl" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Obdržite Premium ali ga pred podaljšanjem prekličite v nastavitvah naročnine."
-          }
-        },
-        "sv" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Behåll Premium, eller säg upp i dina prenumerationsinställningar innan den förnyas."
-          }
-        },
-        "th" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "ใช้ Premium ต่อ หรือยกเลิกในการตั้งค่าการสมัครสมาชิกก่อนต่ออายุ"
-          }
-        },
-        "tr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Premium'a devam edin veya yenilenmeden önce abonelik ayarlarınızdan iptal edin."
-          }
-        },
-        "uk" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Залиште Преміум або скасуйте в налаштуваннях підписки до поновлення."
-          }
-        },
-        "ur" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "پریمیم رکھیں، یا تجدید سے پہلے سبسکرپشن کی سیٹنگز میں منسوخ کریں۔"
-          }
-        },
-        "vi" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Giữ Premium, hoặc hủy trong cài đặt đăng ký trước khi gia hạn."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "继续使用高级版，或在续订前在订阅设置中取消。"
-          }
-        },
-        "zh-Hant" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "繼續使用 Premium，或在續訂前於訂閱設定中取消。"
-          }
-        }
-      }
-    },
     "%lld days" : {
       "comment" : "Segment of a range switch on the Trends screen. The number is only ever 7, 30 or 90.",
       "localizations" : {
@@ -102379,7 +100881,7 @@
       }
     },
     "Apple Health · active energy" : {
-      "comment" : "Tells where the 'Activity' number comes from. Use the name of Apple's Health app exactly as iPhone shows it in this language (e.g. Santé, Здоровье, ヘルスケア — in several languages it stays 'Health'), then the name Apple's Health app gives the data type 'Active Energy' in this language.",
+      "comment" : "Tells where the 'Activity' number comes from. 'Apple Health' is a product name: write exactly 'Apple Health', untranslated, in every language (owner decision 2026-12-25); ar, he, ur start with U+200F. After the dot — the name Apple's Health app gives the data type 'Active Energy' in this language.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -102390,205 +100892,205 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Gezondheid · Actieve energie"
+            "value" : "Apple Health · Actieve energie"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Hälsa · Energi vid aktivitet"
+            "value" : "Apple Health · Energi vid aktivitet"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sundhed · Energi ved aktivitet"
+            "value" : "Apple Health · Energi ved aktivitet"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Helse · Aktiv energi"
+            "value" : "Apple Health · Aktiv energi"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple ヘルスケア · アクティブエネルギー"
+            "value" : "Apple Health · アクティブエネルギー"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 건강 · 활동 에너지"
+            "value" : "Apple Health · 활동 에너지"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 健康 · 活动能量"
+            "value" : "Apple Health · 活动能量"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 健康 · 動態能量"
+            "value" : "Apple Health · 動態能量"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple สุขภาพ · พลังงานที่เคลื่อนไหว"
+            "value" : "Apple Health · พลังงานที่เคลื่อนไหว"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sức khỏe · Năng lượng hoạt động"
+            "value" : "Apple Health · Năng lượng hoạt động"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Kesehatan · Energi Aktif"
+            "value" : "Apple Health · Energi Aktif"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Kesihatan · Tenaga Aktif"
+            "value" : "Apple Health · Tenaga Aktif"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sağlık · Aktif Enerji"
+            "value" : "Apple Health · Aktif Enerji"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Terveys · Aktiivinen energia"
+            "value" : "Apple Health · Aktiivinen energia"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Santé · Énergie en activité"
+            "value" : "Apple Health · Énergie en activité"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Salute · Dispendio calorie attive"
+            "value" : "Apple Health · Dispendio calorie attive"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Salud · Energía en actividad"
+            "value" : "Apple Health · Energía en actividad"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Saúde · Energia Ativa"
+            "value" : "Apple Health · Energia Ativa"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Saúde · Energia em atividade"
+            "value" : "Apple Health · Energia em atividade"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravlje · Energija tijekom aktivnosti"
+            "value" : "Apple Health · Energija tijekom aktivnosti"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravje · Energija med aktivnostjo"
+            "value" : "Apple Health · Energija med aktivnostjo"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sănătate · Energie activă"
+            "value" : "Apple Health · Energie activă"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Egészség · Aktív energia"
+            "value" : "Apple Health · Aktív energia"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Υγεία · Ενέργεια δραστηριότητας"
+            "value" : "Apple Health · Ενέργεια δραστηριότητας"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple صحتي · الطاقة وقت النشاط"
+            "value" : "‏Apple Health · الطاقة وقت النشاط"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple בריאות · צריכת אנרגיה בפעילות"
+            "value" : "‏Apple Health · צריכת אנרגיה בפעילות"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple صحت · فعال توانائی"
+            "value" : "‏Apple Health · فعال توانائی"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple सेहत · सक्रिय ऊर्जा"
+            "value" : "Apple Health · सक्रिय ऊर्जा"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple স্বাস্থ্য · সক্রিয় কার্যক্ষমতা"
+            "value" : "Apple Health · সক্রিয় কার্যক্ষমতা"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdraví · Aktivní energie"
+            "value" : "Apple Health · Aktivní energie"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdrowie · Energia (aktywność)"
+            "value" : "Apple Health · Energia (aktywność)"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Здоровье · Энергия активности"
+            "value" : "Apple Health · Энергия активности"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravie · Aktívna energia"
+            "value" : "Apple Health · Aktívna energia"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Здоровʼя · Активна енергія"
+            "value" : "Apple Health · Активна енергія"
           }
         }
       }
@@ -116189,7 +114691,7 @@
       }
     },
     "Apple Health" : {
-      "comment" : "Name of the Settings row and title of its screen: sync with Apple's Health app. Write it the way Apple's own 'Works with Apple Health' badge does in your language: the word Apple followed by the Health app's name from `apple_names.Health` (e.g. French 'Apple Santé', Russian 'Apple Здоровье', Japanese 'Appleヘルスケア', Chinese 'Apple 健康'); if `apple_names.Health` is the English word, keep 'Apple Health'.",
+      "comment" : "Name of the Settings row and title of its screen: sync with Apple's Health app. A product name: write exactly 'Apple Health', untranslated, in every language (owner decision 2026-12-25); ar, he, ur start with U+200F.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -116200,205 +114702,205 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Gezondheid"
+            "value" : "Apple Health"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Hälsa"
+            "value" : "Apple Health"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sundhed"
+            "value" : "Apple Health"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Helse"
+            "value" : "Apple Health"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple ヘルスケア"
+            "value" : "Apple Health"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 건강"
+            "value" : "Apple Health"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 健康"
+            "value" : "Apple Health"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple 健康"
+            "value" : "Apple Health"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple สุขภาพ"
+            "value" : "Apple Health"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sức khỏe"
+            "value" : "Apple Health"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Kesehatan"
+            "value" : "Apple Health"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Kesihatan"
+            "value" : "Apple Health"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sağlık"
+            "value" : "Apple Health"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Terveys"
+            "value" : "Apple Health"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Santé"
+            "value" : "Apple Health"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Salute"
+            "value" : "Apple Health"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Salud"
+            "value" : "Apple Health"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Saúde"
+            "value" : "Apple Health"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Saúde"
+            "value" : "Apple Health"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravlje"
+            "value" : "Apple Health"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravje"
+            "value" : "Apple Health"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sănătate"
+            "value" : "Apple Health"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Egészség"
+            "value" : "Apple Health"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Υγεία"
+            "value" : "Apple Health"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple صحتي"
+            "value" : "‏Apple Health"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple בריאות"
+            "value" : "‏Apple Health"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple صحت"
+            "value" : "‏Apple Health"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple सेहत"
+            "value" : "Apple Health"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple স্বাস্থ্য"
+            "value" : "Apple Health"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdraví"
+            "value" : "Apple Health"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdrowie"
+            "value" : "Apple Health"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Здоровье"
+            "value" : "Apple Health"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravie"
+            "value" : "Apple Health"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Здоровʼя"
+            "value" : "Apple Health"
           }
         }
       }
@@ -116415,205 +114917,205 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Gezondheid is niet beschikbaar op dit apparaat."
+            "value" : "Apple Health is niet beschikbaar op dit apparaat."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Hälsa är inte tillgängligt på denna enhet."
+            "value" : "Apple Health är inte tillgängligt på denna enhet."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sundhed er ikke tilgængelig på denne enhed."
+            "value" : "Apple Health er ikke tilgængelig på denne enhed."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Helse er ikke tilgjengelig på denne enheten."
+            "value" : "Apple Health er ikke tilgjengelig på denne enheten."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Santé n’est pas disponible sur cet appareil."
+            "value" : "Apple Health n’est pas disponible sur cet appareil."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Salute non è disponibile su questo dispositivo."
+            "value" : "Apple Health non è disponibile su questo dispositivo."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Salud no está disponible en este dispositivo."
+            "value" : "Apple Health no está disponible en este dispositivo."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O Apple Saúde não está disponível neste dispositivo."
+            "value" : "O Apple Health não está disponível neste dispositivo."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A Apple Saúde não está disponível neste dispositivo."
+            "value" : "A Apple Health não está disponível neste dispositivo."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravlje nije dostupno na ovom uređaju."
+            "value" : "Apple Health nije dostupan na ovom uređaju."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravje v tej napravi ni na voljo."
+            "value" : "Apple Health v tej napravi ni na voljo."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sănătate nu este disponibilă pe acest dispozitiv."
+            "value" : "Apple Health nu este disponibil pe acest dispozitiv."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Apple Egészség nem érhető el ezen az eszközön."
+            "value" : "Az Apple Health nem érhető el ezen az eszközön."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η εφαρμογή Apple Υγεία δεν είναι διαθέσιμη σε αυτήν τη συσκευή."
+            "value" : "Η εφαρμογή Apple Health δεν είναι διαθέσιμη σε αυτήν τη συσκευή."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このデバイスではApple ヘルスケアを利用できません。"
+            "value" : "このデバイスではApple Healthを利用できません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 기기에서는 Apple 건강을 사용할 수 없어요."
+            "value" : "이 기기에서는 Apple Health를 사용할 수 없어요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此设备无法使用 Apple 健康。"
+            "value" : "此设备无法使用 Apple Health。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此裝置無法使用 Apple 健康。"
+            "value" : "此裝置無法使用 Apple Health。"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อุปกรณ์นี้ใช้ Apple สุขภาพ ไม่ได้"
+            "value" : "อุปกรณ์นี้ใช้ Apple Health ไม่ได้"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple صحتي غير متاح على هذا الجهاز."
+            "value" : "‏Apple Health غير متاح على هذا الجهاز."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple בריאות אינה זמינה במכשיר הזה."
+            "value" : "‏Apple Health אינה זמינה במכשיר הזה."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "‏Apple صحت اس ڈیوائس پر دستیاب نہیں ہے۔"
+            "value" : "‏Apple Health اس ڈیوائس پر دستیاب نہیں ہے۔"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस डिवाइस पर Apple सेहत उपलब्ध नहीं है।"
+            "value" : "इस डिवाइस पर Apple Health उपलब्ध नहीं है।"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "এই ডিভাইসে Apple স্বাস্থ্য পাওয়া যায় না।"
+            "value" : "এই ডিভাইসে Apple Health পাওয়া যায় না।"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sức khỏe không khả dụng trên thiết bị này."
+            "value" : "Apple Health không khả dụng trên thiết bị này."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Kesehatan tidak tersedia di perangkat ini."
+            "value" : "Apple Health tidak tersedia di perangkat ini."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Kesihatan tidak tersedia pada peranti ini."
+            "value" : "Apple Health tidak tersedia pada peranti ini."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Sağlık bu aygıtta kullanılamıyor."
+            "value" : "Apple Health bu aygıtta kullanılamıyor."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Terveys ei ole saatavilla tällä laitteella."
+            "value" : "Apple Health ei ole saatavilla tällä laitteella."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Здоровʼя недоступне на цьому пристрої."
+            "value" : "Apple Health недоступний на цьому пристрої."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Здоровье недоступно на этом устройстве."
+            "value" : "Apple Health недоступен на этом устройстве."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdrowie nie jest dostępne na tym urządzeniu."
+            "value" : "Apple Health nie jest dostępny na tym urządzeniu."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdraví není na tomto zařízení k dispozici."
+            "value" : "Apple Health není na tomto zařízení k dispozici."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Apple Zdravie nie je na tomto zariadení dostupné."
+            "value" : "Apple Health nie je na tomto zariadení k dispozícii."
           }
         }
       }
@@ -116774,7 +115276,7 @@
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Calo, chất đạm, chất béo, carb và các chất dinh dưỡng bạn theo dõi của mỗi món bạn ghi, cùng các lần cân bạn nhập tại đây. Khi bạn sửa hoặc xóa, dữ liệu trong Sức khỏe cũng thay đổi theo."
+            "value" : "Calo, chất đạm, chất béo, carb và các chất dinh dưỡng bạn theo dõi của mỗi món bạn ghi, cùng các lần cân bạn nhập tại đây. Khi bạn sửa hoặc xóa, dữ liệu trong Apple Health cũng thay đổi theo."
           }
         },
         "id" : {
@@ -116839,426 +115341,426 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Kein Zugriff auf Health"
+            "value" : "Kein Zugriff auf Apple Health"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Geen toegang tot Gezondheid"
+            "value" : "Geen toegang tot Apple Health"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen åtkomst till Hälsa"
+            "value" : "Ingen åtkomst till Apple Health"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen adgang til Sundhed"
+            "value" : "Ingen adgang til Apple Health"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ingen tilgang til Helse"
+            "value" : "Ingen tilgang til Apple Health"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "L’accès à Santé est désactivé"
+            "value" : "L’accès à Apple Health est désactivé"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accesso a Salute disattivato"
+            "value" : "Accesso ad Apple Health disattivato"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "El acceso a Salud está desactivado"
+            "value" : "El acceso a Apple Health está desactivado"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O acesso ao app Saúde está desativado"
+            "value" : "O acesso ao Apple Health está desativado"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "O acesso à app Saúde está desativado"
+            "value" : "O acesso à Apple Health está desativado"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pristup Zdravlju je isključen"
+            "value" : "Pristup aplikaciji Apple Health je isključen"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dostop do Zdravja je izklopljen"
+            "value" : "Dostop do aplikacije Apple Health je izklopljen"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Accesul la Sănătate este dezactivat"
+            "value" : "Accesul la Apple Health este dezactivat"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Egészség-hozzáférés ki van kapcsolva"
+            "value" : "Az Apple Health-hozzáférés ki van kapcsolva"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Η πρόσβαση στην Υγεία είναι ανενεργή"
+            "value" : "Η πρόσβαση στο Apple Health είναι ανενεργή"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ヘルスケアへのアクセスがオフです"
+            "value" : "Apple Healthへのアクセスがオフです"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "건강 접근 권한이 꺼져 있어요"
+            "value" : "Apple Health 접근 권한이 꺼져 있어요"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "“健康”访问权限已关闭"
+            "value" : "Apple Health 访问权限已关闭"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "「健康」取用權限已關閉"
+            "value" : "Apple Health 取用權限已關閉"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ยังไม่ได้อนุญาตให้เข้าถึงสุขภาพ"
+            "value" : "ยังไม่ได้อนุญาตให้เข้าถึง Apple Health"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الوصول إلى صحتي متوقف"
+            "value" : "الوصول إلى Apple Health متوقف"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "הגישה לבריאות כבויה"
+            "value" : "הגישה ל-Apple Health כבויה"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صحت تک رسائی بند ہے"
+            "value" : "‏Apple Health تک رسائی بند ہے"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सेहत का एक्सेस बंद है"
+            "value" : "Apple Health का एक्सेस बंद है"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "স্বাস্থ্য অ্যাক্সেস বন্ধ আছে"
+            "value" : "Apple Health অ্যাক্সেস বন্ধ আছে"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Chưa được phép truy cập Sức khỏe"
+            "value" : "Chưa được phép truy cập Apple Health"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akses Kesehatan nonaktif"
+            "value" : "Akses Apple Health nonaktif"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Akses Kesihatan dimatikan"
+            "value" : "Akses Apple Health dimatikan"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sağlık erişimi kapalı"
+            "value" : "Apple Health erişimi kapalı"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Terveys-käyttöoikeus on pois"
+            "value" : "Apple Health -käyttöoikeus on pois"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ до «Здоровʼя» вимкнено"
+            "value" : "Доступ до Apple Health вимкнено"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Доступ к «Здоровью» выключен"
+            "value" : "Доступ к Apple Health выключен"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dostęp do Zdrowia wyłączony"
+            "value" : "Dostęp do Apple Health wyłączony"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Přístup ke Zdraví je vypnutý"
+            "value" : "Přístup k Apple Health je vypnutý"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Prístup k Zdraviu je vypnutý"
+            "value" : "Prístup k Apple Health je vypnutý"
           }
         }
       }
     },
     "Keeps your food, weight and activity in step with the Health app." : {
-      "comment" : "Caption under the main switch on the Apple Health screen. 'the Health app' = Apple's Health app: use its name from `apple_names.Health`, written the way your language writes app names.",
+      "comment" : "Caption under the main switch on the Apple Health screen. 'the Health app' = Apple's Health app: write exactly 'Apple Health', untranslated, in every language (owner decision 2026-12-25).",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Hält Essen, Gewicht und Aktivität mit der Health-App synchron."
+            "value" : "Hält Essen, Gewicht und Aktivität mit Apple Health synchron."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Houdt je eten, gewicht en activiteit gelijk met de Gezondheid-app."
+            "value" : "Houdt je eten, gewicht en activiteit gelijk met de Apple Health-app."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Håller mat, vikt och aktivitet synkade med appen Hälsa."
+            "value" : "Håller mat, vikt och aktivitet synkade med appen Apple Health."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Holder mad, vægt og aktivitet synkroniseret med appen Sundhed."
+            "value" : "Holder mad, vægt og aktivitet synkroniseret med appen Apple Health."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Holder mat, vekt og aktivitet synkronisert med Helse-appen."
+            "value" : "Holder mat, vekt og aktivitet synkronisert med Apple Health-appen."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronise repas, poids et activité avec l’app Santé."
+            "value" : "Synchronise repas, poids et activité avec l’app Apple Health."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tiene cibo, peso e attività allineati con l’app Salute."
+            "value" : "Tiene cibo, peso e attività allineati con l’app Apple Health."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantiene tu comida, peso y actividad al día con la app Salud."
+            "value" : "Mantiene tu comida, peso y actividad al día con la app Apple Health."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantém sua alimentação, peso e atividade em dia com o app Saúde."
+            "value" : "Mantém sua alimentação, peso e atividade em dia com o app Apple Health."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Mantém a sua alimentação, peso e atividade em dia com a app Saúde."
+            "value" : "Mantém a sua alimentação, peso e atividade em dia com a app Apple Health."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usklađuje hranu, težinu i aktivnost s aplikacijom Zdravlje."
+            "value" : "Usklađuje hranu, težinu i aktivnost s aplikacijom Apple Health."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Usklajuje hrano, težo in aktivnost z aplikacijo Zdravje."
+            "value" : "Usklajuje hrano, težo in aktivnost z aplikacijo Apple Health."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sincronizează alimentele, greutatea și activitatea cu aplicația Sănătate."
+            "value" : "Sincronizează alimentele, greutatea și activitatea cu aplicația Apple Health."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Összhangban tartja az ételeidet, a testsúlyod és az aktivitásod az Egészség appal."
+            "value" : "Összhangban tartja az ételeidet, a testsúlyod és az aktivitásod az Apple Health appal."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Συγχρονίζει το φαγητό, το βάρος και τη δραστηριότητά σας με την εφαρμογή Υγεία."
+            "value" : "Συγχρονίζει το φαγητό, το βάρος και τη δραστηριότητά σας με την εφαρμογή Apple Health."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "食事、体重、活動量を「ヘルスケア」Appと同期します。"
+            "value" : "食事、体重、活動量をApple Healthと同期します。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "식사, 체중, 활동량을 건강 앱과 맞춰 줘요."
+            "value" : "식사, 체중, 활동량을 Apple Health 앱과 맞춰 줘요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "让饮食、体重和活动量与“健康”App 保持同步。"
+            "value" : "让饮食、体重和活动量与 Apple Health 保持同步。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "讓飲食、體重和活動量與「健康」App 保持同步。"
+            "value" : "讓飲食、體重和活動量與 Apple Health 保持同步。"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ซิงค์อาหาร น้ำหนัก และกิจกรรมของคุณกับแอปสุขภาพ"
+            "value" : "ซิงค์อาหาร น้ำหนัก และกิจกรรมของคุณกับแอป Apple Health"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "يُبقي طعامك ووزنك ونشاطك متوافقة مع تطبيق صحتي."
+            "value" : "يُبقي طعامك ووزنك ونشاطك متوافقة مع تطبيق Apple Health."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "שומר על המזון, המשקל והפעילות מסונכרנים עם אפליקציית בריאות."
+            "value" : "שומר על המזון, המשקל והפעילות מסונכרנים עם אפליקציית Apple Health."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آپ کے کھانے، وزن اور سرگرمی کو صحت ایپ کے ساتھ ہم آہنگ رکھتا ہے۔"
+            "value" : "آپ کے کھانے، وزن اور سرگرمی کو Apple Health ایپ کے ساتھ ہم آہنگ رکھتا ہے۔"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "आपका खाना, वज़न और गतिविधि सेहत ऐप के साथ मेल में रखता है।"
+            "value" : "आपका खाना, वज़न और गतिविधि Apple Health ऐप के साथ मेल में रखता है।"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "আপনার খাবার, ওজন ও কার্যকলাপ স্বাস্থ্য অ্যাপের সঙ্গে মিলিয়ে রাখে।"
+            "value" : "আপনার খাবার, ওজন ও কার্যকলাপ Apple Health অ্যাপের সঙ্গে মিলিয়ে রাখে।"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Giữ món ăn, cân nặng và hoạt động của bạn đồng bộ với ứng dụng Sức khỏe."
+            "value" : "Giữ món ăn, cân nặng và hoạt động của bạn đồng bộ với ứng dụng Apple Health."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Menjaga makanan, berat badan, dan aktivitas Anda tetap selaras dengan app Kesehatan."
+            "value" : "Menjaga makanan, berat badan, dan aktivitas Anda tetap selaras dengan app Apple Health."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Memastikan makanan, berat dan aktiviti anda selaras dengan app Kesihatan."
+            "value" : "Memastikan makanan, berat dan aktiviti anda selaras dengan app Apple Health."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Yiyeceklerinizi, kilonuzu ve aktivitenizi Sağlık uygulamasıyla uyumlu tutar."
+            "value" : "Yiyeceklerinizi, kilonuzu ve aktivitenizi Apple Health uygulamasıyla uyumlu tutar."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Pitää ruokasi, painosi ja aktiivisuutesi ajan tasalla Terveys-apin kanssa."
+            "value" : "Pitää ruokasi, painosi ja aktiivisuutesi ajan tasalla Apple Health -apin kanssa."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Синхронізує їжу, вагу й активність із застосунком «Здоровʼя»."
+            "value" : "Синхронізує їжу, вагу й активність із застосунком Apple Health."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Синхронизирует еду, вес и активность с приложением «Здоровье»."
+            "value" : "Синхронизирует еду, вес и активность с приложением Apple Health."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronizuje jedzenie, wagę i aktywność z aplikacją Zdrowie."
+            "value" : "Synchronizuje jedzenie, wagę i aktywność z aplikacją Apple Health."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronizuje jídlo, váhu a aktivitu s aplikací Zdraví."
+            "value" : "Synchronizuje jídlo, váhu a aktivitu s aplikací Apple Health."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Synchronizuje jedlo, hmotnosť a aktivitu s aplikáciou Zdravie."
+            "value" : "Synchronizuje jedlo, hmotnosť a aktivitu s aplikáciou Apple Health."
           }
         }
       }
@@ -117484,426 +115986,426 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aus Health gelesen"
+            "value" : "Aus Apple Health gelesen"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gelezen uit Gezondheid"
+            "value" : "Gelezen uit Apple Health"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Läses från Hälsa"
+            "value" : "Läses från Apple Health"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Læses fra Sundhed"
+            "value" : "Læses fra Apple Health"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Leses fra Helse"
+            "value" : "Leses fra Apple Health"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lu depuis Santé"
+            "value" : "Lu depuis Apple Health"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Letto da Salute"
+            "value" : "Letto da Apple Health"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se lee de Salud"
+            "value" : "Se lee de Apple Health"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido do app Saúde"
+            "value" : "Lido do Apple Health"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lido da app Saúde"
+            "value" : "Lido da Apple Health"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čita se iz Zdravlja"
+            "value" : "Čita se iz aplikacije Apple Health"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Branje iz Zdravja"
+            "value" : "Branje iz aplikacije Apple Health"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Citite din Sănătate"
+            "value" : "Citite din Apple Health"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Egészségből olvasva"
+            "value" : "Az Apple Health-ből olvasva"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ανάγνωση από την Υγεία"
+            "value" : "Ανάγνωση από το Apple Health"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ヘルスケアから読み取る"
+            "value" : "Apple Healthから読み取る"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "건강에서 읽어오기"
+            "value" : "Apple Health에서 읽어오기"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "从“健康”读取"
+            "value" : "从 Apple Health 读取"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "從「健康」讀取"
+            "value" : "從 Apple Health 讀取"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อ่านจากสุขภาพ"
+            "value" : "อ่านจาก Apple Health"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "القراءة من صحتي"
+            "value" : "القراءة من Apple Health"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נקרא מבריאות"
+            "value" : "נקרא מ-Apple Health"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صحت سے پڑھا جاتا ہے"
+            "value" : "‏Apple Health سے پڑھا جاتا ہے"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सेहत से पढ़ा जाता है"
+            "value" : "Apple Health से पढ़ा जाता है"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "স্বাস্থ্য থেকে পড়া হয়"
+            "value" : "Apple Health থেকে পড়া হয়"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Đọc từ Sức khỏe"
+            "value" : "Đọc từ Apple Health"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dibaca dari Kesehatan"
+            "value" : "Dibaca dari Apple Health"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Dibaca daripada Kesihatan"
+            "value" : "Dibaca daripada Apple Health"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sağlık’tan okunanlar"
+            "value" : "Apple Health’ten okunanlar"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Luetaan Terveys-apista"
+            "value" : "Luetaan Apple Health -apista"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Читаємо зі «Здоровʼя»"
+            "value" : "Читаємо з Apple Health"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Читаем из «Здоровья»"
+            "value" : "Читаем из Apple Health"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odczyt ze Zdrowia"
+            "value" : "Odczyt z Apple Health"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čtení ze Zdraví"
+            "value" : "Čtení z Apple Health"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Čítanie zo Zdravia"
+            "value" : "Čítanie z Apple Health"
           }
         }
       }
     },
     "Saved to Health" : {
-      "comment" : "Heading of the first of three rows in the card 'How it works': what the app writes into Apple's Health app. 'Health' = `apple_names.Health`. Short heading.",
+      "comment" : "Heading of the first of three rows in the card 'How it works': what the app writes into Apple's Health app. 'Health' = the app's name: write exactly 'Apple Health', untranslated, in every language (owner decision 2026-12-25). Short heading.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "In Health gesichert"
+            "value" : "In Apple Health gesichert"
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bewaard in Gezondheid"
+            "value" : "Bewaard in Apple Health"
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sparas i Hälsa"
+            "value" : "Sparas i Apple Health"
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Gemmes i Sundhed"
+            "value" : "Gemmes i Apple Health"
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lagres i Helse"
+            "value" : "Lagres i Apple Health"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Enregistré dans Santé"
+            "value" : "Enregistré dans Apple Health"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvato in Salute"
+            "value" : "Salvato in Apple Health"
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se guarda en Salud"
+            "value" : "Se guarda en Apple Health"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvo no app Saúde"
+            "value" : "Salvo no Apple Health"
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Guardado na app Saúde"
+            "value" : "Guardado na Apple Health"
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sprema se u Zdravlje"
+            "value" : "Sprema se u Apple Health"
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Shranjevanje v Zdravje"
+            "value" : "Shranjevanje v Apple Health"
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Salvate în Sănătate"
+            "value" : "Salvate în Apple Health"
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Egészségbe mentve"
+            "value" : "Az Apple Health-be mentve"
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αποθήκευση στην Υγεία"
+            "value" : "Αποθήκευση στο Apple Health"
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ヘルスケアに保存"
+            "value" : "Apple Healthに保存"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "건강에 저장"
+            "value" : "Apple Health에 저장"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "存储到“健康”"
+            "value" : "存储到 Apple Health"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "儲存到「健康」"
+            "value" : "儲存到 Apple Health"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "บันทึกลงสุขภาพ"
+            "value" : "บันทึกลง Apple Health"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "الحفظ في صحتي"
+            "value" : "الحفظ في Apple Health"
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "נשמר בבריאות"
+            "value" : "נשמר ב-Apple Health"
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "صحت میں محفوظ ہوتا ہے"
+            "value" : "‏Apple Health میں محفوظ ہوتا ہے"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "सेहत में सेव होता है"
+            "value" : "Apple Health में सेव होता है"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "স্বাস্থ্যে সংরক্ষিত হয়"
+            "value" : "Apple Health-এ সংরক্ষিত হয়"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Lưu vào Sức khỏe"
+            "value" : "Lưu vào Apple Health"
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disimpan ke Kesehatan"
+            "value" : "Disimpan ke Apple Health"
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Disimpan ke Kesihatan"
+            "value" : "Disimpan ke Apple Health"
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Sağlık’a kaydedilenler"
+            "value" : "Apple Health’e kaydedilenler"
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tallennetaan Terveys-appiin"
+            "value" : "Tallennetaan Apple Health -appiin"
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Зберігаємо в «Здоровʼя»"
+            "value" : "Зберігаємо в Apple Health"
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Сохраняем в «Здоровье»"
+            "value" : "Сохраняем в Apple Health"
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Zapis w Zdrowiu"
+            "value" : "Zapis w Apple Health"
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukládání do Zdraví"
+            "value" : "Ukládání do Apple Health"
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ukladanie do Zdravia"
+            "value" : "Ukladanie do Apple Health"
           }
         }
       }
@@ -117920,205 +116422,205 @@
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Het eten en de wegingen die deze app in Apple Gezondheid heeft bewaard, worden ook verwijderd."
+            "value" : "Het eten en de wegingen die deze app in Apple Health heeft bewaard, worden ook verwijderd."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maten och vägningarna som appen har sparat i Apple Hälsa tas också bort."
+            "value" : "Maten och vägningarna som appen har sparat i Apple Health tas också bort."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Den mad og de vejninger, som appen har gemt i Apple Sundhed, fjernes også."
+            "value" : "Den mad og de vejninger, som appen har gemt i Apple Health, fjernes også."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Maten og veiingene som appen har lagret i Apple Helse, fjernes også."
+            "value" : "Maten og veiingene som appen har lagret i Apple Health, fjernes også."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Les aliments et pesées que cette app a enregistrés dans Apple Santé sont aussi supprimés."
+            "value" : "Les aliments et pesées que cette app a enregistrés dans Apple Health sont aussi supprimés."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vengono rimossi anche gli alimenti e le pesate che questa app ha salvato in Apple Salute."
+            "value" : "Vengono rimossi anche gli alimenti e le pesate che questa app ha salvato in Apple Health."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "También se eliminan los alimentos y pesajes que esta app guardó en Apple Salud."
+            "value" : "También se eliminan los alimentos y pesajes que esta app guardó en Apple Health."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os alimentos e pesagens que este app salvou no Apple Saúde também são removidos."
+            "value" : "Os alimentos e pesagens que este app salvou no Apple Health também são removidos."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Os alimentos e pesagens que esta app guardou na Apple Saúde também são removidos."
+            "value" : "Os alimentos e pesagens que esta app guardou na Apple Health também são removidos."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Uklanjaju se i hrana i vaganja koje je ova aplikacija spremila u Apple Zdravlje."
+            "value" : "Uklanjaju se i hrana i vaganja koje je ova aplikacija spremila u Apple Health."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Odstranijo se tudi hrana in tehtanja, ki jih je ta aplikacija shranila v Apple Zdravje."
+            "value" : "Odstranijo se tudi hrana in tehtanja, ki jih je ta aplikacija shranila v Apple Health."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Se elimină și alimentele și cântăririle salvate de această aplicație în Apple Sănătate."
+            "value" : "Se elimină și alimentele și cântăririle salvate de această aplicație în Apple Health."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az alkalmazás által az Apple Egészségbe mentett ételek és mérések is törlődnek."
+            "value" : "Az alkalmazás által az Apple Health-be mentett ételek és mérések is törlődnek."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Αφαιρούνται επίσης το φαγητό και οι ζυγίσεις που αποθήκευσε αυτή η εφαρμογή στο Apple Υγεία."
+            "value" : "Αφαιρούνται επίσης το φαγητό και οι ζυγίσεις που αποθήκευσε αυτή η εφαρμογή στο Apple Health."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "このアプリがApple ヘルスケアに保存した食事と体重記録も削除されます。"
+            "value" : "このアプリがApple Healthに保存した食事と体重記録も削除されます。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "이 앱이 Apple 건강에 저장한 음식과 체중 기록도 함께 삭제됩니다."
+            "value" : "이 앱이 Apple Health에 저장한 음식과 체중 기록도 함께 삭제됩니다."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "本应用存储到 Apple 健康的饮食和称重记录也会一并删除。"
+            "value" : "本应用存储到 Apple Health 的饮食和称重记录也会一并删除。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "此 App 儲存到 Apple 健康的飲食和體重記錄也會一併刪除。"
+            "value" : "此 App 儲存到 Apple Health 的飲食和體重記錄也會一併刪除。"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "อาหารและการชั่งน้ำหนักที่แอปนี้บันทึกลง Apple สุขภาพ จะถูกลบด้วย"
+            "value" : "อาหารและการชั่งน้ำหนักที่แอปนี้บันทึกลง Apple Health จะถูกลบด้วย"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "ستتم أيضًا إزالة الأطعمة وقياسات الوزن التي حفظها هذا التطبيق في Apple صحتي."
+            "value" : "ستتم أيضًا إزالة الأطعمة وقياسات الوزن التي حفظها هذا التطبيق في Apple Health."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "גם המזון והשקילות שהאפליקציה הזו שמרה ב-Apple בריאות יוסרו."
+            "value" : "גם המזון והשקילות שהאפליקציה הזו שמרה ב-Apple Health יוסרו."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "اس ایپ نے Apple صحت میں جو کھانے اور وزن کے اندراجات محفوظ کیے تھے، وہ بھی ہٹا دیے جائیں گے۔"
+            "value" : "اس ایپ نے Apple Health میں جو کھانے اور وزن کے اندراجات محفوظ کیے تھے، وہ بھی ہٹا دیے جائیں گے۔"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "इस ऐप ने Apple सेहत में जो खाना और वज़न एंट्री सेव की थीं, वे भी हटा दी जाएँगी।"
+            "value" : "इस ऐप ने Apple Health में जो खाना और वज़न एंट्री सेव की थीं, वे भी हटा दी जाएँगी।"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "এই অ্যাপ Apple স্বাস্থ্যে যে খাবার ও ওজনের এন্ট্রি সংরক্ষণ করেছিল, সেগুলোও মুছে যাবে।"
+            "value" : "এই অ্যাপ Apple Health-এ যে খাবার ও ওজনের এন্ট্রি সংরক্ষণ করেছিল, সেগুলোও মুছে যাবে।"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Món ăn và các lần cân mà ứng dụng này đã lưu vào Apple Sức khỏe cũng sẽ bị xóa."
+            "value" : "Món ăn và các lần cân mà ứng dụng này đã lưu vào Apple Health cũng sẽ bị xóa."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Makanan dan catatan berat yang disimpan app ini ke Apple Kesehatan juga dihapus."
+            "value" : "Makanan dan catatan berat yang disimpan app ini ke Apple Health juga dihapus."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Makanan dan timbangan yang disimpan app ini ke Apple Kesihatan turut dibuang."
+            "value" : "Makanan dan timbangan yang disimpan app ini ke Apple Health turut dibuang."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bu uygulamanın Apple Sağlık’a kaydettiği yiyecekler ve tartımlar da silinir."
+            "value" : "Bu uygulamanın Apple Health’e kaydettiği yiyecekler ve tartımlar da silinir."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Myös tämän apin Apple Terveys -appiin tallentamat ruoat ja punnitukset poistetaan."
+            "value" : "Myös tämän apin Apple Health -appiin tallentamat ruoat ja punnitukset poistetaan."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Їжу та зважування, які цей застосунок зберіг в Apple Здоровʼя, також буде видалено."
+            "value" : "Їжу та зважування, які цей застосунок зберіг в Apple Health, також буде видалено."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Еда и взвешивания, сохранённые этим приложением в Apple Здоровье, тоже будут удалены."
+            "value" : "Еда и взвешивания, сохранённые этим приложением в Apple Health, тоже будут удалены."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedzenie i pomiary wagi zapisane przez tę aplikację w Apple Zdrowie również zostaną usunięte."
+            "value" : "Jedzenie i pomiary wagi zapisane przez tę aplikację w Apple Health również zostaną usunięte."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jídla a vážení, která tato aplikace uložila do Apple Zdraví, se také smažou."
+            "value" : "Jídla a vážení, která tato aplikace uložila do Apple Health, se také smažou."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Jedlá a váženia, ktoré táto aplikácia uložila do Apple Zdravie, sa tiež vymažú."
+            "value" : "Jedlá a váženia, ktoré táto aplikácia uložila do Apple Health, sa tiež vymažú."
           }
         }
       }
@@ -118774,211 +117276,211 @@
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du wählst in der Health-App, was du teilst, und kannst das jederzeit ändern. Sonst wird nichts gelesen."
+            "value" : "Du wählst in Apple Health, was du teilst, und kannst das jederzeit ändern. Sonst wird nichts gelesen."
           }
         },
         "nl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Je kiest in de Gezondheid-app wat je deelt en kunt dat altijd wijzigen. Verder wordt niets gelezen."
+            "value" : "Je kiest in de Apple Health-app wat je deelt en kunt dat altijd wijzigen. Verder wordt niets gelezen."
           }
         },
         "sv" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du väljer vad du delar i appen Hälsa och kan ändra det när som helst. Inget annat läses."
+            "value" : "Du väljer vad du delar i appen Apple Health och kan ändra det när som helst. Inget annat läses."
           }
         },
         "da" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du vælger i appen Sundhed, hvad du deler, og kan altid ændre det. Intet andet læses."
+            "value" : "Du vælger i appen Apple Health, hvad du deler, og kan altid ændre det. Intet andet læses."
           }
         },
         "nb" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Du velger hva du deler i Helse-appen, og kan endre det når som helst. Ingenting annet leses."
+            "value" : "Du velger hva du deler i Apple Health-appen, og kan endre det når som helst. Ingenting annet leses."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Vous choisissez ce que vous partagez dans l’app Santé et pouvez le modifier à tout moment. Rien d’autre n’est lu."
+            "value" : "Vous choisissez ce que vous partagez dans l’app Apple Health et pouvez le modifier à tout moment. Rien d’autre n’est lu."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Scegli tu cosa condividere nell’app Salute e puoi cambiarlo quando vuoi. Non viene letto altro."
+            "value" : "Scegli tu cosa condividere nell’app Apple Health e puoi cambiarlo quando vuoi. Non viene letto altro."
           }
         },
         "es-ES" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Tú eliges qué compartir en la app Salud y puedes cambiarlo cuando quieras. No se lee nada más."
+            "value" : "Tú eliges qué compartir en la app Apple Health y puedes cambiarlo cuando quieras. No se lee nada más."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Você escolhe o que compartilhar no app Saúde e pode mudar quando quiser. Nada mais é lido."
+            "value" : "Você escolhe o que compartilhar no app Apple Health e pode mudar quando quiser. Nada mais é lido."
           }
         },
         "pt-PT" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Escolhe o que partilhar na app Saúde e pode alterar quando quiser. Não é lido mais nada."
+            "value" : "Escolhe o que partilhar na app Apple Health e pode alterar quando quiser. Não é lido mais nada."
           }
         },
         "hr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "U aplikaciji Zdravlje sami birate što dijelite i to možete promijeniti u bilo kojem trenutku. Ništa drugo se ne čita."
+            "value" : "U aplikaciji Apple Health sami birate što dijelite i to možete promijeniti u bilo kojem trenutku. Ništa drugo se ne čita."
           }
         },
         "sl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V aplikaciji Zdravje sami izberete, kaj delite, in to lahko kadar koli spremenite. Nič drugega se ne bere."
+            "value" : "V aplikaciji Apple Health sami izberete, kaj delite, in to lahko kadar koli spremenite. Nič drugega se ne bere."
           }
         },
         "ro" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Alegi în aplicația Sănătate ce partajezi și poți schimba oricând. Nu se citește nimic altceva."
+            "value" : "Alegi în aplicația Apple Health ce partajezi și poți schimba oricând. Nu se citește nimic altceva."
           }
         },
         "hu" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Az Egészség appban te döntöd el, mit osztasz meg, és ezt bármikor módosíthatod. Semmi mást nem olvasunk be."
+            "value" : "Az Apple Health appban te döntöd el, mit osztasz meg, és ezt bármikor módosíthatod. Semmi mást nem olvasunk be."
           }
         },
         "el" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Επιλέγετε τι θα κοινοποιείτε στην εφαρμογή Υγεία και μπορείτε να το αλλάξετε ανά πάσα στιγμή. Δεν διαβάζεται τίποτε άλλο."
+            "value" : "Επιλέγετε τι θα κοινοποιείτε στην εφαρμογή Apple Health και μπορείτε να το αλλάξετε ανά πάσα στιγμή. Δεν διαβάζεται τίποτε άλλο."
           }
         },
         "ja" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "共有する内容は「ヘルスケア」Appで選べ、いつでも変更できます。それ以外は読み取りません。"
+            "value" : "共有する内容はApple Healthで選べ、いつでも変更できます。それ以外は読み取りません。"
           }
         },
         "ko" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "무엇을 공유할지는 건강 앱에서 직접 고르고 언제든 바꿀 수 있어요. 그 외의 정보는 읽지 않아요."
+            "value" : "무엇을 공유할지는 Apple Health 앱에서 직접 고르고 언제든 바꿀 수 있어요. 그 외의 정보는 읽지 않아요."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以在“健康”App 中选择要共享的内容，并可随时更改。不会读取其他任何数据。"
+            "value" : "你可以在 Apple Health 中选择要共享的内容，并可随时更改。不会读取其他任何数据。"
           }
         },
         "zh-Hant" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "你可以在「健康」App 中選擇要分享的內容，並可隨時更改。不會讀取其他任何資料。"
+            "value" : "你可以在 Apple Health 中選擇要分享的內容，並可隨時更改。不會讀取其他任何資料。"
           }
         },
         "th" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "คุณเลือกได้ว่าจะแชร์อะไรในแอปสุขภาพ และเปลี่ยนได้ทุกเมื่อ แอปจะไม่อ่านข้อมูลอื่น"
+            "value" : "คุณเลือกได้ว่าจะแชร์อะไรในแอป Apple Health และเปลี่ยนได้ทุกเมื่อ แอปจะไม่อ่านข้อมูลอื่น"
           }
         },
         "ar" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "أنت تختار ما تشاركه في تطبيق صحتي، ويمكنك تغييره في أي وقت. ولا تتم قراءة أي شيء آخر."
+            "value" : "أنت تختار ما تشاركه في تطبيق Apple Health، ويمكنك تغييره في أي وقت. ولا تتم قراءة أي شيء آخر."
           }
         },
         "he" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "אתם בוחרים מה לשתף באפליקציית בריאות, ואפשר לשנות זאת בכל עת. שום דבר אחר לא נקרא."
+            "value" : "אתם בוחרים מה לשתף באפליקציית Apple Health, ואפשר לשנות זאת בכל עת. שום דבר אחר לא נקרא."
           }
         },
         "ur" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "آپ صحت ایپ میں خود طے کرتے ہیں کہ کیا شیئر کرنا ہے، اور اسے کسی بھی وقت بدل سکتے ہیں۔ اس کے علاوہ کچھ نہیں پڑھا جاتا۔"
+            "value" : "آپ Apple Health ایپ میں خود طے کرتے ہیں کہ کیا شیئر کرنا ہے، اور اسے کسی بھی وقت بدل سکتے ہیں۔ اس کے علاوہ کچھ نہیں پڑھا جاتا۔"
           }
         },
         "hi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "क्या शेयर करना है, यह आप सेहत ऐप में चुनते हैं और कभी भी बदल सकते हैं। इसके अलावा कुछ नहीं पढ़ा जाता।"
+            "value" : "क्या शेयर करना है, यह आप Apple Health ऐप में चुनते हैं और कभी भी बदल सकते हैं। इसके अलावा कुछ नहीं पढ़ा जाता।"
           }
         },
         "bn" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "কী শেয়ার করবেন তা আপনি স্বাস্থ্য অ্যাপে বেছে নেন, আর যেকোনো সময় বদলাতে পারেন। আর কিছু পড়া হয় না।"
+            "value" : "কী শেয়ার করবেন তা আপনি Apple Health অ্যাপে বেছে নেন, আর যেকোনো সময় বদলাতে পারেন। আর কিছু পড়া হয় না।"
           }
         },
         "vi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Bạn chọn nội dung chia sẻ trong ứng dụng Sức khỏe và có thể thay đổi bất cứ lúc nào. Không đọc gì khác."
+            "value" : "Bạn chọn nội dung chia sẻ trong ứng dụng Apple Health và có thể thay đổi bất cứ lúc nào. Không đọc gì khác."
           }
         },
         "id" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anda memilih apa yang dibagikan di app Kesehatan dan dapat mengubahnya kapan saja. Tidak ada data lain yang dibaca."
+            "value" : "Anda memilih apa yang dibagikan di app Apple Health dan dapat mengubahnya kapan saja. Tidak ada data lain yang dibaca."
           }
         },
         "ms" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Anda memilih apa yang hendak dikongsi dalam app Kesihatan dan boleh mengubahnya bila-bila masa. Tiada data lain dibaca."
+            "value" : "Anda memilih apa yang hendak dikongsi dalam app Apple Health dan boleh mengubahnya bila-bila masa. Tiada data lain dibaca."
           }
         },
         "tr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ne paylaşacağınızı Sağlık uygulamasında siz seçersiniz ve istediğiniz zaman değiştirebilirsiniz. Başka hiçbir şey okunmaz."
+            "value" : "Ne paylaşacağınızı Apple Health uygulamasında siz seçersiniz ve istediğiniz zaman değiştirebilirsiniz. Başka hiçbir şey okunmaz."
           }
         },
         "fi" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Valitset Terveys-apissa, mitä jaat, ja voit muuttaa sitä milloin tahansa. Mitään muuta ei lueta."
+            "value" : "Valitset Apple Health -apissa, mitä jaat, ja voit muuttaa sitä milloin tahansa. Mitään muuta ei lueta."
           }
         },
         "uk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Ви самі обираєте в застосунку «Здоровʼя», чим ділитися, і можете змінити це будь-коли. Інші дані не читаються."
+            "value" : "Ви самі обираєте в застосунку Apple Health, чим ділитися, і можете змінити це будь-коли. Інші дані не читаються."
           }
         },
         "ru" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Вы сами выбираете в приложении «Здоровье», чем делиться, и можете изменить это в любой момент. Больше ничего не считывается."
+            "value" : "Вы сами выбираете в приложении Apple Health, чем делиться, и можете изменить это в любой момент. Больше ничего не считывается."
           }
         },
         "pl" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "W aplikacji Zdrowie wybierasz, co udostępniać, i możesz to zmienić w każdej chwili. Nic więcej nie jest odczytywane."
+            "value" : "W aplikacji Apple Health wybierasz, co udostępniać, i możesz to zmienić w każdej chwili. Nic więcej nie jest odczytywane."
           }
         },
         "cs" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V aplikaci Zdraví si vyberete, co sdílet, a kdykoli to můžete změnit. Nic jiného se nečte."
+            "value" : "V aplikaci Apple Health si vyberete, co sdílet, a kdykoli to můžete změnit. Nic jiného se nečte."
           }
         },
         "sk" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "V aplikácii Zdravie si vyberiete, čo zdieľať, a kedykoľvek to môžete zmeniť. Nič iné sa nečíta."
+            "value" : "V aplikácii Apple Health si vyberiete, čo zdieľať, a kedykoľvek to môžete zmeniť. Nič iné sa nečíta."
           }
         }
       }
@@ -137199,6 +135701,434 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "你的購買已在此裝置上生效。"
+          }
+        }
+      }
+    },
+    "Today's free scan is used. Premium unlocks unlimited scanning." : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "استخدمت المسح المجاني لليوم. بريميوم يفتح المسح غير المحدود."
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "আজকের ফ্রি স্ক্যান ব্যবহার হয়ে গেছে। প্রিমিয়ামে সীমাহীন স্ক্যান।"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dnešní sken zdarma je vyčerpán. Premium odemkne neomezené skenování."
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagens gratis scanning er brugt. Premium giver ubegrænset scanning."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Der heutige Gratis-Scan ist verbraucht. Premium schaltet unbegrenztes Scannen frei."
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Η σημερινή δωρεάν σάρωση χρησιμοποιήθηκε. Το Premium ξεκλειδώνει απεριόριστες σαρώσεις."
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ya has usado el escaneo gratis de hoy. Premium desbloquea escaneos ilimitados."
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Päivän ilmainen skannaus on käytetty. Premium avaa rajattoman skannauksen."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Le scan gratuit du jour est utilisé. Premium débloque les scans illimités."
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "הסריקה החינמית של היום נוצלה. פרימיום פותח סריקות ללא הגבלה."
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "आज का फ़्री स्कैन इस्तेमाल हो चुका है। प्रीमियम से अनलिमिटेड स्कैन करें।"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Današnje besplatno skeniranje je iskorišteno. Premium otključava neograničeno skeniranje."
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A mai ingyenes beolvasást felhasználtad. A Prémium korlátlan beolvasást ad."
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pindaian gratis hari ini sudah terpakai. Premium membuka pindaian tanpa batas."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "La scansione gratuita di oggi è già usata. Premium sblocca scansioni illimitate."
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "本日の無料スキャンは使用済みです。プレミアムならスキャン無制限。"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "오늘의 무료 스캔을 사용했습니다. 프리미엄으로 무제한 스캔하세요."
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Imbasan percuma hari ini telah digunakan. Premium membuka imbasan tanpa had."
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagens gratis skanning er brukt. Premium gir ubegrenset skanning."
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "De gratis scan van vandaag is gebruikt. Premium ontgrendelt onbeperkt scannen."
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dzisiejszy darmowy skan został wykorzystany. Premium odblokowuje skanowanie bez limitu."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "O escaneamento grátis de hoje já foi usado. O Premium libera escaneamentos ilimitados."
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "A leitura gratuita de hoje já foi usada. O Premium desbloqueia leituras ilimitadas."
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanarea gratuită de azi a fost folosită. Premium deblochează scanări nelimitate."
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Бесплатное сканирование на сегодня использовано. Премиум открывает сканирование без ограничений."
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dnešný sken zadarmo je vyčerpaný. Premium odomkne neobmedzené skenovanie."
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Današnje brezplačno skeniranje je porabljeno. Premium odklene neomejeno skeniranje."
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dagens gratis skanning är använd. Premium låser upp obegränsad skanning."
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "ใช้สิทธิ์สแกนฟรีของวันนี้แล้ว Premium ปลดล็อกการสแกนไม่จำกัด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bugünün ücretsiz taraması kullanıldı. Premium sınırsız taramanın kilidini açar."
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безкоштовний скан на сьогодні використано. Преміум відкриває сканування без обмежень."
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "آج کا مفت اسکین استعمال ہو چکا ہے۔ پریمیم لامحدود اسکیننگ کھولتا ہے۔"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Bạn đã dùng lượt quét miễn phí hôm nay. Premium mở khóa quét không giới hạn."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日免费扫描已用完。高级版可无限次扫描。"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "今日免費掃描已用完。Premium 可無限次掃描。"
+          }
+        }
+      }
+    },
+    "Unlimited barcode scanner" : {
+      "localizations" : {
+        "ar" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "مسح غير محدود للرموز الشريطية"
+          }
+        },
+        "bn" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "সীমাহীন বারকোড স্ক্যানার"
+          }
+        },
+        "cs" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neomezený skener čárových kódů"
+          }
+        },
+        "da" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubegrænset stregkodescanner"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Unbegrenzter Barcode-Scanner"
+          }
+        },
+        "el" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Απεριόριστος σαρωτής barcode"
+          }
+        },
+        "es-ES" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Escáner de códigos sin límite"
+          }
+        },
+        "fi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rajaton viivakoodiskanneri"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scan illimité de codes-barres"
+          }
+        },
+        "he" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "סורק ברקודים ללא הגבלה"
+          }
+        },
+        "hi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "अनलिमिटेड बारकोड स्कैनर"
+          }
+        },
+        "hr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neograničeni skener barkodova"
+          }
+        },
+        "hu" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Korlátlan vonalkód-beolvasás"
+          }
+        },
+        "id" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pemindai barcode tanpa batas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner di codici senza limiti"
+          }
+        },
+        "ja" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "バーコードスキャン無制限"
+          }
+        },
+        "ko" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "무제한 바코드 스캐너"
+          }
+        },
+        "ms" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Pengimbas kod bar tanpa had"
+          }
+        },
+        "nb" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ubegrenset strekkodeskanner"
+          }
+        },
+        "nl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Onbeperkte barcodescanner"
+          }
+        },
+        "pl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skaner kodów bez limitu"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scanner de códigos sem limite"
+          }
+        },
+        "pt-PT" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Leitor de códigos sem limite"
+          }
+        },
+        "ro" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Scaner de coduri fără limită"
+          }
+        },
+        "ru" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Безлимитный сканер штрихкодов"
+          }
+        },
+        "sk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Skener kódov bez obmedzení"
+          }
+        },
+        "sl" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Neomejen skener črtnih kod"
+          }
+        },
+        "sv" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Obegränsad streckkodsskanner"
+          }
+        },
+        "th" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "สแกนบาร์โค้ดไม่จำกัด"
+          }
+        },
+        "tr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Sınırsız barkod tarayıcı"
+          }
+        },
+        "uk" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Сканер штрихкодів без обмежень"
+          }
+        },
+        "ur" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "لامحدود بارکوڈ اسکینر"
+          }
+        },
+        "vi" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Quét mã vạch không giới hạn"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "无限次条形码扫描"
+          }
+        },
+        "zh-Hant" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "無限條碼掃描"
           }
         }
       }

@@ -4,20 +4,24 @@ import SwiftUI
 /// per benefit (release 1.1). Rows are Settings-style icon tiles, each in its
 /// own palette tint, so the card reads as part of the app, not as an ad.
 ///
-/// Only what the free tier does not have is listed: every nutrient, trends
+/// Only what the free tier does not have is listed: every nutrient, barcode
+/// scans beyond the free daily one (owner decision 2026-12-25), trends
 /// beyond the last week with the weekly nutrient insights, history beyond 30
 /// days (calendar and weight chart) and saved meals beyond the free few. The
-/// scanner, the food database, Apple Health, weight tracking, copying a day
-/// and iCloud sync are free for everyone and must never appear here.
+/// food database, Apple Health, weight tracking, copying a day and iCloud
+/// sync are free for everyone and must never appear here.
 ///
 /// With an onboarding `PaywallContext` the first row names the user's key
 /// nutrients ("Track Iron, Vitamin B12 and Magnesium").
 struct PaywallFeatureList: View {
     var context: PaywallContext? = nil
     var metrics: PaywallMetrics = .airy
+    /// The paywall was opened from a locked scan: its row comes first.
+    var scannerFirst = false
 
     var body: some View {
         VStack(alignment: .leading, spacing: metrics.featureRowSpacing) {
+            if scannerFirst { scannerRow }
             if let keyRow {
                 PaywallFeatureRow(icon: "leaf.fill", tint: Theme.tileGreen, title: keyRow)
             }
@@ -25,6 +29,7 @@ struct PaywallFeatureList: View {
             // card in Goals & nutrients that leads here.
             PaywallFeatureRow(icon: "pills.fill", tint: Theme.tileTeal,
                               title: Text("Track all \(NutrientCatalog.all.count) nutrients"))
+            if !scannerFirst { scannerRow }
             PaywallFeatureRow(icon: "chart.bar.fill", tint: Theme.tileBlue,
                               title: Text("Spot 90-day trends and nutrient gaps"))
             PaywallFeatureRow(icon: "calendar", tint: Theme.tileSand,
@@ -40,6 +45,11 @@ struct PaywallFeatureList: View {
                 .fill(Theme.card)
                 .shadow(color: Theme.cardShadow, radius: 8, y: 2)
         )
+    }
+
+    private var scannerRow: some View {
+        PaywallFeatureRow(icon: "barcode.viewfinder", tint: Theme.tileSlate,
+                          title: Text("Unlimited barcode scanner"))
     }
 
     /// "Track Iron, Vitamin B12 and Magnesium" — fewer names when fewer exist.

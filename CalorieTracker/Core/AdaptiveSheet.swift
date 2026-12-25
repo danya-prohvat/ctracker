@@ -82,7 +82,9 @@ private struct PadSheetChrome<Content: View>: View {
     }
 
     /// The grabber owns the swipe-down gesture, so scroll views inside the
-    /// content keep their own drags (same affordance as a system sheet).
+    /// content keep their own drags (same affordance as a system sheet). The
+    /// strip stops short of the top corners: a control the content puts
+    /// there (the paywall's X) has to stay tappable.
     private var grabberStrip: some View {
         Capsule()
             .fill(Color.secondary.opacity(0.5))
@@ -102,6 +104,7 @@ private struct PadSheetChrome<Content: View>: View {
                         }
                     }
             )
+            .padding(.horizontal, 64)
     }
 
     /// Backdrop tap and grabber flick funnel here. Guarded content (unsaved

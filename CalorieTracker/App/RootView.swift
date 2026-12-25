@@ -118,9 +118,9 @@ struct RootView: View {
                 .appLanguage(settings.languageCode)
             }
         }
-        // Full-screen cover can't be swiped down, so this one keeps the X.
+        // Full-screen cover can't be swiped down: the paywall's X closes it.
         .fullScreenCover(isPresented: $postOnboardingPaywall) {
-            PaywallView(showsCloseButton: true, context: paywallContext).presentationLanguage()
+            PaywallView(placement: .onboarding, context: paywallContext).presentationLanguage()
         }
         // In-app language override takes effect immediately (locale + RTL);
         // AppleLanguages completes the switch on the next launch. Presented

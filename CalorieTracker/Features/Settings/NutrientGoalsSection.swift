@@ -24,7 +24,7 @@ struct NutrientGoalsSection: View {
             }
         }
         .adaptiveSheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(placement: .nutrientGoals)
         }
     }
 

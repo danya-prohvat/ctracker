@@ -91,7 +91,7 @@ private struct WeeklyReportCardHost: View {
             }
         }
         .adaptiveSheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(placement: .weeklyTeaser)
         }
         // Until `reportDismissed` has run when it still has a tab to switch.
         .preference(key: CardModalOpenKey.self, value: showReport || showPaywall || opensTrendsOnDismiss)

@@ -22,7 +22,7 @@ struct AddFoodSheet: View {
     @Query(sort: [SortDescriptor(\Product.lastLoggedAt, order: .reverse),
                   SortDescriptor(\Product.createdAt, order: .reverse)])
     var products: [Product]
-    @Query private var settingsList: [UserSettings]
+    @Query var settingsList: [UserSettings]
 
     @State var search = ""
     /// Food database matches for `search`; set together with it (`updateSearch`).
@@ -43,6 +43,9 @@ struct AddFoodSheet: View {
     /// re-render of the page (see `MealDetailPage`).
     @State var showingMealsPaywall = false
     @State var mealsPaywallClosed = 0
+    /// The paywall of a scan past the free daily one, over the lead form
+    /// (`leadForm`) — hosted here for the same reason.
+    @State var showingScanPaywall = false
 
     init(dayKey: String, start: AddFoodStart = .list) {
         self.dayKey = dayKey
@@ -78,7 +81,10 @@ struct AddFoodSheet: View {
             }
             .adaptiveSheet(isPresented: $showingMealsPaywall,
                            onDismiss: { mealsPaywallClosed += 1 }) {
-                PaywallView()
+                PaywallView(placement: .mealsAddFood)
+            }
+            .adaptiveSheet(isPresented: $showingScanPaywall) {
+                PaywallView(placement: .scanLimit, scannerFirst: true)
             }
             .fullScreenCover(isPresented: $showScanner, onDismiss: presentPendingScan) {
                 scanFlow.presentationLanguage()

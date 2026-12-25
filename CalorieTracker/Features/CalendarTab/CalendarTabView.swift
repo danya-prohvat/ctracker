@@ -83,7 +83,7 @@ struct CalendarTabView: View {
                 DayView(dayKey: key, isToday: key == todayKey)
             }
             .adaptiveSheet(isPresented: $showingPaywall) {
-                PaywallView()
+                PaywallView(placement: .calendar)
             }
             .onAppear { refetch() }
             .onChange(of: settings?.isPremium) {

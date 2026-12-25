@@ -66,7 +66,7 @@ struct SaveMealPage: View {
         }
         .sensoryFeedback(.selection, trigger: selected)
         .onPossibleDayChange { todayKey = DayKey.today }
-        .adaptiveSheet(isPresented: $showingPaywall) { PaywallView() }
+        .adaptiveSheet(isPresented: $showingPaywall) { PaywallView(placement: .mealsSave) }
         .task {
             #if DEBUG
             if ["saveNow", "newNow"].contains(MealsDebug.route), MealsDebug.claim("saveNow") {

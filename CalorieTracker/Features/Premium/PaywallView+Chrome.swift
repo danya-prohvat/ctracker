@@ -1,10 +1,10 @@
 import SwiftUI
 
-/// Paywall chrome split out of `PaywallView`: the delayed close button of the
-/// post-onboarding cover, the CTA and the legal footer.
+/// Paywall chrome split out of `PaywallView`: the delayed close button, the
+/// CTA and the legal footer.
 extension PaywallView {
-    /// Close control for the full-screen cover — appears only after a 1.5 s
-    /// delay (soft paywall).
+    /// Close control of every paywall, sheet or cover — appears only after a
+    /// 1.5 s delay (soft paywall). A sheet still closes with a swipe too.
     var closeButton: some View {
         Button {
             dismiss()
@@ -24,8 +24,8 @@ extension PaywallView {
         .accessibilityLabel("Close")
     }
 
-    /// Restore and the legal pages — the last thing on the page, after the
-    /// trial timeline. One line where the three fit; in long languages
+    /// Restore and the legal pages — the last thing on the page, under the
+    /// main button. One line where the three fit; in long languages
     /// (German, Russian) Restore takes a line of its own instead of every
     /// label breaking mid-word.
     var legalLinks: some View {
@@ -63,9 +63,7 @@ extension PaywallView {
 
     /// The main button stays inline in the scroll content (user decision
     /// 2026-07-21), not a pinned bar, so plan rows never slide underneath
-    /// it. It closes the first screen, right under the plans (release 1.1):
-    /// the trial timeline moved below it, so the button no longer jumps when
-    /// the selection adds or removes the timeline.
+    /// it. It closes the first screen, right under the plans (release 1.1).
     func ctaButton(height: CGFloat) -> some View {
         Button {
             buy()

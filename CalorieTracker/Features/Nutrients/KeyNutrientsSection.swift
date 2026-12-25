@@ -40,7 +40,7 @@ struct KeyNutrientsSection: View {
             }
         }
         .adaptiveSheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(placement: .keyNutrients)
         }
         .adaptiveSheet(isPresented: $showPicker) {
             FocusPickerSheet(settings: settings)

@@ -4,7 +4,7 @@ import SwiftData
 #Preview {
     Color.clear
         .sheet(isPresented: .constant(true)) {
-            PaywallView()
+            PaywallView(placement: nil)
         }
         .modelContainer(PreviewData.container)
 }
@@ -12,7 +12,7 @@ import SwiftData
 #Preview("Dark") {
     Color.clear
         .sheet(isPresented: .constant(true)) {
-            PaywallView()
+            PaywallView(placement: nil)
         }
         .modelContainer(PreviewData.container)
         .preferredColorScheme(.dark)
@@ -21,7 +21,7 @@ import SwiftData
 #Preview("RTL ar") {
     Color.clear
         .sheet(isPresented: .constant(true)) {
-            PaywallView()
+            PaywallView(placement: nil)
                 .environment(\.layoutDirection, .rightToLeft)
                 .environment(\.locale, Locale(identifier: "ar"))
         }
@@ -29,14 +29,14 @@ import SwiftData
 }
 
 #if DEBUG
-// Post-onboarding cover: personalised headline and first value row, X button.
+// Post-onboarding cover: personalised headline and first value row.
 #Preview("Post-onboarding") {
-    PaywallView(showsCloseButton: true, context: .sample)
+    PaywallView(placement: nil, context: .sample)
         .modelContainer(PreviewData.container)
 }
 
 #Preview("Post-onboarding, German") {
-    PaywallView(showsCloseButton: true, context: .sample)
+    PaywallView(placement: nil, context: .sample)
         .environment(\.locale, Locale(identifier: "de"))
         .modelContainer(PreviewData.container)
 }

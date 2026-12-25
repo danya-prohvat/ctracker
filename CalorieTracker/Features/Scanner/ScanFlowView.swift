@@ -6,9 +6,11 @@ import AVFoundation
 ///
 /// State machine: scanning → (own DB hit → `onLocalProduct`) → searching →
 /// found (`onPrefill`) / not found (`onCreateManually`) / offline (retry),
-/// plus camera-permission-denied. Scanning is free and unlimited for everyone,
-/// with no ads (user decision 2026-12-20). The caller owns navigation: this
-/// view only reports outcomes through its callbacks and dismisses itself.
+/// plus camera-permission-denied. Scanning and looking up are never blocked
+/// and there are no ads; the free daily scan is enforced where a found
+/// product is saved or logged (`ScanAllowance`, owner decision 2026-12-25).
+/// The caller owns navigation: this view only reports outcomes through its
+/// callbacks and dismisses itself.
 struct ScanFlowView: View {
     // Internal (not private): ScanFlowLookup.swift extends this type.
     @Environment(\.modelContext) var context

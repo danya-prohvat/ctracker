@@ -20,6 +20,11 @@ struct NewProductForm: View {
     /// Logging mode only: called after Save instead of dismissing, when the
     /// form is shown in place (lead step of the add flow) rather than as a sheet.
     var onSaved: (() -> Void)? = nil
+    /// A scan past today's free one (`ScanAllowance`): the form shows what
+    /// was found, but Save and Log once call `onScanLocked` instead of
+    /// writing — the host shows the paywall, this form stays underneath.
+    var scanLocked = false
+    var onScanLocked: () -> Void = {}
 
     /// "Today" as state, refreshed via `onPossibleDayChange` — the CTA copy
     /// must stay honest if the form sits open across midnight.
@@ -82,6 +87,7 @@ struct NewProductForm: View {
                            primaryTitle: primaryTitle,
                            secondaryTitle: isLogging ? logOnceTitle : nil,
                            canSubmit: fields.canSubmit,
+                           scanLocked: scanLocked,
                            onPrimary: submit,
                            onSecondary: logOnce)
             .background(AppBackground())
@@ -119,6 +125,7 @@ struct NewProductForm: View {
     }
 
     private func submit() {
+        if scanLocked { return onScanLocked() }
         let v = fields.macroValues()
         let micros = fields.parsedMicros()
         let trimmedName = fields.trimmedName
@@ -154,6 +161,7 @@ struct NewProductForm: View {
     /// product. lastQuantity = the entered base amount, so the log-once
     /// writes exactly the values the user typed.
     private func logOnce() {
+        if scanLocked { return onScanLocked() }
         let v = fields.macroValues()
         let food = LoggableFood(
             productID: nil, name: fields.trimmedName, basis: fields.basis,

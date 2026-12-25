@@ -61,7 +61,7 @@ struct WeeklyReportSheet: View {
         }
         .presentationDragIndicator(.visible)
         .adaptiveSheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(placement: .weeklyReport)
         }
     }
 

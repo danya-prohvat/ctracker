@@ -14,8 +14,9 @@ enum PremiumFeature {
 }
 
 /// Single source of truth for what the current user may access (spec §9).
-/// The barcode scanner is not gated here: it is free and unlimited for
-/// everyone, with no ads (user decision 2026-12-20).
+/// The barcode scanner has a free daily allowance (owner decision
+/// 2026-12-25, replaces "free and unlimited" of 2026-12-20): what counts as
+/// a scan and where the lock shows is in `ScanAllowance`. No ads anywhere.
 enum PremiumGate {
     /// Nutrients every user gets for free — deliberately the same set as the
     /// first-launch defaults (fiber, sugar, sodium, saturated fat): one
@@ -49,6 +50,17 @@ enum PremiumGate {
     /// taken away or locked — the gate is on creating, not on using.
     static func canCreateSavedMeal(existingCount: Int, settings: UserSettings) -> Bool {
         settings.isPremium || existingCount < freeSavedMealLimit
+    }
+
+    /// Barcode scans a free user gets per day (owner decision 2026-12-25).
+    static let freeScansPerDay = 1
+
+    /// `position` — the 0-based place of a found product among today's
+    /// scans (`ScanAllowance`). The camera and the lookup are never blocked:
+    /// a scan that is not free opens the paywall only when it is saved or
+    /// logged.
+    static func isScanFree(position: Int, settings: UserSettings) -> Bool {
+        settings.isPremium || position < freeScansPerDay
     }
 
     /// Trend ranges: 7 days are free, 30 and 90 need premium.

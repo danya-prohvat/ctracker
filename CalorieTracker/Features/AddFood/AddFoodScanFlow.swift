@@ -1,8 +1,10 @@
 import SwiftUI
 
 /// Scanner wiring for the add-food flow: routing of scan outcomes into a
-/// modal step. Scanning is free and unlimited, with no counters or ads
-/// (user decision 2026-12-20).
+/// modal step. Every product the online database finds with its nutrition
+/// values is counted towards the free daily scan (`ScanAllowance`, owner
+/// decision 2026-12-25); the form it opens decides whether saving needs
+/// Premium. No ads.
 extension AddFoodSheet {
     var scanFlow: some View {
         ScanFlowView(
@@ -10,6 +12,10 @@ extension AddFoodSheet {
                 finishScan(with: .quantity(product.loggable))
             },
             onPrefill: { prefill in
+                if prefill.hasNutrition {
+                    ScanAllowance.noteFound(barcode: prefill.barcode,
+                                            settings: UserSettings.current(in: context))
+                }
                 finishScan(with: .newProduct(
                     NewProductRoute(prefill: loggable(from: prefill), barcode: prefill.barcode)
                 ))

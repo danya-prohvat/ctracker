@@ -12,4 +12,11 @@ struct ScanPrefill {
     var carbs: Double
     var micros: [String: Double]
     var barcode: String
+
+    /// The card came with nutrition values. One without them (a half-filled
+    /// Open Food Facts entry) leaves all the typing to the person, so it is
+    /// not what the free daily scan counts (`ScanAllowance`).
+    var hasNutrition: Bool {
+        calories > 0 || protein > 0 || fat > 0 || carbs > 0 || !micros.isEmpty
+    }
 }

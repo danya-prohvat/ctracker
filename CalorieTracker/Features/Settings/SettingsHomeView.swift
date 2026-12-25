@@ -97,7 +97,7 @@ struct SettingsHomeView: View {
         }
         .contentMargins(.bottom, 110, for: .scrollContent)
         .adaptiveSheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(placement: .settings)
         }
     }
 

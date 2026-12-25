@@ -59,7 +59,7 @@ struct WeightProgressView: View {
             WeightLogSheet(request: request)
         }
         .adaptiveSheet(isPresented: $showPaywall) {
-            PaywallView()
+            PaywallView(placement: .weight)
         }
     }
 

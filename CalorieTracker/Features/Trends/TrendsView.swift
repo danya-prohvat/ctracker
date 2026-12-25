@@ -56,7 +56,7 @@ struct TrendsView: View {
                 }
             }
             .adaptiveSheet(isPresented: $showPaywall) {
-                PaywallView()
+                PaywallView(placement: .trends)
             }
             // Also runs on the way back from the pushed weight screen.
             .onAppear { reload() }

@@ -23,6 +23,8 @@ struct ProductFormContent: View {
     let primaryTitle: LocalizedStringKey
     var secondaryTitle: LocalizedStringKey? = nil
     let canSubmit: Bool
+    /// Saving this scan needs Premium — the actions say so (`ScanAllowance`).
+    var scanLocked = false
     let onPrimary: () -> Void
     var onSecondary: () -> Void = {}
 
@@ -56,6 +58,7 @@ struct ProductFormContent: View {
                 ProductFormActions(primaryTitle: primaryTitle,
                                    secondaryTitle: secondaryTitle,
                                    enabled: canSubmit,
+                                   scanLocked: scanLocked,
                                    onPrimary: onPrimary,
                                    onSecondary: onSecondary)
                     .padding(.top, 20)
